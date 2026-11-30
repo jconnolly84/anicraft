@@ -1,13 +1,118 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AniCraft for iMedia</title>
-<link rel="icon" href="./favicon.png">
-<style>html,body{margin:0;height:100%;background:#131316}iframe{border:0;width:100%;height:100%;display:block}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AniCraft</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./host.css">
+  <script src="./app.js" defer></script>
+  <script src="./mp4-muxer.js" defer></script>
+  <script src="./export.js" defer></script>
+  <script src="./welcome.js" defer></script>
 </head>
 <body>
-<iframe id="app" src="./app/index.html" title="AniCraft animation editor" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+  <button id="show-toolbar" type="button" aria-controls="host-toolbar" aria-expanded="false" hidden>Show tools</button>
+  <nav id="host-toolbar" aria-label="Editor controls">
+    <span id="toolbar-info"><strong>AniCraft</strong> &middot; <a href="./app/NOTICE" target="_blank" rel="noopener">credits</a></span>
+    <button id="open-welcome" type="button">New / open</button>
+    <button id="save-project" type="button" title="Downloads your animation file (.anicraft)">Save project</button>
+    <button id="export-mp4" type="button" class="primary" data-export="mp4" title="Makes an MP4 video of the whole animation">Export MP4</button>
+    <details id="export-more">
+      <summary title="Other export choices">Other exports</summary>
+      <div class="menu-list">
+        <p>Every choice here has been tested in this browser version.</p>
+        <button type="button" data-export="gif">Animated GIF (no sound)</button>
+        <button type="button" data-export="html">Web page (HTML, plays in any browser)</button>
+        <button type="button" data-export="webp">Animated WebP (smaller than GIF)</button>
+        <button type="button" data-export="lottie">Lottie animation (JSON, for apps and websites)</button>
+        <button type="button" data-export="png">This frame as a PNG picture</button>
+        <button type="button" data-export="svg">This frame as an SVG drawing</button>
+        <button type="button" data-export="pngzip">Every frame as PNG pictures (.zip)</button>
+        <button type="button" data-export="svgzip">Every frame as SVG drawings (.zip)</button>
+        <button type="button" data-export="sprite">Sprite sheet (PNG + JSON, for games)</button>
+      </div>
+    </details>
+    <span id="export-status" role="status" aria-live="polite"></span>
+    <button id="toggle-tools" type="button" aria-pressed="false" title="Shows every panel (Align, History, Motion Editor…) or goes back to the simple layout">More tools</button>
+    <details id="recovery-tools">
+      <summary>Recovery</summary>
+      <div class="panel">
+        <h2>If the browser crashes</h2>
+        <p>AniCraft keeps a copy of your unsaved changes in this browser every 30 seconds. Open this page again on the <strong>same computer and browser profile</strong>, choose <em>Carry on with my last animation</em>, then click <strong>Restore</strong>.</p>
+        <p>These copies are not online. Private browsing or school profile clean-up can erase them, and the browser only keeps a few MB, so very large pictures or sounds may not fit (the status line at the bottom says so).</p>
+        <h2>Keep your own copy</h2>
+        <p><strong>Save project</strong> downloads a <code>.anicraft</code> file (pictures and sounds are kept inside it). Next lesson: <em>New / open ▸ Open my project</em>.</p>
+      </div>
+    </details>
+    <details id="help-tools">
+      <summary>Help</summary>
+      <div class="panel" id="help-content">
+        <p class="lead">Short how-tos. Click one to open it. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes any mistake.</p>
+        <details open><summary>1. Draw</summary>
+          <p>Pick a tool on the left: <strong>Rectangle</strong> <kbd>R</kbd>, <strong>Oval</strong> <kbd>O</kbd>, <strong>Line</strong> <kbd>N</kbd>, <strong>Pencil</strong> <kbd>Shift</kbd>+<kbd>Y</kbd>, <strong>Brush</strong> <kbd>B</kbd>, <strong>Pen</strong> <kbd>P</kbd> (click for corners, drag for curves) and <strong>Text</strong> <kbd>T</kbd>. Drag on the white stage. Change the fill and stroke colours in <strong>Properties</strong> (right). <strong>Selection</strong> <kbd>V</kbd> moves things; <strong>Free Transform</strong> <kbd>Q</kbd> resizes and rotates.</p>
+          <p>Draw each part on its own <strong>layer</strong> (the list on the left of the timeline). The template's layers are ready to use; the blue "Safe areas" layer is a guide that never shows in your export.</p></details>
+        <details><summary>2. Make a symbol</summary>
+          <p>Select your drawing (<kbd>V</kbd>, drag a box round it) and press <kbd>F8</kbd> (<em>Modify ▸ Convert to Symbol</em>). Give it a name and click OK. It goes into the <strong>Library</strong> (right) and can be moved, scaled, rotated and faded as one piece. Double-click it to edit what is inside.</p></details>
+        <details><summary>3. Keyframes</summary>
+          <p>Click a frame in the timeline, for example frame 50, and press <kbd>F6</kbd> to add a <strong>keyframe</strong> (a black dot). Move or change your symbol there. <kbd>F7</kbd> adds an empty keyframe; <kbd>F5</kbd> makes a layer last longer.</p></details>
+        <details><summary>4. Tween with easing</summary>
+          <p>With a symbol on two keyframes, click any frame between them and choose <em>Insert ▸ Create Classic Tween</em>. The symbol now moves smoothly. In <strong>Properties</strong> pick an <strong>Ease</strong>, such as <em>Quad Out</em> (slows down at the end) or <em>Bounce Out</em>. Press <kbd>Enter</kbd> to play.</p></details>
+        <details><summary>5. Shape tween (morph)</summary>
+          <p>Draw a shape (not a symbol) on one keyframe and a different shape on a later blank keyframe (<kbd>F7</kbd>). Click a frame between them and choose <em>Insert ▸ Create Shape Tween</em>: the first shape changes into the second.</p></details>
+        <details><summary>6. Mask (spotlight)</summary>
+          <p>Add a layer above the one to hide (<em>Insert ▸ Timeline ▸ New Layer</em>) and draw a filled shape on it. Then choose <em>Modify ▸ Timeline ▸ Mask</em>: only the part of the layer below that is under the shape shows. Tween the mask shape for a moving spotlight.</p></details>
+        <details><summary>7. Onion skin</summary>
+          <p>Click <strong>Onion skin</strong> above the stage (or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>) to see faint copies of the frames before and after. It helps when you draw each frame by hand.</p></details>
+        <details><summary>8. Export</summary>
+          <p>Click <strong>Export MP4</strong> in this bar for a video of the whole animation (with sound if you imported any). <strong>Other exports</strong> has an animated GIF, a web page, PNG and SVG pictures and more. Keep the tab open until it says it is ready.</p></details>
+        <details><summary>Pictures and sound</summary>
+          <p>Drag PNG, JPEG or SVG pictures and WAV, MP3 or OGG sounds onto the stage, or use <em>File ▸ Import ▸ Import to Stage</em> (<kbd>Ctrl</kbd>+<kbd>R</kbd>). Video clips can't be imported in the browser version.</p></details>
+        <details><summary>Save, and carry on next lesson</summary>
+          <p>Click <strong>Save project</strong> (or <kbd>Ctrl</kbd>+<kbd>S</kbd>). The first time it asks for a name; your browser downloads the <code>.anicraft</code> file. Next lesson choose <em>New / open ▸ Open my project</em>.</p></details>
+        <details><summary>Something went wrong</summary>
+          <p>Stuck or blank? Reload the page and choose <em>Carry on with my last animation</em>. Can't find a panel? Click <strong>More tools</strong>; <strong>Simple tools</strong> goes back. AniCraft's full guide is in its <em>Help</em> menu.</p></details>
+      </div>
+    </details>
+    <button id="fullscreen-toggle" type="button">Full screen</button>
+    <button id="hide-toolbar" type="button" aria-controls="host-toolbar" aria-expanded="true">Hide tools</button>
+  </nav>
+  <iframe id="editor" title="AniCraft animation editor" allow="fullscreen; clipboard-read; clipboard-write; autoplay" allowfullscreen></iframe>
+
+  <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <div class="card">
+      <h1 id="welcome-title">AniCraft animation</h1>
+      <p id="welcome-loading" role="status">Loading the editor&hellip; (about 7 MB the first time)</p>
+      <div id="welcome-main" hidden>
+        <div class="choices">
+          <button type="button" id="w-new" class="big">Start a new animation</button>
+          <button type="button" id="w-resume" class="big" hidden>Carry on with my last animation</button>
+          <button type="button" id="w-open" class="big">Open my project (.anicraft)</button>
+          <button type="button" id="w-tour" class="big">Quick tour</button>
+        </div>
+        <input id="w-open-file" type="file" accept=".anicraft" hidden>
+        <p class="small">Your work stays on this computer. Nothing is uploaded. <button type="button" id="w-close" class="link">Close this screen</button></p>
+      </div>
+      <div id="welcome-templates" hidden>
+        <h2>What are you making?</h2>
+        <p id="w-replace-warning" class="note" hidden>Your animation that is open now stays open in its own tab at the top of the editor.</p>
+        <div id="template-list" class="choices"></div>
+        <button type="button" id="w-back">Back</button>
+      </div>
+      <div id="welcome-tour" hidden>
+        <h2>Quick tour</h2>
+        <ol class="tour">
+          <li>The white <strong>stage</strong> in the middle is your picture. Draw on it with the <strong>tools</strong> on the left.</li>
+          <li>The <strong>timeline</strong> (bottom) has your <strong>layers</strong> on the left and the frames on the right. Press <kbd>Enter</kbd> to play.</li>
+          <li><strong>Properties</strong> (right) changes whatever is selected: colours, size, easing. The <strong>Library</strong> holds your symbols, pictures and sounds.</li>
+          <li>Make a symbol with <kbd>F8</kbd>, add keyframes with <kbd>F6</kbd>, then <em>Insert ▸ Create Classic Tween</em> to animate it.</li>
+          <li>Finished? <strong>Export MP4</strong> (top bar). Keep your work with <strong>Save project</strong>.</li>
+        </ol>
+        <p class="small">Every step is in <strong>Help</strong> in the top bar.</p>
+        <button type="button" id="w-tour-back">Back</button>
+      </div>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
 </body>
 </html>

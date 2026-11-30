@@ -167,7 +167,7 @@ index 365137d..43a4987 100644
      let labels = top_labels();
      let keys = access_keys(&labels.iter().map(String::as_str).collect::<Vec<_>>());
 diff --git a/src/web.rs b/src/web.rs
-index 73d41d3..2be1180 100644
+index 73d41d3..f9a915e 100644
 --- a/src/web.rs
 +++ b/src/web.rs
 @@ -92,6 +92,8 @@ async fn run() -> Result<(), String> {
@@ -179,7 +179,7 @@ index 73d41d3..2be1180 100644
                  // The start screen, unless it was switched off (ADR 0059).
                  if app.prefs.start_screen {
                      crate::start::open(&mut app);
-@@ -483,3 +485,126 @@ pub fn open_page(url: &str) -> Result<(), String> {
+@@ -483,3 +485,137 @@ pub fn open_page(url: &str) -> Result<(), String> {
      let window = web_sys::window().ok_or_else(|| tr!("this page has no window").to_string())?;
      window.open_with_url_and_target(url, "_blank").map(|_| ()).map_err(|_| tr!("the browser didn't open {url}", url = url).to_string())
  }
@@ -231,7 +231,8 @@ index 73d41d3..2be1180 100644
 +    let open = Closure::<dyn FnMut(String, String, js_sys::Uint8Array)>::new(|cmd: String, name: String, bytes: js_sys::Uint8Array| {
 +        let cmd: &'static str = match cmd.as_str() {
 +            "file.import" => "file.import",
-+            "file.import_library" => "file.import_library",
++            "file.import_to_library" => "file.import_to_library",
++            "data.import_table" => "data.import_table",
 +            _ => "file.open",
 +        };
 +        PICKED.with(|p| p.borrow_mut().push(Picked { cmd, name, data: Ok(bytes.to_vec()) }));
@@ -268,7 +269,17 @@ index 73d41d3..2be1180 100644
 +    for (t, id, params, request) in queue {
 +        let params: serde_json::Value = serde_json::from_str(&params).unwrap_or_else(|_| serde_json::json!({}));
 +        let before = app.status.as_ref().map(|s| s.text.clone());
-+        let reply = if request {
++        let reply = if id == "school.workspace" {
++            // Window > Workspace from the host page ("Simple tools" / "More tools").
++            let key = params.get("key").and_then(|k| k.as_str()).unwrap_or("essentials").to_string();
++            app.switch_workspace(&key);
++            app.dock_changed();
++            serde_json::json!({"ok": true, "result": {"current": app.prefs.workspaces.current}})
++        } else if id == "school.workspace_reset" {
++            app.reset_workspace();
++            app.dock_changed();
++            serde_json::json!({"ok": true})
++        } else if request {
 +            app.request(&id, params);
 +            serde_json::json!({"ok": true})
 +        } else {

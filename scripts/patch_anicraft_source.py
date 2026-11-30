@@ -28,7 +28,8 @@ that moves the code stops the build instead of silently building something diffe
    Web banner 728x90 and 300x250 (25 fps, 15 s), Social square (1080x1080, 25 fps, 15 s) and
    Character scene (1920x1080, 25 fps, 10 s) come first in the start screen and in
    File > New from Template; upstream's own six templates stay after them.
-3. Hidden commands (src/menus.rs, src/app.rs): the menus leave out what `hide()` listed and
+3. Hidden commands (src/menus.rs, src/dialogs.rs, src/app.rs): the menus and the command
+   palette leave out what `hide()` listed ("menu:<Top>" hides a whole top-level menu) and
    App::run / App::request / App::perform refuse it with a status-bar message (so shortcuts
    can't reach it either).
 """
@@ -232,6 +233,22 @@ replace(menus, """pub fn bar(app: &mut App, ui: &mut egui::Ui) {
     // School build: leave out what the host page hid (it doesn't work in a browser).
     #[cfg(target_arch = "wasm32")]
     let cmds: Vec<CommandSpec> = cmds.into_iter().filter(|c| !crate::web::school_hidden(c.id)).collect();
+""")
+
+replace(menus, """        for ((top, label), key) in TOP_MENUS.into_iter().zip(&labels).zip(&keys) {
+""", """        for ((top, label), key) in TOP_MENUS.into_iter().zip(&labels).zip(&keys) {
+            // School build: a whole menu the host page hid ("menu:Commands").
+            #[cfg(target_arch = "wasm32")]
+            if crate::web::school_hidden(&format!("menu:{top}")) {
+                continue;
+            }
+""")
+dialogs = root / 'src/dialogs.rs'
+replace(dialogs, """    let mut v: Vec<Entry> = commands().into_iter().filter(runnable).map(Entry::Command).collect();
+""", """    let mut v: Vec<Entry> = commands().into_iter().filter(runnable).map(Entry::Command).collect();
+    // School build: the command palette leaves out what the host page hid.
+    #[cfg(target_arch = "wasm32")]
+    v.retain(|e| !matches!(e, Entry::Command(c) if crate::web::school_hidden(c.id)));
 """)
 
 # ---- 2. school templates --------------------------------------------------------------------
