@@ -1,0 +1,89 @@
+name: Build AniCraft for the web
+
+# AniCraft's releases carry no web build, so this builds one from the official source at a pinned
+# release tag, exactly the way upstream's own Web CI job does (packaging/web/package.sh, which runs
+# scripts/build-web.sh: wasm32-unknown-unknown + wasm-bindgen at the Cargo.lock pin + the user guide).
+# When `patch` is true, scripts/patch_anicraft_source.py applies the school's small, documented,
+# browser-only changes first. The zip is uploaded as an artifact; import it with
+# scripts/import_build.py and commit build/ to deploy it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: Apply the school patches (scripts/patch_anicraft_source.py)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM_TAG: v0.3.0
+  UPSTREAM_REF: e2e8a68d6791d088553fb295d6820f2eb72015b7 # v0.3.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Check out official AniCraft source
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/anicraft
+          ref: ${{ env.UPSTREAM_REF }}
+          persist-credentials: false
+      - name: Check out this repository (patch scripts)
+        uses: actions/checkout@v4
+        with:
+          path: school
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-bin: true
+      - name: Apply school patches
+        if: ${{ inputs.patch }}
+        run: |
+          python3 school/scripts/patch_anicraft_source.py .
+          git diff > anicraft-source.patch
+          cat anicraft-source.patch
+          if [ ! -s anicraft-source.patch ]; then echo "patches missing"; exit 1; fi
+      - name: No patches (official source as-is)
+        if: ${{ !inputs.patch }}
+        run: ': > anicraft-source.patch'
+      - name: Build and package using the upstream script
+        run: |
+          sudo apt-get install -y zip >/dev/null
+          packaging/web/package.sh
+      - name: Record build metadata
+        env:
+          PATCHED: ${{ inputs.patch }}
+        run: |
+          cp dist/release/anicraft-web-*.zip anicraft-web.zip
+          python3 - <<'PY'
+          import json, os, datetime
+          json.dump({
+              'upstream': 'storytold/anicraft',
+              'upstream_tag': os.environ['UPSTREAM_TAG'],
+              'upstream_ref': os.environ['UPSTREAM_REF'],
+              'patched': os.environ['PATCHED'] == 'true',
+              'workflow_run': int(os.environ['GITHUB_RUN_ID']),
+              'built': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+          }, open('BUILD.json', 'w'), indent=2)
+          PY
+          ls -l web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anicraft-web
+          path: |
+            anicraft-web.zip
+            anicraft-source.patch
+            BUILD.json
+          if-no-files-found: error
+          retention-days: 30
