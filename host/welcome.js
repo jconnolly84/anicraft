@@ -66,7 +66,10 @@
     picker.value = '';
     if (!f) return;
     const A = await H.ready;
-    A.open('file.open', f.name, new Uint8Array(await f.arrayBuffer()));
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    // School fonts the project uses are downloaded first, so its text can be edited in them.
+    if (H.preloadFontsFor) await H.preloadFontsFor(bytes);
+    A.open('file.open', f.name, bytes);
     opened = true;
     close();
   });

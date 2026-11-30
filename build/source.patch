@@ -99,6 +99,101 @@ index 84444cd..74be6a4 100644
 +    d.timeline_mut(0).layers = layers;
 +    d
 +}
+diff --git a/crates/text/src/lib.rs b/crates/text/src/lib.rs
+index 529dddb..e6b1d42 100644
+--- a/crates/text/src/lib.rs
++++ b/crates/text/src/lib.rs
+@@ -489,6 +489,10 @@ pub fn register(faces: Vec<Arc<[u8]>>) {
+ 
+     /// The font library, scanned once on first use.
+     pub fn get() -> &'static Fonts {
++        // School patch 4 (jconnolly84/anicraft): the newest library once school fonts were added.
++        if let Some(f) = *SCHOOL_CURRENT.read().unwrap_or_else(std::sync::PoisonError::into_inner) {
++            return f;
++        }
+         FONTS.get_or_init(|| {
+             let mut db = fontdb::Database::new();
+             for face in EXTRA.get().into_iter().flatten() {
+@@ -598,6 +602,10 @@ pub fn resolve(&self, asked: &str) -> Option<String> {
+         {
+             return Some(f);
+         }
++        // School patch 4: a school font that isn't loaded yet is asked for (the host page fetches it).
++        if self.school_is_pending(asked.trim()) {
++            Fonts::school_want(asked.trim());
++        }
+         DEFAULT_FAMILIES.iter().find_map(|f| find(f)).or_else(|| self.families.first().cloned())
+     }
+ 
+@@ -1035,3 +1043,68 @@ fn carets_stand_at_every_boundary_line_by_line() {
+         assert_eq!(c.carets[0].x_at(0), 50.0);
+     }
+ }
++
++// ----- school font library (jconnolly84/anicraft, scripts/patch_anicraft_source.py, patch 4) --
++
++/// The library after school fonts were added (each addition builds a new one; the old one is
++/// kept, as `Fonts::get` hands out `&'static` references).
++static SCHOOL_CURRENT: std::sync::RwLock<Option<&'static Fonts>> = std::sync::RwLock::new(None);
++/// Every school family the font menu offers, loaded or not (set by the host page).
++static SCHOOL_CATALOG: std::sync::RwLock<Vec<String>> = std::sync::RwLock::new(Vec::new());
++/// School families text asked for that aren't loaded yet (the host page fetches them).
++static SCHOOL_WANTED: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
++
++impl Fonts {
++    /// Add font files to the library (a new library replaces the current one). Returns how many
++    /// faces were added.
++    pub fn school_add(faces: Vec<Vec<u8>>) -> usize {
++        let mut db = Fonts::get().db.clone();
++        let before = db.len();
++        for f in faces {
++            db.load_font_data(f);
++        }
++        let added = db.len().saturating_sub(before);
++        if added > 0 {
++            let next: &'static Fonts = Box::leak(Box::new(Fonts::from_db(db)));
++            *SCHOOL_CURRENT.write().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(next);
++        }
++        added
++    }
++
++    /// The school families the font menu offers.
++    pub fn school_set_catalog(families: Vec<String>) {
++        *SCHOOL_CATALOG.write().unwrap_or_else(std::sync::PoisonError::into_inner) = families;
++    }
++
++    /// Installed families plus the school catalog, sorted, for the font menu.
++    pub fn school_menu_families(&self) -> Vec<String> {
++        let mut v = self.families.clone();
++        for f in SCHOOL_CATALOG.read().unwrap_or_else(std::sync::PoisonError::into_inner).iter() {
++            if !v.iter().any(|x| x.eq_ignore_ascii_case(f)) {
++                v.push(f.clone());
++            }
++        }
++        v.sort_by_key(|f| f.to_lowercase());
++        v
++    }
++
++    /// A school family that is in the menu but not loaded yet.
++    pub fn school_is_pending(&self, family: &str) -> bool {
++        !family.is_empty()
++            && !self.families.iter().any(|f| f.eq_ignore_ascii_case(family))
++            && SCHOOL_CATALOG.read().unwrap_or_else(std::sync::PoisonError::into_inner).iter().any(|f| f.eq_ignore_ascii_case(family))
++    }
++
++    /// Ask the host page for a school family.
++    pub fn school_want(family: &str) {
++        let mut w = SCHOOL_WANTED.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++        if !w.iter().any(|f| f == family) {
++            w.push(family.to_string());
++        }
++    }
++
++    /// The families asked for since the last call.
++    pub fn school_take_wanted() -> Vec<String> {
++        std::mem::take(&mut *SCHOOL_WANTED.lock().unwrap_or_else(std::sync::PoisonError::into_inner))
++    }
++}
 diff --git a/src/app.rs b/src/app.rs
 index 33bd421..51c062c 100644
 --- a/src/app.rs
@@ -205,8 +300,41 @@ index 365137d..2c47a06 100644
              let title = if underline { egui::WidgetText::from(crate::theme::access_key_label(label, key.map(|(i, _)| i))) } else { egui::WidgetText::from(label.as_str()) };
              let r = ui.menu_button(title, |ui| {
                  ui.set_min_width(230.0);
+diff --git a/src/panels.rs b/src/panels.rs
+index f6f45d0..1cdc42b 100644
+--- a/src/panels.rs
++++ b/src/panels.rs
+@@ -2455,8 +2455,14 @@ pub fn text_more_rows(ui: &mut egui::Ui, x: &mut TextExtra) -> Option<(&'static
+ pub fn text_style_rows(app: &mut App, ui: &mut egui::Ui, st: &mut anicraft_engine::cmds_text::TextStyle, width: Option<&mut Option<f32>>, mx: Option<&TextMixed>) -> Option<(&'static str, Value)> {
+     use anicraft_engine::doc::TextAlign;
+     let mx = mx.copied().unwrap_or_default();
+-    let families = app.font_families.get_or_insert_with(|| anicraft_engine::text::Fonts::get().families().to_vec()).clone();
++    let families = app.font_families.get_or_insert_with(|| anicraft_engine::text::Fonts::get().school_menu_families()).clone();
+     let mut out: Option<(&'static str, Value)> = None;
++    // School patch 4: a school font chosen before it was loaded is chosen now that it is here.
++    #[cfg(target_arch = "wasm32")]
++    if let Some(f) = crate::web::school_font_ready() {
++        st.font = f.clone();
++        out = Some((tr_noop!("Font"), json!({"font": f})));
++    }
+     row_prose(ui, tr!("Font"), |ui| {
+         let shown = if st.font.is_empty() { anicraft_engine::text::Fonts::get().resolve("").unwrap_or_default() } else { st.font.clone() };
+         egui::ComboBox::from_id_salt("text_font").selected_text(shown.clone()).width(ui.available_width().min(220.0)).height(320.0).show_ui(ui, |ui| {
+@@ -2465,6 +2471,12 @@ pub fn text_style_rows(app: &mut App, ui: &mut egui::Ui, st: &mut anicraft_engin
+             }
+             for f in &families {
+                 if ui.selectable_label(*f == shown, f).clicked() {
++                    // School patch 4: a school font not loaded yet is fetched first (host page).
++                    #[cfg(target_arch = "wasm32")]
++                    if anicraft_engine::text::Fonts::get().school_is_pending(f) {
++                        crate::web::school_font_wait(f);
++                        continue;
++                    }
+                     st.font = f.clone();
+                     out = Some((tr_noop!("Font"), json!({"font": f})));
+                 }
 diff --git a/src/web.rs b/src/web.rs
-index 73d41d3..1a7a41c 100644
+index 73d41d3..0c7782a 100644
 --- a/src/web.rs
 +++ b/src/web.rs
 @@ -92,6 +92,8 @@ async fn run() -> Result<(), String> {
@@ -218,7 +346,7 @@ index 73d41d3..1a7a41c 100644
                  // The start screen, unless it was switched off (ADR 0059).
                  if app.prefs.start_screen {
                      crate::start::open(&mut app);
-@@ -483,3 +485,147 @@ pub fn open_page(url: &str) -> Result<(), String> {
+@@ -483,3 +485,215 @@ pub fn open_page(url: &str) -> Result<(), String> {
      let window = web_sys::window().ok_or_else(|| tr!("this page has no window").to_string())?;
      window.open_with_url_and_target(url, "_blank").map(|_| ()).map_err(|_| tr!("the browser didn't open {url}", url = url).to_string())
  }
@@ -298,12 +426,79 @@ index 73d41d3..1a7a41c 100644
 +    });
 +    school_set(&obj, "commands", commands.as_ref());
 +    commands.forget();
++    // School patch 4: the school font library.
++    let font_catalog = Closure::<dyn FnMut(String) -> bool>::new(|json: String| match serde_json::from_str::<Vec<String>>(&json) {
++        Ok(families) => {
++            anicraft_engine::text::Fonts::school_set_catalog(families);
++            SCHOOL_FONTS_CHANGED.with(|c| c.set(true));
++            repaint();
++            true
++        }
++        Err(_) => false,
++    });
++    school_set(&obj, "fontCatalog", font_catalog.as_ref());
++    font_catalog.forget();
++    let fonts_wanted = Closure::<dyn FnMut() -> String>::new(|| serde_json::json!(anicraft_engine::text::Fonts::school_take_wanted()).to_string());
++    school_set(&obj, "fontsWanted", fonts_wanted.as_ref());
++    fonts_wanted.forget();
++    let add_fonts = Closure::<dyn FnMut(String, js_sys::Array) -> u32>::new(|family: String, files: js_sys::Array| {
++        let faces: Vec<Vec<u8>> = files.iter().filter_map(|f| f.dyn_into::<js_sys::Uint8Array>().ok()).map(|a| a.to_vec()).collect();
++        let n = anicraft_engine::text::Fonts::school_add(faces);
++        SCHOOL_FONT_WAIT.with(|w| {
++            if w.borrow().as_deref().is_some_and(|x| x.eq_ignore_ascii_case(&family)) {
++                *w.borrow_mut() = None;
++                SCHOOL_FONT_READY.with(|r| *r.borrow_mut() = Some(family.clone()));
++            }
++        });
++        SCHOOL_FONTS_CHANGED.with(|c| c.set(true));
++        repaint();
++        n as u32
++    });
++    school_set(&obj, "addFonts", add_fonts.as_ref());
++    add_fonts.forget();
 +    let _ = js_sys::Reflect::set(&window, &JsValue::from_str("anicraftSchool"), &obj);
++}
++
++thread_local! {
++    /// The school font chosen in a font menu while its file was on its way (patch 4).
++    static SCHOOL_FONT_WAIT: RefCell<Option<String>> = const { RefCell::new(None) };
++    /// That font, now loaded: the font menu makes the choice on its next frame.
++    static SCHOOL_FONT_READY: RefCell<Option<String>> = const { RefCell::new(None) };
++    /// The menu's family list must be read again.
++    static SCHOOL_FONTS_CHANGED: Cell<bool> = const { Cell::new(false) };
++}
++
++/// A school font was chosen before it was loaded: ask the host page for it (patch 4).
++pub fn school_font_wait(family: &str) {
++    anicraft_engine::text::Fonts::school_want(family);
++    SCHOOL_FONT_WAIT.with(|w| *w.borrow_mut() = Some(family.to_string()));
++    SCHOOL_FONT_READY.with(|r| *r.borrow_mut() = None);
++    let found = family.to_string();
++    SCHOOL_STATE_NOTE.with(|n| *n.borrow_mut() = Some(found));
++    repaint();
++}
++
++thread_local! {
++    /// The family last asked for from a font menu (shown in `state()` as `font_waiting`).
++    static SCHOOL_STATE_NOTE: RefCell<Option<String>> = const { RefCell::new(None) };
++}
++
++/// The waited-for school font, once it is loaded (taken once).
++pub fn school_font_ready() -> Option<String> {
++    let f = SCHOOL_FONT_READY.with(|r| r.borrow_mut().take());
++    if f.is_some() {
++        SCHOOL_STATE_NOTE.with(|n| *n.borrow_mut() = None);
++    }
++    f
 +}
 +
 +/// At the start of each frame (where a picked file is handled): the host page's commands run,
 +/// and the state it can read is brought up to date.
 +pub fn school_frame(app: &mut crate::app::App) {
++    // School patch 4: the font menu reads its families again after the school list changed.
++    if SCHOOL_FONTS_CHANGED.with(|c| c.replace(false)) {
++        app.font_families = None;
++    }
 +    let queue = SCHOOL_QUEUE.with(|q| std::mem::take(&mut *q.borrow_mut()));
 +    for (t, id, params, request) in queue {
 +        let params: serde_json::Value = serde_json::from_str(&params).unwrap_or_else(|_| serde_json::json!({}));
@@ -362,6 +557,7 @@ index 73d41d3..1a7a41c 100644
 +        "start_screen": app.start.is_some(),
 +        "status": app.status.as_ref().map(|st| st.text.clone()),
 +        "status_error": app.status.as_ref().is_some_and(|st| st.error),
++        "font_waiting": SCHOOL_STATE_NOTE.with(|n| n.borrow().clone()),
 +    })
 +    .to_string();
 +    SCHOOL_STATE.with(|c| *c.borrow_mut() = state);

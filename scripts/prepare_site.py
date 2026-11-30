@@ -28,6 +28,23 @@ for asset in (root / 'host').rglob('*'):
         target = site / asset.relative_to(root / 'host')
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(asset, target)
+# The school font library (same files as PhotoCraft / VectorCraft; scripts/sync_font_library.py),
+# served at school-fonts/: every file checked against the manifest, each family's licence kept.
+library = root / 'font-library'
+described = json.loads((library / 'school-fonts.json').read_text(encoding='utf-8'))
+faces = 0
+for line in (library / 'fonts/manifest.txt').read_text(encoding='utf-8').splitlines():
+    if line.strip() and not line.startswith('#'):
+        cells = [c.strip() for c in line.split('|')]
+        rel, licence, digest = cells[2], cells[5], cells[6]
+        assert rel.startswith('fonts/') and '..' not in Path(rel).parts, rel
+        assert hashlib.sha256((library / rel).read_bytes()).hexdigest() == digest, f'Font differs from its manifest: {rel}'
+        assert (library / licence).is_file(), f'Missing licence: {licence}'
+        faces += 1
+assert faces == sum(len(f['faces']) for f in described['families']), 'school-fonts.json is out of date: run scripts/sync_font_library.py'
+shutil.copytree(library, site / 'school-fonts')
+print(f'Staged the school font library: {len(described["families"])} families, {faces} faces.')
+
 index = site / 'index.html'
 html = index.read_text(encoding='utf-8')
 for asset in list(site.glob('*.js')) + list(site.glob('*.css')):

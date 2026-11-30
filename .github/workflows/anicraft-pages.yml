@@ -6,6 +6,7 @@ on:
     paths:
       - 'build/**'
       - 'host/**'
+      - 'font-library/**'
       - 'scripts/prepare_site.py'
       - '.github/workflows/anicraft-pages.yml'
   workflow_dispatch:
