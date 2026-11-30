@@ -17,9 +17,12 @@
 
   let opened = false; // a document of the student's is open (not just the sample)
   function close() { welcome.hidden = true; H.focusEditor(); }
+  let ready = false;
   function open() {
     welcome.hidden = false;
-    show('welcome-main');
+    // Until the editor has loaded only the loading message shows: nothing to click too early.
+    show(ready ? 'welcome-main' : '');
+    $('welcome-loading').hidden = ready;
     $('w-resume').hidden = !H.hasRecovery();
   }
   H.openWelcome = open;
@@ -88,8 +91,9 @@
     // The tools button follows the workspace AniCraft starts in.
     try { more = JSON.parse(localStorage.getItem('anicraft.prefs')).workspaces.current !== 'Simple'; } catch (e) { more = false; }
     $('toggle-tools').textContent = more ? 'Simple tools' : 'More tools';
+    ready = true;
     $('welcome-loading').hidden = true;
-    $('welcome-main').hidden = false;
+    if (!welcome.hidden) show('welcome-main');
     $('w-resume').hidden = !H.hasRecovery();
   });
 
