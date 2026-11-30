@@ -19,7 +19,7 @@
   // The "Simple" workspace: stage, tools, timeline with layers, Properties and Library.
   const SIMPLE = {
     left: { groups: [], size: null, collapsed: false },
-    right: { groups: [{ tabs: ['properties'], active: 0, share: 5.8, folded: false }, { tabs: ['library'], active: 0, share: 3.2, folded: false }], size: null, collapsed: false },
+    right: { groups: [{ tabs: ['properties'], active: 0, share: 5.8, folded: false }, { tabs: ['library'], active: 0, share: 3.2, folded: false }], size: 250, collapsed: false },
     top: { groups: [], size: null, collapsed: false },
     bottom: { groups: [{ tabs: ['timeline'], active: 0, share: 1.0, folded: false }], size: null, collapsed: false },
     floating: [],
