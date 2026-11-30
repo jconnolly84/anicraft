@@ -19,6 +19,8 @@ that moves the code stops the build instead of silently building something diffe
                               and refused if a shortcut or anything else asks for them
      state()                  JSON: document size, fps, dirty, start screen open, status line
      commands()               JSON: every registry command (id, label, menu, shortcut)
+   Two host-only ids go through run(): "school.workspace" {key} switches the workspace (as
+   Window > Workspace does) and "school.workspace_reset" resets the current one.
    Commands run at the start of the next frame, exactly where the editor handles a file the
    browser's picker delivered.
 2. School templates (crates/doc/src/templates.rs): Animated logo (1920x1080, 25 fps, 5 s),
@@ -143,7 +145,17 @@ pub fn school_frame(app: &mut crate::app::App) {
     for (t, id, params, request) in queue {
         let params: serde_json::Value = serde_json::from_str(&params).unwrap_or_else(|_| serde_json::json!({}));
         let before = app.status.as_ref().map(|s| s.text.clone());
-        let reply = if request {
+        let reply = if id == "school.workspace" {
+            // Window > Workspace from the host page ("Simple tools" / "More tools").
+            let key = params.get("key").and_then(|k| k.as_str()).unwrap_or("essentials").to_string();
+            app.switch_workspace(&key);
+            app.dock_changed();
+            serde_json::json!({"ok": true, "result": {"current": app.prefs.workspaces.current}})
+        } else if id == "school.workspace_reset" {
+            app.reset_workspace();
+            app.dock_changed();
+            serde_json::json!({"ok": true})
+        } else if request {
             app.request(&id, params);
             serde_json::json!({"ok": true})
         } else {
