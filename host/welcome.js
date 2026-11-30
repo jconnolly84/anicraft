@@ -72,7 +72,7 @@
   $('open-welcome').addEventListener('click', open);
   $('save-project').addEventListener('click', async () => {
     // As File › Save: asks for a name the first time, then downloads the .anicraft file.
-    await H.run('file.save', {}, true);
+    await H.run('school.invoke', { id: 'file.save' });
     H.focusEditor();
   });
   let more = false;

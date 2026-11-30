@@ -20,8 +20,9 @@ that moves the code stops the build instead of silently building something diffe
                               and refused if a shortcut or anything else asks for them
      state()                  JSON: document size, fps, dirty, start screen open, status line
      commands()               JSON: every registry command (id, label, menu, shortcut)
-   Two host-only ids go through run(): "school.workspace" {key} switches the workspace (as
-   Window > Workspace does) and "school.workspace_reset" resets the current one.
+   Host-only ids that go through run(): "school.invoke" {id} runs a command as its menu item or
+   shortcut does (asking for a name or file first), "school.workspace" {key} switches the
+   workspace (as Window > Workspace does) and "school.workspace_reset" resets the current one.
    Commands run at the start of the next frame, exactly where the editor handles a file the
    browser's picker delivered.
 2. School templates (crates/doc/src/templates.rs): Animated logo (1920x1080, 25 fps, 5 s),
@@ -30,7 +31,7 @@ that moves the code stops the build instead of silently building something diffe
    File > New from Template; upstream's own six templates stay after them.
 3. Hidden commands (src/menus.rs, src/dialogs.rs, src/app.rs): the menus and the command
    palette leave out what `hide()` listed ("menu:<Top>" hides a whole top-level menu) and
-   App::run / App::request / App::perform refuse it with a status-bar message (so shortcuts
+   App::invoke / run / request / perform refuse it with a status-bar message (so shortcuts
    can't reach it either).
 """
 from pathlib import Path
@@ -154,6 +155,16 @@ pub fn school_frame(app: &mut crate::app::App) {
             app.switch_workspace(&key);
             app.dock_changed();
             serde_json::json!({"ok": true, "result": {"current": app.prefs.workspaces.current}})
+        } else if id == "school.invoke" {
+            // As a menu click or shortcut: asks for a name or file first when the command needs one.
+            let target = params.get("id").and_then(|k| k.as_str()).unwrap_or("").to_string();
+            match anicraft_engine::commands().into_iter().find(|c| c.id == target) {
+                Some(spec) => {
+                    app.invoke(spec.id);
+                    serde_json::json!({"ok": true})
+                }
+                None => serde_json::json!({"ok": false, "error": "unknown command"}),
+            }
         } else if id == "school.workspace_reset" {
             app.reset_workspace();
             app.dock_changed();
@@ -249,6 +260,20 @@ replace(dialogs, """    let mut v: Vec<Entry> = commands().into_iter().filter(ru
     // School build: the command palette leaves out what the host page hid.
     #[cfg(target_arch = "wasm32")]
     v.retain(|e| !matches!(e, Entry::Command(c) if crate::web::school_hidden(c.id)));
+""")
+
+replace(app, """            other => other,
+        };
+        if let Some(why) = platform::unavailable(id) {
+""", """            other => other,
+        };
+        // School build: commands that don't work in a browser are switched off (host page).
+        #[cfg(target_arch = "wasm32")]
+        if crate::web::school_hidden(id) {
+            self.status_err("That isn't available in the browser version.");
+            return;
+        }
+        if let Some(why) = platform::unavailable(id) {
 """)
 
 # ---- 2. school templates --------------------------------------------------------------------
