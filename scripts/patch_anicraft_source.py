@@ -14,7 +14,8 @@ that moves the code stops the build instead of silently building something diffe
      request(id, paramsJson)  -> ticket   run it as the person's own click would (asks first
                                           about unsaved work, opens pickers, etc.)
      result(ticket)           -> JSON string once the command has run, else undefined
-     open(cmd, name, bytes)   open a file the page read ("file.open" or "file.import")
+     open(cmd, name, bytes)   open a file the page read ("file.open", "file.import",
+                              "file.import_to_library" or "data.import_table")
      hide(jsonArrayOfIds)     commands that do not work in a browser: left out of the menus
                               and refused if a shortcut or anything else asks for them
      state()                  JSON: document size, fps, dirty, start screen open, status line
@@ -108,7 +109,8 @@ fn school_install() {
     let open = Closure::<dyn FnMut(String, String, js_sys::Uint8Array)>::new(|cmd: String, name: String, bytes: js_sys::Uint8Array| {
         let cmd: &'static str = match cmd.as_str() {
             "file.import" => "file.import",
-            "file.import_library" => "file.import_library",
+            "file.import_to_library" => "file.import_to_library",
+            "data.import_table" => "data.import_table",
             _ => "file.open",
         };
         PICKED.with(|p| p.borrow_mut().push(Picked { cmd, name, data: Ok(bytes.to_vec()) }));
