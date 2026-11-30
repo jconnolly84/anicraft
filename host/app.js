@@ -56,7 +56,9 @@
       p.autosave = true;
       p.autosave_secs = 30; // a crash copy every 30 s (AniCraft's default is 60 s)
       p.autosave_edits = 10; // ...or after 10 changes
-      p.start_screen = false; // this page's welcome screen takes its place
+      // AniCraft's own start screen stays on behind this page's welcome screen: a template then
+      // replaces the untouched start document instead of opening in a second tab.
+      p.start_screen = true;
       localStorage.setItem('anicraft.prefs', JSON.stringify(p));
     });
   }
