@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tweens · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html" aria-current="page">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="tweens">Tweens</h1>
+<p>A tween fills in the frames between two poses, so you draw the key moments and AniCraft does the
+in-betweens. This chapter covers the three kinds of tween, easing, shape hints, the Motion
+Editor and motion paths.</p>
+<p>A note on keys: AniCraft uses <strong>Ctrl</strong> on Windows and Linux and <strong>⌘</strong> (Command) on macOS, and
+<strong>Alt</strong> is <strong>⌥</strong> (Option) on macOS. So <strong>Ctrl+Shift+H</strong> is <strong>⇧⌘H</strong> on a Mac.</p>
+<h2 id="which-tween-should-i-use">Which tween should I use?</h2>
+<table><thead><tr><th>Tween</th><th>Best for</th><th>On the timeline</th></tr></thead><tbody>
+<tr><td><strong>Classic tween</strong></td><td>Moving, scaling, rotating and fading an object between two keyframes.</td><td>Violet span</td></tr>
+<tr><td><strong>Shape tween</strong></td><td>Morphing one shape into another: a square into a star, a blob into a splash.</td><td>Amber span</td></tr>
+<tr><td><strong>Motion tween</strong></td><td>Animating an object property by property, with its own curves and a path you can bend.</td><td>Sky-blue span</td></tr>
+</tbody></table>
+<p>All three show the same everywhere: on the stage, in Test Movie and in every export.</p>
+<p>You can create any of them from the <strong>Insert</strong> menu, from the right-click menu on the frames,
+from the tween menu in the timeline header, or from <strong>Properties › Frame</strong>.</p>
+<h2 id="classic-tweens">Classic tweens</h2>
+<p>A classic tween runs from one keyframe to the next.</p>
+<ol>
+<li>Put your object on a keyframe. A symbol instance works best (<strong>F8</strong> converts a selection to
+a symbol).</li>
+<li>Go to a later frame and press <strong>F6</strong> to make a keyframe there.</li>
+<li>Move, scale, rotate or fade the object on the new keyframe.</li>
+<li>Click a frame in the span between them and choose <strong>Insert › Create Classic Tween</strong>.</li>
+</ol>
+<p>Play it with <strong>Enter</strong>. If you change the object on a frame in the middle of a classic tween,
+AniCraft adds a keyframe there for you.</p>
+<p>To take a tween away, choose <strong>Insert › Remove Tween</strong>. The frames keep the first keyframe's
+artwork.</p>
+<h3 id="squash-and-stretch-that-keeps-its-area">Squash and stretch that keeps its area</h3>
+<p>A ball squashed to half its height should spread to twice its width, and stay that full on
+the way. A tween normally moves width and height in straight lines, so the frames in between
+come out bigger than either keyframe. Turn on <strong>Keep area</strong> in <strong>Properties › Frame</strong> and the
+tween scales the way a squash does: from 100 × 100 % to 200 × 50 %, the halfway frame is about
+141 × 71 %, and the area is the same on every frame.</p>
+<ul>
+<li>It works on classic, shape and motion tweens, one tween at a time, and is off until you turn
+it on. Your eases apply as before.</li>
+<li>If the two keyframes have different areas, the area changes smoothly from one to the other.</li>
+<li>An object that is flipped on one keyframe and not on the other tweens the usual way.</li>
+<li>On a <strong>motion tween</strong> you only need to key one direction. Stretch the width at a later
+frame and the height squashes by itself to keep the area of the first frame. Key the height
+too whenever you want to set it yourself. The Motion Editor has the same <strong>Keep area</strong>
+checkbox and draws the curve the height follows.</li>
+<li>Every export shows the same squash.</li>
+</ul>
+<h2 id="easing">Easing</h2>
+<p>Easing makes motion speed up or slow down instead of moving at one steady pace. Pick an ease
+for a classic or shape tween in either of these places:</p>
+<ul>
+<li>the ease menu in the timeline header (it appears while the playhead is in a tween);</li>
+<li><strong>Properties › Frame › Ease</strong>, which also shows a small picture of the curve (click it to
+edit the curve).</li>
+</ul>
+<p>The menu holds:</p>
+<ul>
+<li><strong>No Ease</strong>: a steady pace.</li>
+<li><strong>Classic Ease</strong>: one <strong>Strength</strong>, from −100 (starts slowly) to +100 (ends slowly).</li>
+<li><strong>Quad, Cubic, Quart, Quint, Sine, Back, Circ, Bounce and Elastic</strong>, each <strong>In</strong>, <strong>Out</strong> and
+<strong>In Out</strong>, drawn as small curves. An In ease starts slowly, an Out ease ends slowly, In Out
+does both. Quad to Quint get steeper in turn; Back overshoots a little and comes back;
+Bounce lands like a dropped ball; Elastic springs past the end and settles.</li>
+<li>The eases you saved in this document (see below).</li>
+<li><strong>Edit Ease…</strong>, which opens the Custom Ease window.</li>
+</ul>
+<h3 id="custom-eases">Custom eases</h3>
+<p>The <strong>Custom Ease</strong> window (Edit Ease…, the ✎ button in Properties, or <strong>Edit Ease…</strong> on the
+span's right-click menu) shows the ease as a graph: time goes across, progress goes up from
+0 % (the first keyframe) to 100 % (the next), and the curve may go above or below them for an
+overshoot or a wind-up.</p>
+<ul>
+<li>Click the curve to add a point. The shape doesn't change until you move it.</li>
+<li>Drag a point, or the handles of the selected point, to shape the curve. Each drag is one
+undo step. A point can't pass its neighbours, so time never runs backwards.</li>
+<li>Double-click a point to make it smooth (handles in line) or a corner. Right-click a point to
+delete it. The two ends stay where they are.</li>
+<li>The selected point's <strong>Time</strong> and <strong>Value</strong> can be typed below the graph.</li>
+<li>With the graph focused, the keyboard does the same: <code>[</code> and <code>]</code> pick a point, the arrows move
+it (Shift moves ten times further), <code>S</code> makes it smooth or a corner, <code>+</code> adds a point after
+it, and Delete removes it.</li>
+</ul>
+<p>Picking a preset and then dragging its curve turns it into a custom ease. <strong>Reset</strong> goes back
+to No Ease.</p>
+<p><strong>Ease each property separately</strong> gives a classic tween one ease for each of <strong>Position</strong>,
+<strong>Rotation</strong>, <strong>Scale</strong>, <strong>Colour</strong> and <strong>Filters</strong>: pick one at the top of the window and
+shape its curve. Turn it off to use one ease for everything again. (Shape tweens have one
+ease.)</p>
+<h3 id="saving-and-copying-eases">Saving and copying eases</h3>
+<p>Type a name beside <strong>Save as</strong> and click <strong>Save</strong> to keep the ease in the document. Saved eases
+appear in every ease menu, for classic tweens and Motion Editor properties alike. A tween
+given a saved ease gets a copy of its curve, so changing or deleting the saved ease later
+doesn't change tweens that already use it. Click a saved ease's name under the buttons to edit
+it, rename it or delete it.</p>
+<p><strong>Copy Ease</strong> and <strong>Paste Ease</strong> (in the window, or on the span's right-click menu) carry an
+ease from one tween, property group or Motion Editor segment to another.</p>
+<p>Motion tweens have their own easing per property: see <a href="#the-motion-editor">The Motion Editor</a>.</p>
+<h2 id="shape-tweens">Shape tweens</h2>
+<p>A shape tween morphs the shapes on one keyframe into the shapes on the next, even when they're
+built quite differently (one blob into two, for example).</p>
+<ol>
+<li>Draw a shape on a keyframe. Use plain shapes, not symbols.</li>
+<li>Make a blank keyframe later on (<strong>F7</strong>) and draw a different shape there.</li>
+<li>Click a frame between them and choose <strong>Insert › Create Shape Tween</strong>.</li>
+</ol>
+<p>Fills, strokes, gradients and stroke widths blend as the shape changes. To switch a span between
+a classic and a shape tween, use the tween menu in the timeline header or <strong>Properties › Frame ›
+Kind</strong>; the easing is kept.</p>
+<h3 id="shape-hints">Shape hints</h3>
+<p>Sometimes a morph twists or folds in a way you don't want. Shape hints tell AniCraft which
+point on the first shape becomes which point on the last.</p>
+<ol>
+<li>Put the playhead on the shape tween's first keyframe.</li>
+<li>Choose <strong>Modify › Shape › Add Shape Hint</strong> (<strong>Ctrl+Shift+H</strong>). A lettered marker, starting
+at <strong>a</strong>, appears at the centre of the shape.</li>
+<li>Drag the marker onto an edge of the shape. It snaps to the nearest edge.</li>
+<li>Go to the last keyframe and drag the same letter onto the matching edge there.</li>
+<li>Add more hints the same way, up to <strong>z</strong>, working round the shape in order.</li>
+</ol>
+<p>The colours tell you where each hint stands: rose until it's placed, amber once it's placed on
+the first keyframe, and mint on the last. Right-click a hint to remove it, or choose <strong>Modify ›
+Shape › Remove All Hints</strong>. <strong>Ctrl+Z</strong> undoes either.</p>
+<p>Not there yet: a <strong>View</strong> menu switch to hide the hints, and hints inside a symbol you're editing
+in place.</p>
+<h2 id="motion-tweens">Motion tweens</h2>
+<p>A motion tween animates one object, and gives every property its own timing. There are no
+keyframes in the middle of the span: instead, each property (X, Y, scale, rotation, skew, alpha
+and the colour effects) has <strong>property keyframes</strong> wherever you need them.</p>
+<h3 id="creating-a-motion-tween">Creating a motion tween</h3>
+<ol>
+<li>Place an object on a keyframe.</li>
+<li>With the playhead on that span, choose <strong>Insert › Create Motion Tween</strong>.</li>
+</ol>
+<p>If the keyframe holds several objects, they become one graphic symbol first. If the span is only
+one frame long, it grows to a second's worth of frames. Both work as they do in Animate.</p>
+<h3 id="adding-property-keyframes">Adding property keyframes</h3>
+<p>Move the playhead to any frame inside the span and change the object: move it, scale it, rotate
+it or fade it. AniCraft keys just the properties you changed, at that frame. A diamond on the
+span marks each frame with property keyframes.</p>
+<p>Press <strong>F6</strong> inside the span to key every property at once.</p>
+<h2 id="the-motion-editor">The Motion Editor</h2>
+<p>The Motion Editor shows a motion tween's properties as curves you can shape.</p>
+<p><img src="images/motion-editor.png" alt="The Motion Editor with a property&#39;s curve and ease handles" /></p>
+<p>Open it with the <strong>Motion Editor</strong> tab beside <strong>Timeline</strong>, <strong>Window › Motion Editor</strong>, or a
+double-click on a motion span.</p>
+<p>On the left is the list of properties, with each one's value at the playhead.</p>
+<ul>
+<li>Drag a value to change it and key it at the playhead.</li>
+<li>Click the diamond (◇) next to a property to add a keyframe there, or to remove the one that's
+there.</li>
+<li><strong>Add Colour Effect</strong> lists a colour effect style's properties (such as brightness or tint) so
+you can key them.</li>
+</ul>
+<p>On the right is the selected property's curve:</p>
+<ul>
+<li>drag a key up or down to change its value;</li>
+<li>drag a key sideways to move it in time (see below);</li>
+<li>drag the two handles of a segment to shape its ease (overshoot is allowed, for a bounce or a
+wind-up);</li>
+<li>double-click to add a key;</li>
+<li>click to move the playhead.</li>
+</ul>
+<p>Under <strong>Ease</strong>, pick a preset or a saved ease for the segment at the playhead, or click ✎ to
+shape it in the Custom Ease window. Eases that one curve can't draw (Bounce, Elastic, custom
+eases of several points) show no handles in the graph: shape them in the window. <strong>Same for
+all</strong> gives every property's segment there the same ease. Each drag is one undo step.</p>
+<p><strong>Remove Tween</strong> takes the motion tween away, leaving the object as it is on the span's first
+frame.</p>
+<h3 id="animating-filters">Animating filters</h3>
+<p>A movie clip or button with filters (see <strong>Properties › Filters</strong>) lists each filter in the
+Motion Editor, below the colour effect, with its numbers under its name: <strong>Blur X</strong> and <strong>Blur Y</strong>,
+<strong>Strength</strong>, <strong>Angle</strong> and <strong>Distance</strong> for the shadows, glows and bevels, and <strong>Brightness</strong>,
+<strong>Contrast</strong>, <strong>Saturation</strong> and <strong>Hue</strong> for Adjust Color. They key, curve, ease and retime like
+any other property, so a blur can sharpen with an ease-out and then pulse.</p>
+<p>You can also change a filter in <strong>Properties › Filters</strong> with the playhead inside the tween: the
+value you changed gets a key there, as moving the object does. Reordering or removing filters
+takes their keys along with them.</p>
+<p><strong>Colours.</strong> Under a filter's numbers there is a row for each of its colours: <strong>Colour</strong> for a
+Drop Shadow or a Glow, <strong>Shadow</strong> and <strong>Highlight</strong> for a Bevel, and <strong>Stop 1</strong>, <strong>Stop 2</strong>… for
+the ramp of a Gradient Glow or Gradient Bevel. The swatch shows the colour at the playhead;
+click it and pick a colour to key it there. The diamond adds or removes the colour's key. To
+shape how the colour changes, click the row: it opens to <strong>Red</strong>, <strong>Green</strong>, <strong>Blue</strong> and
+<strong>Alpha</strong>, each with a curve and eases of its own, and a strip along the bottom of the graph
+shows the whole colour across the tween. Colours change the same way a Tint does, so a glow
+and a tint you keyed alike stay alike.</p>
+<p><strong>Quality and the switches.</strong> <strong>Quality</strong>, <strong>Inner</strong>, <strong>Knockout</strong> and <strong>Hide object</strong> come
+last. They can't be half on, so a key holds until the next key: tick <strong>Knockout</strong> at frame 20
+and the artwork is knocked out from frame 20 on, not gradually. Their curves are steps and
+they take no ease. A filter's Type (inner, outer, full) and its eye (on or off) aren't
+animated; they stay as the object has them.</p>
+<p>Text takes filters too (see <a href="text.html#filters-on-text">Text</a>), and they animate the same way.</p>
+<h3 id="moving-keys-in-time">Moving keys in time</h3>
+<p>Drag a key <strong>sideways</strong> to move it to another frame. It snaps to whole frames, carries its value
+and ease with it, and never passes the key before or after it on the same property (it stops
+next to that key). A drag goes either sideways or up and down, depending on which way you first
+move the pointer, so retiming never changes a value by accident.</p>
+<p>To move several keys together:</p>
+<ul>
+<li><strong>Shift-click</strong> (or Ctrl-click) keys to pick them. The pick stays when you switch to another
+property, so you can pick keys of X, Y and rotation and move them as one.</li>
+<li>The <strong>All</strong> lane under the frame numbers has a diamond on every frame that holds a key. Click
+one to pick every property's keys on that frame, then drag it to move them all.</li>
+</ul>
+<p>With the curve focused (click it, or Tab to it), <strong>Left</strong> and <strong>Right</strong> move the picked keys one
+frame; with <strong>Shift</strong>, ten frames. Each drag, and each key press, is one undo step.</p>
+<p>On a motion path, a frame pinned to a path point keeps its X and Y keys together: moving one
+moves both, and the pin moves with them.</p>
+<h2 id="retiming-tweens-on-the-timeline">Retiming tweens on the timeline</h2>
+<ul>
+<li><strong>Stretch a tween</strong>: drag the right edge of a span. On a motion tween its property keyframes
+stretch in proportion, as in Animate: a key halfway through stays halfway through. Hold
+<strong>Shift</strong> while you let go to keep the keys on their frames instead. The readout beside the
+edge shows the new length and what happens to the keys. Later frames on the layer move with
+the edge. Classic and shape tweens get longer or shorter the same way.</li>
+<li><strong>Move a tween</strong>: click a motion tween span to pick the whole span (Ctrl-click picks a single
+frame), then drag it. A selection that covers whole classic or shape tween spans moves the
+same way. The span keeps its length and its tween, and replaces what it lands on. The frames
+it leaves become empty.</li>
+<li><strong>Copy a tween</strong>: hold <strong>Alt</strong> while you drag. The original stays where it was.</li>
+<li><strong>Split Motion</strong>: right-click a motion tween on any frame after its first and choose <strong>Split
+Motion</strong>, or use <strong>Modify › Timeline › Split Motion</strong>. You get two tweens, and the object
+moves exactly as it did before.</li>
+<li><strong>Join Motion</strong>: put the playhead on a motion tween that has another motion tween of the same
+object right after it, and choose <strong>Join Motion</strong> from the right-click menu or <strong>Modify ›
+Timeline</strong>. To join more than two, select frames across all of them first. Tweens you split
+join back exactly as they were. Other tweens keep how the object looks on every frame. Join
+Motion doesn't join two tweens with their own motion paths yet, and it won't join a keyframe
+that has a sound or actions on it (move those first).</li>
+</ul>
+<h2 id="motion-paths">Motion paths</h2>
+<p>When you select a motion tween's object, or a frame of its span, the stage shows the path the
+object travels, with a dot for every frame. A straight path appears as soon as the object
+moves.</p>
+<h3 id="bending-the-path">Bending the path</h3>
+<ul>
+<li>With the <strong>Selection</strong> tool (<strong>V</strong>), drag the path to bend it, or drag an end to change where
+the motion starts or finishes.</li>
+<li>With the <strong>Subselection</strong> tool (<strong>A</strong>), drag the path's points and their handles. Smooth points
+stay smooth; hold <strong>Alt</strong> to move one handle on its own.</li>
+</ul>
+<p>The object follows the path at the pace its X and Y curves set, so your eases carry over.</p>
+<h3 id="adding-and-removing-path-points">Adding and removing path points</h3>
+<ul>
+<li>With the Subselection tool, double-click the path to add a point. Nothing moves when you do.</li>
+<li>With the <strong>Pen</strong> tool (<strong>P</strong>), <strong>Alt</strong>-click the path to add a point.</li>
+<li><strong>Shift</strong>-click to select several points, then press <strong>Delete</strong> to remove them. The path refits
+through the rest. The two ends always stay, because that's where the motion starts and ends.</li>
+<li>Right-click a point for <strong>Make Smooth</strong>, <strong>Make Corner</strong> and <strong>Straighten Path</strong>.</li>
+</ul>
+<h3 id="moving-the-whole-path">Moving the whole path</h3>
+<p><strong>Ctrl</strong>-drag the path or its object to move the whole path, or type a new position in
+<strong>Properties › Frame › Path start</strong>. The timing stays exactly as it was.</p>
+<h3 id="orient-to-path-and-straighten">Orient to path and Straighten</h3>
+<p>In <strong>Properties › Frame</strong>, turn on <strong>Orient to path</strong> to make the object turn as the path turns,
+like a car following a road. <strong>Straighten</strong> goes back to a straight path.</p>
+<h3 id="points-pinned-to-frames">Points pinned to frames</h3>
+<p>When you move the object at a frame in the middle of the span, the path gets a point there that
+is <strong>pinned</strong> to that frame: the object passes exactly through that point on that frame, however
+else you reshape the path. After the last pinned point, the path carries on to the new place.</p>
+<ul>
+<li>Pinned points show on the stage as diamonds with their frame number. You can drag them with the
+Selection tool.</li>
+<li>With the Subselection tool, right-click any point and choose <strong>Pin to Frame</strong> to pin it to the
+playhead's frame, or <strong>Unpin from Frame</strong> to let it shape the path only.</li>
+<li><strong>Properties › Frame</strong> has <strong>Pin Here</strong> and <strong>Unpin</strong> for the playhead's frame.</li>
+<li>Pressing <strong>F6</strong> inside the span pins a point where the object is.</li>
+</ul>
+<p>The path's two ends are always pinned. In the Motion Editor, a pinned frame's X and Y keys are
+blue; dragging one moves its point. On the timeline, pinned frames have a larger diamond.</p>
+<p>Not there yet: retiming a pin by dragging its key, two pins on one point, selecting path points
+with a marquee, and nudging or transforming a whole path.</p>
+<h2 id="following-a-drawn-path-with-a-classic-tween">Following a drawn path with a classic tween</h2>
+<p>Classic tweens can follow a path too, using a motion guide layer. See
+<a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a>.</p>
+<h2 id="tweens-in-animate-files">Tweens in Animate files</h2>
+<p>When you open an Animate document, its classic tweens (with their eases, custom eases of any
+number of points and eases set per property included), shape tweens and shape hints come
+across. Motion tweens and their motion paths don't come across from Animate files
+yet. See <a href="opening-animate-files.html">Opening Animate files</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li>Layers, keyframes and onion skin: <a href="timeline.html">The timeline</a>.</li>
+<li>Make your movie respond to clicks: <a href="interactivity.html">Interactivity</a>.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="timeline.html">Previous: The timeline</a><a rel="next" href="masks-guides-camera-bones.html">Next: Masks, guides, camera and bones</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

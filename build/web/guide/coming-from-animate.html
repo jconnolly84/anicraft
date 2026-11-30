@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming from Animate · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html" aria-current="page">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="coming-from-animate">Coming from Animate</h1>
+<p>If you already know Adobe Animate (or Flash before it), most of AniCraft will feel familiar. This
+chapter maps what you know to where it is in AniCraft, lists the keys that work the same, and is
+honest about what differs and what isn't there yet.</p>
+<p>AniCraft is an independent, open-source project, and is not affiliated with or endorsed by Adobe.</p>
+<p>On macOS, press ⌘ where this guide says Ctrl, and ⌥ where it says Alt.</p>
+<h2 id="panels">Panels</h2>
+<p>AniCraft opens with its panels docked as in Animate's Essentials: tools on the left, the stage
+in the middle, Properties and the Library on the right, and the timeline at the bottom. As in
+Animate, you drag a panel's tab to dock it elsewhere (the timeline above the stage, for
+example), stack it with other panels or float it, and <strong>Window › Workspace</strong> has Essentials,
+Animator and Designer, plus your own saved workspaces and Reset.</p>
+<table><thead><tr><th>In Animate</th><th>In AniCraft</th></tr></thead><tbody>
+<tr><td>Tools</td><td>The tools column on the left. A drawing tool's options show at the top of Properties while it is active.</td></tr>
+<tr><td>Timeline</td><td>The timeline at the bottom (<strong>Window › Timeline</strong>).</td></tr>
+<tr><td>Properties</td><td>Properties on the right (<strong>Window › Properties</strong>).</td></tr>
+<tr><td>Library</td><td>The Library on the right (<strong>Window › Library</strong>).</td></tr>
+<tr><td>Motion Editor</td><td>A tab beside the timeline (<strong>Window › Motion Editor</strong>).</td></tr>
+<tr><td>Actions (<strong>F9</strong>)</td><td>The Actions panel, same key (<strong>Window › Actions</strong>).</td></tr>
+<tr><td>Movie Explorer (<strong>Alt+F3</strong>)</td><td>Same key; a tab next to the Library (<strong>Window › Movie Explorer</strong>).</td></tr>
+<tr><td>Output</td><td>The Output panel inside Test Movie, and <strong>Window › Output</strong>, which keeps the last run's lines.</td></tr>
+<tr><td>Align</td><td>The Align panel on the right, and <strong>Modify › Align</strong>.</td></tr>
+<tr><td>History</td><td>The History panel on the right. Ctrl+click steps, then Save As Command… (<a href="saved-commands.html">saved commands</a>).</td></tr>
+<tr><td>Color and Swatches</td><td><strong>Window › Colour</strong> (stroke and fill, Swap, Black and White). Click the Fill or Stroke squares in the Tools panel, the Colour panel, or any colour swatch in Properties: web-safe swatches, a mixer, a hex field and an alpha. A solid fill's alpha is its own (0% is a clear fill, which is not the same as no fill). The fill's picker also sets its type (None, Solid, Linear, Radial, Bitmap) and a gradient's stops, each with its own alpha, overflow and Linear RGB, like the Color panel. <strong>Window › Swatches</strong> keeps the document's colours and gradients (click applies to the active stroke or fill, drag to reorder, import and export swatch files and GIMP <code>.gpl</code> palettes; not Adobe <code>.aco</code>/<code>.ase</code>/<code>.clr</code>).</td></tr>
+<tr><td>Transform and Info</td><td>Position, scale and rotation rows in Properties, and the Free Transform tool.</td></tr>
+<tr><td>Scene</td><td>The scene menu at the top left of the stage, <strong>Insert › New Scene</strong> and <strong>Modify › Scene</strong>.</td></tr>
+<tr><td>Find and Replace</td><td><strong>Edit › Find and Replace</strong> (<strong>Ctrl+F</strong>).</td></tr>
+<tr><td>Publish Settings</td><td><strong>File › Publish Settings…</strong> (<strong>Ctrl+Shift+F12</strong>).</td></tr>
+</tbody></table>
+<p>Not in AniCraft yet: Components, Code Snippets, the Assets panel, and moving the Tools panel.
+See <a href="workspace.html">The workspace</a> for a tour.</p>
+<h2 id="tools-and-their-keys">Tools and their keys</h2>
+<p>Each tool has the key you already know.</p>
+<table><thead><tr><th>Tool</th><th>Key</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Selection</td><td><strong>V</strong></td><td>Selects raw strokes and fills with the dot pattern; drag an edge to bend it.</td></tr>
+<tr><td>Subselection</td><td><strong>A</strong></td><td>Points and handles, on raw drawings and drawing objects.</td></tr>
+<tr><td>Free Transform</td><td><strong>Q</strong></td><td>Scale, skew (drag the line between two handles), rotate and move; Shift and Alt as you'd expect. Drag the white circle to move the transformation point, double-click it to centre it; a rotated instance's box turns with it.</td></tr>
+<tr><td>Gradient Transform</td><td><strong>F</strong></td><td>Its own button (no flyouts yet). Gradient and bitmap fills, with Lock Fill.</td></tr>
+<tr><td>Width</td><td><strong>U</strong></td><td>Variable-width strokes, with profiles in Properties.</td></tr>
+<tr><td>Bone</td><td><strong>M</strong></td><td>Joins symbol instances into an armature, or draws bones inside a shape.</td></tr>
+<tr><td>Bind</td><td><strong>Shift+M</strong></td><td>Chooses which points of a shape follow which bone.</td></tr>
+<tr><td>Pen</td><td><strong>P</strong></td><td>Alt-click adds a point to a path.</td></tr>
+<tr><td>Text</td><td><strong>T</strong></td><td>Static, dynamic and input text.</td></tr>
+<tr><td>Pencil</td><td><strong>Shift+Y</strong></td><td>Smooth, Straighten and Ink modes.</td></tr>
+<tr><td>Brush</td><td><strong>B</strong></td><td>Like Animate's Classic Brush: paints filled shapes, with pen pressure.</td></tr>
+<tr><td>Eraser</td><td><strong>E</strong></td><td>Five erase modes and the Faucet.</td></tr>
+<tr><td>Rectangle</td><td><strong>R</strong></td><td>With corner radius.</td></tr>
+<tr><td>Oval</td><td><strong>O</strong></td><td></td></tr>
+<tr><td>PolyStar</td><td>(none)</td><td>Polygons and stars.</td></tr>
+<tr><td>Line</td><td><strong>N</strong></td><td>Shift snaps to 45°.</td></tr>
+<tr><td>Paint Bucket</td><td><strong>K</strong></td><td>With gap closing.</td></tr>
+<tr><td>Ink Bottle</td><td><strong>S</strong></td><td></td></tr>
+<tr><td>Eyedropper</td><td><strong>I</strong></td><td>Picks fills, gradients, bitmaps and line styles.</td></tr>
+<tr><td>Camera</td><td><strong>C</strong></td><td>Adds a camera layer.</td></tr>
+<tr><td>Hand</td><td><strong>H</strong></td><td>Hold <strong>Space</strong> with any tool, too.</td></tr>
+<tr><td>Zoom</td><td><strong>Z</strong></td><td></td></tr>
+<tr><td>Object Drawing</td><td><strong>J</strong></td><td>Toggles between merge drawing and drawing objects.</td></tr>
+</tbody></table>
+<p>Not in AniCraft yet: the Lasso, Polygon and Magic Wand tools, the 3D tools,
+Asset Warp, the Paint Brush and Fluid Brush, Deco and the Spray Brush. More on the tools in
+<a href="drawing.html">Drawing</a>.</p>
+<h2 id="keys-that-work-as-in-animate">Keys that work as in Animate</h2>
+<table><thead><tr><th>Action</th><th>Key</th><th>Menu in AniCraft</th></tr></thead><tbody>
+<tr><td>Insert frame</td><td><strong>F5</strong></td><td>Insert › Timeline › Frame</td></tr>
+<tr><td>Remove frame</td><td><strong>Shift+F5</strong></td><td>Insert › Timeline › Remove Frame</td></tr>
+<tr><td>Insert keyframe</td><td><strong>F6</strong></td><td>Insert › Timeline › Keyframe</td></tr>
+<tr><td>Clear keyframe</td><td><strong>Shift+F6</strong></td><td>Insert › Timeline › Clear Keyframe</td></tr>
+<tr><td>Insert blank keyframe</td><td><strong>F7</strong></td><td>Insert › Timeline › Blank Keyframe</td></tr>
+<tr><td>Convert to symbol</td><td><strong>F8</strong></td><td>Modify › Convert to Symbol…</td></tr>
+<tr><td>Actions panel</td><td><strong>F9</strong></td><td>Window › Actions</td></tr>
+<tr><td>Play and stop</td><td><strong>Enter</strong></td><td>Control › Play</td></tr>
+<tr><td>Previous and next frame</td><td><strong>,</strong> and <strong>.</strong></td><td>Control</td></tr>
+<tr><td>Test Movie</td><td><strong>Ctrl+Enter</strong></td><td>Control › Test Movie</td></tr>
+<tr><td>Publish</td><td><strong>Shift+F12</strong></td><td>File › Publish</td></tr>
+<tr><td>Publish Settings</td><td><strong>Ctrl+Shift+F12</strong></td><td>File › Publish Settings…</td></tr>
+<tr><td>Import to Stage</td><td><strong>Ctrl+R</strong></td><td>File › Import › Import to Stage…</td></tr>
+<tr><td>Edit symbols</td><td><strong>Ctrl+E</strong></td><td>Edit › Edit Symbols</td></tr>
+<tr><td>Break apart</td><td><strong>Ctrl+B</strong></td><td>Modify › Break Apart</td></tr>
+<tr><td>Distribute to layers</td><td><strong>Ctrl+Shift+D</strong></td><td>Modify › Timeline › Distribute to Layers</td></tr>
+<tr><td>Duplicate</td><td><strong>Ctrl+D</strong></td><td>Edit › Duplicate</td></tr>
+<tr><td>Paste in place</td><td><strong>Ctrl+Shift+V</strong></td><td>Edit › Paste in Place</td></tr>
+<tr><td>Deselect all</td><td><strong>Ctrl+Shift+A</strong></td><td>Edit › Deselect All</td></tr>
+<tr><td>Redo</td><td><strong>Ctrl+Y</strong></td><td>Edit › Redo</td></tr>
+<tr><td>Cut, copy and paste frames</td><td><strong>Ctrl+Alt+X</strong>, <strong>Ctrl+Alt+C</strong>, <strong>Ctrl+Alt+V</strong></td><td>Edit › Timeline</td></tr>
+<tr><td>Align left to bottom</td><td><strong>Ctrl+Alt+1</strong> to <strong>Ctrl+Alt+6</strong></td><td>Modify › Align</td></tr>
+<tr><td>Rotate 90° CW and CCW</td><td><strong>Ctrl+Shift+9</strong>, <strong>Ctrl+Shift+7</strong></td><td>Modify › Transform</td></tr>
+<tr><td>Remove transform</td><td><strong>Ctrl+Shift+Z</strong></td><td>Modify › Transform › Remove Transform</td></tr>
+<tr><td>Bring forward, send backward</td><td><strong>Ctrl+Up</strong>, <strong>Ctrl+Down</strong></td><td>Modify › Arrange</td></tr>
+<tr><td>Bring to front, send to back</td><td><strong>Ctrl+Shift+Up</strong>, <strong>Ctrl+Shift+Down</strong></td><td>Modify › Arrange</td></tr>
+<tr><td>Add shape hint</td><td><strong>Ctrl+Shift+H</strong></td><td>Modify › Shape › Add Shape Hint</td></tr>
+<tr><td>Find and Replace, Find Next</td><td><strong>Ctrl+F</strong>, <strong>F3</strong></td><td>Edit › Find and Replace</td></tr>
+<tr><td>Movie Explorer</td><td><strong>Alt+F3</strong></td><td>Window › Movie Explorer</td></tr>
+<tr><td>Snap to objects</td><td><strong>Ctrl+Shift+/</strong></td><td>View › Snapping › Snap to Objects</td></tr>
+<tr><td>Zoom in and out</td><td><strong>Ctrl+=</strong>, <strong>Ctrl+-</strong></td><td>View</td></tr>
+<tr><td>Preferences (Windows and Linux)</td><td><strong>Ctrl+U</strong></td><td>Edit › Preferences…</td></tr>
+<tr><td>Help</td><td><strong>F1</strong></td><td>Help › Help for This (the guide at the section for what you are pointing at)</td></tr>
+<tr><td>Keyboard Shortcuts</td><td><strong>Ctrl+Alt+Shift+K</strong></td><td>Help › Keyboard Shortcuts</td></tr>
+</tbody></table>
+<p>AniCraft also has <strong>Home</strong> and <strong>End</strong> (and <strong>Shift+,</strong> and <strong>Shift+.</strong>) for the first and last
+frame, and <strong>Shift+PageUp</strong> and <strong>Shift+PageDown</strong> for the previous and next scene.</p>
+<h3 id="keys-that-differ">Keys that differ</h3>
+<ul>
+<li><strong>Ctrl+K</strong> opens AniCraft's command palette, which finds any command by name. Align is always on
+the right, and on <strong>Ctrl+Alt+1</strong> to <strong>6</strong>.</li>
+<li><strong>Ctrl+G</strong> and <strong>Ctrl+Shift+G</strong> group and ungroup, as in Animate. A drawing object that
+mixes colours, such as the result of a Union, is a group in AniCraft: double-click it to edit
+inside.</li>
+<li><strong>Ctrl+F8</strong> (New Symbol): not there yet. Draw something and convert it with <strong>F8</strong>.</li>
+<li><strong>Ctrl+J</strong> (Document Settings): it is <strong>Modify › Document Settings</strong>, with no key by default.</li>
+<li>Panel toggles such as <strong>Ctrl+L</strong> for the Library have no key yet; use the <strong>Window</strong> menu.</li>
+<li><strong>Ctrl+0</strong> fits the stage in the window and <strong>Ctrl+1</strong> shows it at 100 %.</li>
+</ul>
+<p>Any key can be changed in <strong>Help › Keyboard Shortcuts</strong> (<strong>Ctrl+Alt+Shift+K</strong>, as in Animate), so you can bring back a habit
+of your own. See <a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a>
+and the full list in <a href="reference/shortcuts.html">the shortcut reference</a>.</p>
+<h2 id="concepts-that-work-differently">Concepts that work differently</h2>
+<h3 id="raw-drawings-and-drawing-objects">Raw drawings and drawing objects</h3>
+<p>As in Animate, the Rectangle, Oval, PolyStar, Line, Pen, Pencil and Brush tools draw <strong>raw</strong>
+strokes and fills by default: they cut and join the shapes they touch on the same layer, a fill on
+top replaces what it covers, and lines split where they cross. The Selection tool shows a dot
+pattern on selected parts, a double-click selects connected strokes (or a fill with its outline),
+and dragging an edge bends it. Points snap to points, lines and fill edges within 10 screen pixels.</p>
+<p>Press <strong>J</strong> for Object Drawing to draw shapes that stay separate. Scripts and the command line
+draw objects unless told otherwise.</p>
+<p>This behaviour was rebuilt to match Animate closely, and the remaining differences are tracked in
+issue 42 on <a href="https://github.com/storytold/AniCraft/issues">GitHub issues</a>. One known gap:
+variable-width strokes don't take part in merging yet.</p>
+<h3 id="classic-motion-and-shape-tweens">Classic, motion and shape tweens</h3>
+<p>All three are there, in <strong>Insert</strong>: <strong>Create Classic Tween</strong>, <strong>Create Motion Tween</strong> and <strong>Create
+Shape Tween</strong>.</p>
+<ul>
+<li><strong>Classic tweens</strong> (violet spans) work between two keyframes, with easing presets and custom
+curves, and follow a classic motion guide.</li>
+<li><strong>Motion tweens</strong> (sky-blue spans) animate one object property by property, with property
+keyframes, the Motion Editor and a motion path you can bend on the stage. Moving the object at a
+frame pins a point of the path to that frame, as in Animate.</li>
+<li><strong>Shape tweens</strong> (amber spans) morph between shapes, with shape hints.</li>
+</ul>
+<p>The one big difference: motion tweens in Animate documents don't come across yet, so a <code>.fla</code> that
+uses them opens without that motion, and the import report says so. See <a href="tweens.html">Tweens</a>.</p>
+<h3 id="symbols">Symbols</h3>
+<p>Graphic, movie clip and button symbols behave as you expect: graphics keep step with their parent
+timeline, movie clips play their own, and buttons have Up, Over, Down and Hit frames. Double-click
+an instance (or press <strong>Ctrl+E</strong>) to edit it in place. Paste an instance into another open
+document and its symbols come along, renamed if a name is taken. Not yet: shared libraries and
+dragging items from another document's Library. See <a href="symbols-and-library.html">Symbols and the Library</a>.</p>
+<h3 id="actionscript">ActionScript</h3>
+<p>AniCraft runs a subset of ActionScript 3.0 in frame scripts: timeline control (<code>stop()</code>,
+<code>gotoAndPlay</code> and friends, on named instances too), mouse and keyboard listeners, <code>trace</code>,
+setting and reading instance properties, variables, <code>if</code>, loops and functions. Scripts in an
+Animate document are always kept with it. One that uses more than the subset doesn't run at all
+(never halfway), and the Actions panel shows each problem with its line.</p>
+<p>The Actions panel also offers a simple list of actions, so you can stop a movie or make a button
+go to a frame without writing code. Not yet: arrays, objects, <code>switch</code>, string methods,
+ActionScript 1.0 and 2.0, and scripts placed on instances. See <a href="interactivity.html">Interactivity</a>.</p>
+<h3 id="files-test-movie-and-publishing">Files, Test Movie and publishing</h3>
+<ul>
+<li>AniCraft saves <code>.anicraft</code> documents, an open, documented format. It <strong>opens</strong> <code>.fla</code>, <code>.xfl</code>
+and XFL folders, as new documents named after the file, but can't save back to them. See
+<a href="opening-animate-files.html">Opening Animate files</a>.</li>
+<li>There is <strong>no SWF</strong> export. For the web, <strong>Export HTML Canvas</strong> writes one page that plays the
+movie, buttons and scripts in any browser. Video (with your own ffmpeg), GIF, animated PNG and
+WebP, Lottie, sprite sheets, SVG and PNG are there too, and <strong>File › Publish</strong> writes all the
+formats you choose at once. See <a href="exporting-and-publish.html">Exporting and publishing</a>.</li>
+<li><strong>Test Movie</strong> (<strong>Ctrl+Enter</strong>) opens in its own window with an Output panel; <strong>Esc</strong> closes it.</li>
+</ul>
+<h2 id="not-in-anicraft-yet">Not in AniCraft yet</h2>
+<p>Besides the tools and keys above, these are still to come:</p>
+<ul>
+<li>saved workspaces and several open documents at once;</li>
+<li>Envelope and Delete Envelope, and editing a multi-colour drawing object without opening it;</li>
+<li>motion tweens and bones from Animate documents;</li>
+<li>spring and joint translation for bones, and armatures mixing symbols and shapes;</li>
+<li>the Brush's Paint Selection and Paint Inside modes, pressure curves and a brush library;</li>
+<li>per-character text styles and text on a path;</li>
+<li>full screen and zoom in Test Movie;</li>
+<li>shared libraries;</li>
+<li>SWF, AIR and other runtime targets.</li>
+</ul>
+<p>The project's roadmap on GitHub keeps an honest, up-to-date list. If something you rely on is
+missing, tell us on <a href="https://github.com/storytold/AniCraft/issues">GitHub issues</a>.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="troubleshooting-and-faq.html">Previous: Troubleshooting and FAQ</a><a rel="next" href="reference/commands.html">Next: Command reference</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

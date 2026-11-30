@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html" aria-current="page">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="drawing">Drawing</h1>
+<p>AniCraft's drawing tools work the way Animate's do: shapes on a layer cut into and join each
+other, the Selection tool bends lines, and the Paint Bucket fills what your lines enclose.
+This chapter covers every tool, the two ways of drawing, and how to colour, arrange and
+transform your artwork.</p>
+<p>Shortcuts are written the Windows and Linux way. On macOS, use ⌘ (Command) for Ctrl and ⌥
+(Option) for Alt: <strong>Ctrl+B</strong> is <strong>⌘B</strong>.</p>
+<h2 id="the-tools">The tools</h2>
+<p>The Tools panel on the left holds every tool, in four groups. Hover a tool to see its name,
+key and a short explanation. The status bar repeats the explanation while the tool is in
+your hand.</p>
+<table><thead><tr><th>Tool</th><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Selection</td><td><strong>V</strong></td><td>Select, move and bend artwork</td></tr>
+<tr><td>Subselection</td><td><strong>A</strong></td><td>Edit points and curve handles</td></tr>
+<tr><td>Free Transform</td><td><strong>Q</strong></td><td>Scale, skew, rotate and move</td></tr>
+<tr><td>Gradient Transform</td><td><strong>F</strong></td><td>Move, turn and stretch a gradient or bitmap fill</td></tr>
+<tr><td>Width</td><td><strong>U</strong></td><td>Vary a line's thickness along it</td></tr>
+<tr><td>Bone</td><td><strong>M</strong></td><td>Join symbol instances into a poseable armature</td></tr>
+<tr><td>Pen</td><td><strong>P</strong></td><td>Draw precise curves point by point</td></tr>
+<tr><td>Text</td><td><strong>T</strong></td><td>Type text on the stage</td></tr>
+<tr><td>Pencil</td><td><strong>Shift+Y</strong></td><td>Draw freehand lines</td></tr>
+<tr><td>Brush</td><td><strong>B</strong></td><td>Paint filled shapes</td></tr>
+<tr><td>Eraser</td><td><strong>E</strong></td><td>Rub out lines and fills</td></tr>
+<tr><td>Rectangle</td><td><strong>R</strong></td><td>Draw rectangles and squares</td></tr>
+<tr><td>Oval</td><td><strong>O</strong></td><td>Draw ovals and circles</td></tr>
+<tr><td>PolyStar</td><td>none</td><td>Draw polygons and stars</td></tr>
+<tr><td>Line</td><td><strong>N</strong></td><td>Draw straight lines</td></tr>
+<tr><td>Paint Bucket</td><td><strong>K</strong></td><td>Fill enclosed areas, or recolour fills</td></tr>
+<tr><td>Ink Bottle</td><td><strong>S</strong></td><td>Give a shape the current stroke</td></tr>
+<tr><td>Eyedropper</td><td><strong>I</strong></td><td>Pick up a fill or line style</td></tr>
+<tr><td>Camera</td><td><strong>C</strong></td><td>Pan, zoom and turn the scene's camera</td></tr>
+<tr><td>Hand</td><td><strong>H</strong></td><td>Pan the view</td></tr>
+<tr><td>Zoom</td><td><strong>Z</strong></td><td>Zoom the view</td></tr>
+</tbody></table>
+<p>While a drawing tool is in your hand, its options appear at the top of <strong>Properties</strong>: fill
+and stroke, line style, and the tool's own settings. You can change any of these keys in the
+shortcut editor (<strong>Ctrl+Alt+Shift+K</strong>).</p>
+<p>The Bone and Camera tools are covered in
+<a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a>, and the Text tool in
+<a href="text.html">Text</a>.</p>
+<h2 id="merge-drawing-and-drawing-objects">Merge drawing and drawing objects</h2>
+<p>AniCraft has two ways of drawing, as Animate does.</p>
+<p><strong>Merge drawing</strong> is the default. Lines and fills you draw become part of one connected
+drawing on that layer:</p>
+<ul>
+<li>shapes that touch cut into and join each other;</li>
+<li>a fill drawn on top replaces what it covers, or joins a fill of the same colour;</li>
+<li>lines cut each other where they cross, and a line right across a fill splits it in two;</li>
+<li>a fill hides the lines under it;</li>
+<li>points closer than a fifth of a pixel become one.</li>
+</ul>
+<p>This is the classic, "hand-drawn" way of working: sketch overlapping lines, delete the bits
+you don't want, and fill the spaces.</p>
+<p><strong>Object Drawing</strong> keeps each shape to itself. Shapes drawn this way are separate objects
+that never cut or merge, and they're easy to move, stack and edit one at a time.</p>
+<p>To switch between them, press <strong>J</strong>, or tick <strong>Object drawing</strong> in the tool's options in
+Properties. The setting applies to the Rectangle, Oval, PolyStar, Line, Pen, Pencil and Brush
+tools.</p>
+<p>The Eraser only erases merged drawing. Drawing objects, symbols and text are left alone by
+it. To turn a drawing object back into merged drawing, select it and choose <strong>Modify › Break
+Apart</strong> (<strong>Ctrl+B</strong>): it merges with the merged shapes it touches.</p>
+<p>To change a drawing object's shape, <strong>double-click</strong> it (or select it and press <strong>Ctrl+E</strong>).
+It opens in place, as a group does (see <a href="#grouping">Grouping</a>): the rest of the stage dims, and
+the bar above the stage shows <strong>Scene 1 › Drawing Object</strong>. Inside, its lines and fills are
+merged drawing, cutting and joining only each other, and every tool works on them.
+Double-click empty stage to go back. It stays one object; if your edits left it in several
+pieces, it becomes a group of them.</p>
+<p>As in Animate, what you've just drawn isn't selected, so no box gets in the way of the next
+stroke. Switch to the Selection tool (<strong>V</strong>) to pick it up.</p>
+<h3 id="selecting-merged-drawing">Selecting merged drawing</h3>
+<p>With the <strong>Selection</strong> tool (<strong>V</strong>) on merged drawing:</p>
+<ul>
+<li><strong>Click</strong> a fill or one stretch of line to select just that. Selected parts show a dot
+pattern rather than a box.</li>
+<li><strong>Double-click</strong> a line to select every line joined to it, or a fill to select the fill and
+its outline.</li>
+<li><strong>Drag a marquee</strong> to select the parts of fills and lines under it, cut at the marquee's
+edges, plus any objects it touches (symbol instances, groups, drawing objects, text and
+bitmaps are taken whole). <strong>Shift</strong> adds more. If you click away without
+changing anything, the drawing is whole again.</li>
+<li><strong>Drag an unselected line</strong> or the edge of a fill to <strong>bend</strong> it into a curve through the
+pointer. Its ends stay put, and a straight edge bends into one even arc wherever you grab it.</li>
+<li><strong>Ctrl-drag</strong> (<strong>⌘-drag</strong> on a Mac) a line or the edge of a fill to add a <strong>corner point</strong>
+where you pressed and pull it into a peak: on a straight edge, both sides stay straight.</li>
+<li><strong>Drag an unselected corner or end</strong> to move it. Every shape that shares the point moves
+with it, so the drawing stays joined.</li>
+<li><strong>Drag a fill</strong> to move just that fill, without its outline. Drag anything already selected
+to move the whole selection.</li>
+<li><strong>Alt-drag</strong> (<strong>Option-drag</strong>) a fill or a selection to drag a <strong>copy</strong> away. The original
+stays whole.</li>
+<li>Hold <strong>Shift</strong> while moving to keep the move horizontal, vertical or at 45°.</li>
+</ul>
+<p>A small corner or curve mark beside the pointer shows what a drag will do. When you let go,
+whatever you moved merges with what it lands on.</p>
+<p>The marquee, <strong>Shift</strong>-click and <strong>Edit › Select All</strong> (<strong>Ctrl+A</strong>) work across every visible,
+unlocked layer at once. <strong>Edit › Deselect All</strong> is <strong>Ctrl+Shift+A</strong>.</p>
+<h2 id="drawing-shapes-and-lines">Drawing shapes and lines</h2>
+<ul>
+<li><strong>Rectangle</strong> (<strong>R</strong>): drag to draw. <strong>Shift</strong> draws a square. Set <strong>Corners</strong> in the
+options for rounded corners.</li>
+<li><strong>Oval</strong> (<strong>O</strong>): drag to draw. <strong>Shift</strong> draws a circle.</li>
+<li><strong>PolyStar</strong>: drag from the centre to draw a polygon or a star. Its options (Animate's Tool
+Settings) are the <strong>Shape</strong>, <strong>Polygon</strong> or <strong>Star</strong>; <strong>Sides</strong> (or <strong>Points</strong>), 3 to 32;
+and for a star, the <strong>Point size</strong>, 0 to 1: near 0 the points are thin spikes, and at 1 the
+star is the polygon through its tips. It has no shortcut by default, because P is the Pen, as
+in Animate.</li>
+<li><strong>Line</strong> (<strong>N</strong>): drag to draw. <strong>Shift</strong> keeps the angle to steps of 45°.</li>
+<li><strong>Pencil</strong> (<strong>Shift+Y</strong>): drag to draw freehand. Choose a mode in the options:
+<strong>Smooth</strong> evens out your line into flowing curves, <strong>Straighten</strong> turns it into straight
+segments and clean corners, and <strong>Ink</strong> keeps it close to what you drew.</li>
+</ul>
+<h3 id="the-pen">The Pen</h3>
+<p>The <strong>Pen</strong> (<strong>P</strong>) draws precise Bézier curves. Click to place corner points, or drag to pull
+out smooth handles (<strong>Alt</strong> moves one handle on its own). A dashed line shows the segment your
+next click would add. Hold <strong>Shift</strong> to keep a new point, or a handle, on steps of 45°. Click
+the first point to close the shape; <strong>Enter</strong>, <strong>Esc</strong> or a double-click finishes an open
+line. <strong>Backspace</strong> takes back the last point.</p>
+<p>A small mark beside the pointer tells you what a click will do.</p>
+<p>On the point you just placed:</p>
+<ul>
+<li><strong>Click it</strong> (caret mark) to make it a corner: the curve arriving stays as it is, and the
+next segment leaves the point straight. Click it again (square mark) to finish the line.</li>
+<li><strong>Drag from it</strong> to pull a new handle for the next segment only.</li>
+<li><strong>Alt-drag it</strong> to draw its curve again. The curve as it was stays in view until you let go.</li>
+</ul>
+<p>On a path you drew earlier, select it first: <strong>Ctrl</strong>-click it with the Pen (<strong>⌘</strong> on macOS),
+or use the Selection tool. Its points show. Then:</p>
+<ul>
+<li>Click a <strong>smooth point</strong> (caret mark) to make it a corner. Click a <strong>corner</strong> (minus mark) to
+delete it.</li>
+<li>Click the <strong>outline</strong> between two points (plus mark) to add a point.</li>
+<li>Click an <strong>end of an open path</strong> (slash mark) to carry on drawing it. Click its other end
+(ring mark) to close it. This works on drawing objects; in merge drawing, a line started on
+another line's end joins it anyway.</li>
+</ul>
+<p>A path that isn't selected is left alone, so you can start a new line on top of it.
+<strong>Alt</strong>-click still adds a point to a selected shape, a merged line or a motion path.</p>
+<h3 id="the-brush">The Brush</h3>
+<p>The <strong>Brush</strong> (<strong>B</strong>) paints filled shapes in the fill colour: the shape is exactly the area
+the tip sweeps. A click paints a single dab. The options set the <strong>Size</strong> (or press <strong>[</strong> and
+<strong>]</strong>), <strong>Shape</strong> (Round or Square), <strong>Angle</strong> and <strong>Roundness</strong> for calligraphic tips,
+<strong>Smoothing</strong> to steady a shaky hand, and the <strong>Mode</strong>:</p>
+<ul>
+<li><strong>Paint Normal</strong> covers lines and fills.</li>
+<li><strong>Paint Fills</strong> leaves lines alone.</li>
+<li><strong>Paint Behind</strong> paints only empty areas.</li>
+<li><strong>Paint Selection</strong> paints only inside the selected fills. Select them with the Selection tool
+first; they stay selected, so you can keep painting.</li>
+<li><strong>Paint Inside</strong> paints only inside the fill where your stroke starts, however far you go
+past its edge. Started on empty stage inside an outline, it fills only that empty area.</li>
+</ul>
+<p>The last three never cover lines. With
+a pen tablet, pressure sets the width, from 10 % to the full size.</p>
+<p><strong>Texture and scatter.</strong> <strong>Texture</strong> lets a paper grain show through the paint, like charcoal
+on rough paper; the grain stays put on the stage, so strokes laid over each other share it.
+<strong>Scatter</strong> throws dabs either side of the stroke and varies their size, for spatter and
+stipple. Both are still ordinary vector shapes: they merge, erase, scale and export like any
+other paint, and the same stroke always comes out the same. The <strong>Charcoal</strong> and <strong>Spatter</strong>
+brushes in the Brush menu use them.</p>
+<p>The Brush and the Paint Brush keep their settings (size, tip, smoothing, pressure and the rest)
+when you close AniCraft, each tool its own.</p>
+<p><strong>Tilt.</strong> Brushes can follow a pen's tilt: the tip turns with the way the pen leans (so a flat
+nib follows your hand), and paints wider as it leans, up to twice as wide lying flat. A mouse
+is never affected. Windows, macOS and Linux don't pass a pen's tilt on to AniCraft yet, so the
+<strong>Tilt</strong> options (<strong>Angle</strong> and <strong>Width</strong>; the Paint Brush has <strong>Width</strong>) stay hidden in
+Properties. They appear by themselves as soon as a pen reports its tilt. Meanwhile scripts and
+assistants can paint with tilt: <code>draw.brush</code> takes points as <code>[x, y, pressure, altitude, azimuth]</code> and <code>tilt_angle</code> and <code>tilt_width</code> (see <a href="working-headless.html">Working headless</a>). The
+<strong>Charcoal</strong> brush follows tilt when there is any.</p>
+<p><strong>Snapping while you draw</strong>: with <strong>Snap to Objects</strong> on (the magnet under the tools, or <strong>Ctrl+Shift+/</strong>), the Line,
+Rectangle, Oval, PolyStar and Pen tools snap their points to nearby points, lines and fill
+edges, within 10 screen pixels. A ring shows where a point will snap.</p>
+<h2 id="editing-points-with-subselection">Editing points with Subselection</h2>
+<p>The <strong>Subselection</strong> tool (<strong>A</strong>) shows and edits the points of a shape:</p>
+<ul>
+<li><strong>Click</strong> a shape to see its points (on merged drawing, those of everything connected to
+it). Click a point to select it, <strong>Shift</strong>-click to add or remove, or marquee on empty stage.</li>
+<li><strong>Drag</strong> a point to move it with the other selected points, and every shape sharing it.</li>
+<li><strong>Drag a handle</strong> to change the curve. A smooth point keeps its two handles in line, and
+<strong>Alt</strong> moves one alone.</li>
+<li><strong>Double-click</strong> an edge to add a point. The curve keeps its shape.</li>
+<li><strong>Delete</strong> removes the selected points, joining the shape across them. A point where three
+or more lines meet stays, and the status bar says why.</li>
+<li><strong>Right-click</strong> a point for <strong>Make Smooth</strong> or <strong>Make Corner</strong>.</li>
+<li>The <strong>arrow keys</strong> nudge the selected points by one screen pixel (<strong>Shift</strong>: ten).</li>
+</ul>
+<h2 id="variable-width-lines">Variable-width lines</h2>
+<p>A line's thickness can change along its length. To give a line a profile, select it and pick
+one under <strong>Width</strong> in Properties: Uniform, Taper both ends, Taper start, Taper end, Bulge or
+Pinch. Set a profile in a drawing tool's options to make new lines start that way.</p>
+<p>Variable-width lines are merged drawing too. A line drawn across one, or the Eraser, cuts it
+into pieces, and each piece keeps the widths it had there: a tapered line cut in the middle
+gives two pieces, each tapering at its outer end.</p>
+<p>For finer control, use the <strong>Width</strong> tool (<strong>U</strong>); the pointer becomes a crosshair. Hover over a
+line: a white box on it shows where a drag adds a width point, and the line's points show
+their handles. Drag on the line to make it wider or narrower there, drag a point's handle to
+change it (<strong>Alt</strong>: one side only), or drag its dot to slide it along. Click a point and press
+<strong>Delete</strong> to remove it.</p>
+<h2 id="fills-and-strokes">Fills and strokes</h2>
+<h3 id="choosing-colours">Choosing colours</h3>
+<p>Set the colours for new artwork with the two squares at the bottom of the Tools panel (the
+stroke's frame and the fill behind it), or in the drawing tool's options in Properties: the
+<strong>Fill</strong> swatch and its on/off checkbox, and the <strong>Stroke</strong> swatch, its checkbox and its
+width. The Pencil and the Line tool only draw lines, so they show no fill.</p>
+<p>Click any colour swatch to open the colour picker. Along its top are the colour and its
+<strong>hex</strong>; they show the swatch under the pointer as you move over the palette, so you can read
+a colour before you click it. The palette, which opens first, is the 216 web-safe colours in
+the order Animate has them (in each block green grows to the right and blue downwards), with
+greys and primaries beside them; a shade or highlight of a colour is usually one cell away.
+The colours you mix or type are kept in the row below for this session. The button at the top
+right, a colour wheel, opens the <strong>mixer</strong>, which sets any colour by hue, saturation and
+brightness; the same button, now a grid of swatches, goes back. Under it, the <strong>Alpha</strong>
+row sets how clear a solid fill or a stroke is, from 0 % (clear) to 100 % (opaque). A clear
+fill is still a fill: you can select it and erase it; <strong>None</strong> is no fill at all. Each stop of
+a gradient has its own alpha, so a gradient can fade out. The hex field shows the colour as
+<code>#rrggbb</code>, or <code>#rrggbbaa</code> when it isn't opaque, and takes either. A fill's picker
+starts with the fill's type: <strong>None</strong> (no fill), <strong>Solid</strong>, <strong>Linear</strong>, <strong>Radial</strong> or
+<strong>Bitmap</strong> (see <a href="#gradients-and-bitmap-fills">Gradients and bitmap fills</a>); the stroke's picker
+has <strong>No colour</strong> instead. In the Tools panel's picker, with shapes selected, the colour you
+pick goes onto them too. Below the recent colours, the picker shows the document's own
+swatches, and a fill's picker shows its gradient swatches under the fill type.</p>
+<p>While a colour picker is open, the pointer over the stage is an <strong>eyedropper</strong>: a small chip
+beside it shows the colour under it, and a click takes that colour into the picker and closes
+it. It takes the colour as it is drawn there, so it works on gradients, bitmaps, lines,
+symbols with colour effects and the stage itself, on any layer. The alpha you had set stays.
+<strong>Esc</strong> closes the picker without picking. Every colour swatch works this way, in dialogs
+too. (To pick up a whole style, such as a gradient or a line's width, use the
+<a href="#paint-bucket-ink-bottle-and-eyedropper">Eyedropper tool</a>.)</p>
+<h3 id="swatches">Swatches</h3>
+<p><strong>Window › Swatches</strong> keeps the colours and gradients you use in this document, as Animate's
+Swatches panel does. They are saved with the document; a new document starts with greys, the
+primaries and a few gradients.</p>
+<ul>
+<li><strong>Click a swatch</strong> to apply it: to the selected shapes, and to the colour new drawing uses.
+It sets the <strong>Stroke</strong> or the <strong>Fill</strong>, whichever is active: click the Stroke or Fill square in
+the Tools panel or the Colour panel, or choose with <strong>Swatches set the Stroke / Fill</strong> at the
+top of the panel. A gradient always goes to the fill.</li>
+<li><strong>+</strong> adds the active colour (the selected shape's fill or line, else the tool's), after the
+picked swatch. A gradient fill is added as a gradient swatch.</li>
+<li><strong>Drag</strong> a swatch to move it. <strong>Right-click</strong> for Apply to Fill, Apply to Stroke, Duplicate,
+Delete, and its <strong>Name</strong>, which shows when you hover over it (otherwise its hex shows).</li>
+<li>The buttons under the swatches duplicate and delete the picked one. The <strong>…</strong> menu imports
+swatches, exports them, loads the default set and clears the panel (Clear keeps black and
+white). Every change can be undone.</li>
+<li>From the keyboard, <strong>Tab</strong> to a swatch: <strong>Enter</strong> applies it, <strong>Delete</strong> removes it and
+<strong>Alt+Left/Right</strong> moves it.</li>
+</ul>
+<p><strong>Export Swatches</strong> saves them as a small swatch file (<code>.json</code>) to import into other documents.
+<strong>Import Swatches</strong> reads that file or a <strong>GIMP palette</strong> (<code>.gpl</code>, which Inkscape, Krita and
+many palette sites also use); the swatches are added after yours. Adobe's <code>.aco</code>, <code>.ase</code> and
+<code>.clr</code> swatch files are Adobe's own formats and don't open in AniCraft: export the palette
+as GIMP <code>.gpl</code> from a tool that has it.</p>
+<p>To recolour existing artwork, select it and change <strong>Fill</strong> and <strong>Stroke</strong> in Properties.
+For a see-through fill or line, lower <strong>Alpha</strong> in its colour picker. A brush stroke painted
+with a see-through colour stays a shape of its own, over what is behind it, instead of joining
+the drawing. To fade a whole symbol instance, or to tween a fade, use the colour effect's
+<strong>Alpha</strong> (see <a href="#colour-effects">Colour effects</a>).</p>
+<h3 id="line-styles">Line styles</h3>
+<p>With shapes selected, <strong>Properties</strong> has a <strong>Fill</strong> and a <strong>Stroke</strong> row, each with a swatch and
+an on/off checkbox. Turning a fill or a stroke off and on again brings back the colour,
+gradient or line it had. With only an outline selected (double-click it), turning <strong>Fill</strong> on
+fills what the outline surrounds. The stroke <strong>width</strong> stops at a hairline (0.1) when you drag
+it all the way down; the checkbox is what removes a stroke.</p>
+<p>Properties has Animate's line settings, for selected lines and for the tools' new lines:
+<strong>Style</strong> (Solid, Dashed with dash and gap lengths, or Dotted with dot spacing), <strong>Cap</strong>
+(None, Round or Square), <strong>Join</strong> (Miter, Round or Bevel) and <strong>Miter</strong>, how sharp a mitred
+corner can get before it's bevelled.</p>
+<h3 id="gradients-and-bitmap-fills">Gradients and bitmap fills</h3>
+<p>Choose <strong>Linear</strong>, <strong>Radial</strong> or <strong>Bitmap</strong> at the top of a fill's colour picker: the Tools
+panel's Fill square, or the <strong>Fill</strong> swatch in Properties. With a shape selected it changes
+that shape's fill; with a drawing tool in your hand, the Fill swatch in its options sets what
+new shapes, the Paint Bucket and the Brush pour. A gradient's swatch shows its ramp.</p>
+<p>A gradient shows as a bar with its colour stops under it:</p>
+<ul>
+<li><strong>Click the bar</strong> to add a stop there. <strong>Drag a stop</strong> to move it, or drag it down off the
+bar to remove it. A gradient has 2 to 15 stops.</li>
+<li>Click a stop to pick it. Its <strong>position</strong> and <strong>Remove</strong> show under the bar, and the colour
+picker below them (the <strong>hex</strong> field, the swatches or the mixer, and <strong>alpha</strong>) sets its colour and
+opacity. Type <code>#rrggbbaa</code> for a colour with opacity.</li>
+<li>From the keyboard, <strong>Tab</strong> to a stop, move it with the <strong>arrow keys</strong> (<strong>Shift</strong> for bigger
+steps) and press <strong>Delete</strong> to remove it. The bar itself adds a stop in the widest gap.</li>
+<li><strong>Overflow</strong> sets what shows past the ends: <strong>Extend</strong> (the end colours carry on),
+<strong>Reflect</strong> (the ramp mirrors back and forth) or <strong>Repeat</strong>.</li>
+<li><strong>Linear RGB</strong> mixes the colours in linear light, for brighter, more even blends.</li>
+<li>A radial gradient has a <strong>Focal point</strong>: where its ramp starts, from the centre.</li>
+</ul>
+<p>Editing the stops never moves a gradient. A shape that gets a new kind of fill gets it fitted
+to its own bounds: a linear gradient runs across its width, a radial one is centred and
+touches its longer side, and a bitmap tiles from its top-left corner.</p>
+<p>The <strong>Gradient Transform</strong> tool (<strong>F</strong>) changes where a gradient or bitmap fill lies. Click a
+shape with one to show its handles:</p>
+<table><thead><tr><th>Handle</th><th>Linear</th><th>Radial</th><th>Bitmap</th><th>What a drag does</th></tr></thead><tbody>
+<tr><td>Round dot in the middle</td><td>✓</td><td>✓</td><td>✓</td><td>Moves the fill</td></tr>
+<tr><td>Square</td><td>✓</td><td>✓</td><td>✓ (left and bottom)</td><td>Changes its width (bitmap: width or height)</td></tr>
+<tr><td>Circle with a dot</td><td></td><td>✓</td><td>✓ (corner)</td><td>Changes its size</td></tr>
+<tr><td>Knob</td><td>✓</td><td>✓</td><td>✓</td><td>Turns it (<strong>Shift</strong>: 15° steps)</td></tr>
+<tr><td>Triangle</td><td></td><td>✓</td><td></td><td>Moves the focal point along its axis</td></tr>
+<tr><td>Diamonds</td><td></td><td></td><td>✓ (top and right)</td><td>Skews it</td></tr>
+</tbody></table>
+<p>Each drag is one undo step. Gradients and bitmap fills from Animate files and SVG drawings
+keep their overflow, Linear RGB, focal point and shape.</p>
+<p><strong>Lock Fill</strong> (in the Paint Bucket's and the Brush's options) pours the fill where it lies on
+the stage instead of fitting it to each shape, so one gradient runs on across many shapes.
+When you pick up a gradient or bitmap with the Eyedropper, Lock Fill turns on, so it stays
+where it was.</p>
+<h3 id="paint-bucket-ink-bottle-and-eyedropper">Paint Bucket, Ink Bottle and Eyedropper</h3>
+<p>The <strong>Paint Bucket</strong> (<strong>K</strong>) fills an area enclosed by lines, or recolours a fill you click.
+On merged drawing the new fill runs exactly up to the lines and fill edges, and joins any
+touching fill of the same colour. If your outline has small gaps, choose <strong>Gap size</strong> in the
+options: Don't close gaps, Close small gaps, Close medium gaps or Close large gaps. If an
+area is open, the status bar says so instead of flooding the stage.</p>
+<p>The <strong>Ink Bottle</strong> (<strong>S</strong>) gives the shape you click the current stroke: its colour, width,
+width profile and line style.</p>
+<p>The <strong>Eyedropper</strong> (<strong>I</strong>) picks up a style. Click a <strong>fill</strong> to pick its colour, gradient or
+bitmap; the tool then becomes the Paint Bucket, ready to pour it. Click a <strong>line</strong> to pick its
+colour, width, profile and line style; the tool then becomes the Ink Bottle. With shapes
+selected, the picked style goes straight onto them. <strong>Shift</strong>-click picks into the other
+swatch only.</p>
+<h3 id="eraser">Eraser</h3>
+<p>The <strong>Eraser</strong> (<strong>E</strong>) rubs out merged lines and fills on the active layer. It uses the same
+tip as the Brush (<strong>[</strong> and <strong>]</strong> change its size). Choose a <strong>Mode</strong> in the options: <strong>Erase
+Normal</strong>, <strong>Erase Fills</strong>, <strong>Erase Lines</strong>, <strong>Erase Selected Fills</strong> or <strong>Erase Inside</strong>,
+which erases only the fill where your stroke starts.</p>
+<p>Tick <strong>Faucet</strong> to delete a whole fill or line with a single click. <strong>Erase Everything…</strong>, or
+a double-click on the Eraser tool, clears every visible, unlocked layer at the current frame.
+It asks first, and you can undo it.</p>
+<p>Gradient fills and variable-width lines erase like any other: each piece that's left keeps its
+part of the gradient where it was, and its widths along the line.</p>
+<p>On the stage the Eraser leaves symbols and drawing objects alone, and the status bar says so.
+To erase inside one, <strong>double-click</strong> it with the Selection tool (or select it and press
+<strong>Ctrl+E</strong>): it opens in place, and the Eraser works on its own lines and fills. A symbol
+changes everywhere it's used.</p>
+<h3 id="lines-to-fills-expanding-and-softening-fills">Lines to fills, expanding and softening fills</h3>
+<p><strong>Modify › Shape</strong> has three commands for the selected shapes.</p>
+<p><strong>Convert Lines to Fills</strong> turns each selected line into a fill of the line's exact outline,
+in the line's colour: its caps, joins, dashes, dots and width profile included. Use it to
+reshape a line's edge with the Selection or Subselection tool, to fill it with a gradient, or
+to erase part of its thickness. A straight line becomes a four-cornered fill; a curve becomes
+a few curves, not hundreds of points. In merged drawing the new fill joins the drawing: it
+merges with a fill of the same colour that it touches and cuts into others, as any fill does.
+A drawing object keeps its own fill and gets the outline as a second object above it.</p>
+<p>The same action is a button at the top of a shape's properties. With no line selected
+the button is unavailable, and a fill on its own stays as it is.</p>
+<p><strong>Expand Fill…</strong> moves the edge of each selected fill out or in by a <strong>Distance</strong> in pixels.
+<strong>Expand</strong> grows the fill and rounds its corners, as if you had drawn round it with a round
+brush; <strong>Inset</strong> shrinks it and keeps the corners sharp. Holes get smaller as the fill grows,
+and a fill narrower than twice an inset disappears. The distance is in stage pixels whatever
+the shape's scale. A drawing object's line follows its new outline; in merged drawing the
+lines stay where they were.</p>
+<p><strong>Soften Fill Edges…</strong> gives a fill a soft edge made of bands of its own colour that get
+fainter outwards. <strong>Distance</strong> is the width of the whole soft edge and <strong>Steps</strong> is the number
+of bands (1 to 50; more are smoother, and more shapes to draw). <strong>Expand</strong> adds the edge
+round the fill; <strong>Inset</strong> takes it from the fill, which keeps its size. With 4 steps the
+bands have 80 %, 60 %, 40 % and 20 % of the fill's alpha. It works on colour and gradient
+fills (a bitmap fill has no alpha to fade), and looks best on a fill without an outline. The
+fill and its bands are selected afterwards, so you can group them (<strong>Ctrl+G</strong>) or undo.</p>
+<p>Both dialogs remember what you entered. Each command is one undo step.</p>
+<h2 id="transforming-artwork">Transforming artwork</h2>
+<p>With the <strong>Free Transform</strong> tool (<strong>Q</strong>), drag a handle (a corner or the middle of an edge) to
+<strong>scale</strong> (the opposite handle stays where it is; <strong>Shift</strong> keeps the proportions, <strong>Alt</strong>
+scales about the transformation point instead),
+the line between two handles to <strong>skew</strong> (the opposite edge stays where it is; <strong>Alt</strong> skews
+about the transformation point), just outside a corner to <strong>rotate</strong> (the pointer turns
+into a curved arrow there; <strong>Shift</strong> snaps to 15°), or inside the box to <strong>move</strong>.</p>
+<p>One selected object shows <strong>its own box</strong>: turn a symbol, a group, text or a drawing object
+and its box turns with it, so you can see how it stands, and its handles stretch it along its
+own sides instead of slanting it. Several objects together, and merged drawing, show one
+upright box round them all.
+You can also type exact <strong>Position</strong>, <strong>Size</strong>, <strong>Scale</strong> and <strong>Rotation</strong> values in
+Properties. <strong>Size</strong> is the width (<strong>W</strong>) and height (<strong>H</strong>) of the selection's box in stage
+pixels: a new value stretches the artwork from the box's top-left corner, which stays where it
+is. The lock beside <strong>Scale</strong> keeps width and height in proportion.</p>
+<h3 id="the-transformation-point">The transformation point</h3>
+<p>The <strong>white circle</strong> in Free Transform's box is the transformation point: what the selection
+rotates about, and what <strong>Alt</strong> scales and skews about. It starts at the centre.</p>
+<ul>
+<li><strong>Drag the circle</strong> to move it. It snaps to the box's corners, the middles of its sides and
+its centre (hold <strong>Alt</strong> to place it freely), and it can sit outside the box.</li>
+<li><strong>Double-click the circle</strong> to put it back at the centre.</li>
+<li>A <strong>symbol instance keeps its point</strong>. It travels with the instance, is saved in the file,
+and is used everywhere the instance turns or scales: Free Transform, <strong>Rotate 90°</strong> and
+<strong>Flip</strong>, the <strong>Scale</strong> and <strong>Rotation</strong> fields in Properties, and <strong>tweens</strong>. Put an arm's
+point on its shoulder and a tween between two angles swings the arm from the shoulder.
+Properties shows the point as <strong>Pivot</strong> (X and Y on the stage, and <strong>Reset</strong>), and <strong>Modify ›
+Transform › Reset Transformation Point</strong> puts it back.</li>
+<li>Anything else (a shape, a drawing object, a group, text, a bitmap, or several objects) has
+a point <strong>for as long as it stays selected with Free Transform</strong>: move it, then rotate and
+scale about it as often as you like. Picking another tool or another selection lets it go.
+Convert the artwork to a symbol when you want a point that lasts.</li>
+</ul>
+<p>A press on the circle moves the circle, not the object: to move a small object, drag it by
+any other part of its box. Moving the circle is one undo step.</p>
+<h3 id="several-objects">Several objects</h3>
+<p>With several objects selected, <strong>Transform about</strong> in the Free Transform tool's options
+chooses what they turn, scale and skew about:</p>
+<ul>
+<li><strong>The whole selection</strong> (the default, as in Animate): the objects move together as one
+arrangement, about the selection's point.</li>
+<li><strong>Each object's own point</strong>: each object is transformed where it stands. A symbol instance
+or a group turns about its registration point (the small circle), so clock hands hinged at
+their ends each swing on their own hinge; a shape, a drawing, a bitmap or text turns about
+its centre.</li>
+<li><strong>Each object's centre</strong>: each object is transformed about the centre of its own box,
+wherever its registration point is.</li>
+</ul>
+<p>The stage marks the point, or each object's point, with a crosshair. The choice stays as you
+change the selection, and <strong>Rotate 90°</strong> and <strong>Flip</strong> in <strong>Modify › Transform</strong> follow it
+too. The circle can be dragged only with <strong>The whole selection</strong>; in the other two it shows
+where each object's point is. Moving the selection always moves everything by the same amount. To change the choice
+from the keyboard, give <strong>Modify › Transform › Next Transformation Origin</strong> a key in the
+shortcut editor. A merged drawing (a fill and the lines on its edges) counts as one object.</p>
+<table><thead><tr><th>Command</th><th>Menu</th><th>Key</th></tr></thead><tbody>
+<tr><td>Rotate 90° CW</td><td><strong>Modify › Transform</strong></td><td><strong>Ctrl+Shift+9</strong></td></tr>
+<tr><td>Rotate 90° CCW</td><td><strong>Modify › Transform</strong></td><td><strong>Ctrl+Shift+7</strong></td></tr>
+<tr><td>Flip Horizontal, Flip Vertical</td><td><strong>Modify › Transform</strong></td><td>none</td></tr>
+<tr><td>Remove Transform</td><td><strong>Modify › Transform</strong></td><td><strong>Ctrl+Shift+Z</strong></td></tr>
+<tr><td>Next Transformation Origin</td><td><strong>Modify › Transform</strong></td><td>none</td></tr>
+<tr><td>Reset Transformation Point</td><td><strong>Modify › Transform</strong></td><td>none</td></tr>
+<tr><td>Break Apart</td><td><strong>Modify</strong></td><td><strong>Ctrl+B</strong></td></tr>
+</tbody></table>
+<p><strong>Break Apart</strong> turns text into shapes, a symbol instance into the artwork inside it, and a
+drawing object into merged drawing.</p>
+<p><strong>Modify › Timeline › Distribute to Layers</strong> (<strong>Ctrl+Shift+D</strong>) puts each selected object
+(a symbol instance, group, drawing object, text or bitmap) on a new layer of its own, just
+above the layer it was on and named after its symbol, for the same frames. Break Apart a
+symbol instance first (<strong>Ctrl+B</strong>), then Distribute to Layers, to spread its contents over
+layers. Each new layer keeps its layer's camera depth and the layer it follows. Raw shapes stay
+where they are. It is refused, with a message saying why, on a tweened keyframe or the end of a
+tween, for an instance that goes on from the keyframe before or after, and on a layer below full
+opacity.</p>
+<h3 id="envelope">Envelope</h3>
+<p><strong>Modify › Transform › Envelope</strong> bends the selected shapes and drawing objects. A mesh of
+handles appears around them, with the Free Transform tool: <strong>squares</strong> move a corner (its
+side's handles move with it) and <strong>circles</strong> bend a side. Each drag is one undo step, and
+undo puts the mesh back where it was too. The envelope ends when you select something else or
+pick another tool; bent merged drawing then joins what it lies on. The bend is part of the
+shapes from then on, as in Animate, so there is nothing to delete (Animate's Delete Envelope
+isn't needed). Symbols, text, groups and bitmaps can't be bent: break them apart first. Artwork with an Asset
+Warp mesh can't either: remove its warp first.</p>
+<h2 id="copying-arranging-and-aligning">Copying, arranging and aligning</h2>
+<h3 id="clipboard-and-duplicates">Clipboard and duplicates</h3>
+<p><strong>Edit</strong> has <strong>Cut</strong> (<strong>Ctrl+X</strong>), <strong>Copy</strong> (<strong>Ctrl+C</strong>), <strong>Paste in Center</strong> (<strong>Ctrl+V</strong>),
+<strong>Paste in Place</strong> (<strong>Ctrl+Shift+V</strong>), <strong>Duplicate</strong> (<strong>Ctrl+D</strong>) and <strong>Clear</strong> (<strong>Delete</strong>
+or <strong>Backspace</strong>). Copied artwork keeps its layers, and symbols travel with it to another
+document.</p>
+<p>Pasted merge-drawing shapes stay whole and selected on top of the drawing, as in Animate: drag
+them where you want them. They join the drawing under them when you deselect them or let go
+after a move, and <strong>Undo</strong> takes the paste back in one step.</p>
+<p><strong>Paste</strong> also takes a picture copied in another app, such as a paint program or a screenshot:
+it lands in the middle of the view as a bitmap, and in the Library. AniCraft pastes whichever
+was copied last, its own artwork or the picture. (Desktop app only; drawings copied as vectors
+in other apps are not read yet: export them as SVG and import or drop the file.)</p>
+<h3 id="stacking-order">Stacking order</h3>
+<p>Things on the same layer stack one above another. <strong>Modify › Arrange</strong> has <strong>Bring to Front</strong>
+(<strong>Ctrl+Shift+Up</strong>), <strong>Bring Forward</strong> (<strong>Ctrl+Up</strong>), <strong>Send Backward</strong> (<strong>Ctrl+Down</strong>) and
+<strong>Send to Back</strong> (<strong>Ctrl+Shift+Down</strong>). To put something above everything on another layer,
+move it to a higher layer (see <a href="timeline.html">Timeline</a>).</p>
+<h3 id="align-and-distribute">Align and distribute</h3>
+<p>Use the <strong>Align</strong> panel in the right-hand dock, or <strong>Modify › Align</strong>: <strong>Left</strong>
+(<strong>Ctrl+Alt+1</strong>), <strong>Horizontal Center</strong> (<strong>Ctrl+Alt+2</strong>), <strong>Right</strong> (<strong>Ctrl+Alt+3</strong>), <strong>Top</strong>
+(<strong>Ctrl+Alt+4</strong>), <strong>Vertical Center</strong> (<strong>Ctrl+Alt+5</strong>) and <strong>Bottom</strong> (<strong>Ctrl+Alt+6</strong>).
+<strong>Distribute Horizontal Centers</strong> and <strong>Distribute Vertical Centers</strong> space three or more
+things evenly by their centres; <strong>Space Evenly Horizontally</strong> and <strong>Space Evenly Vertically</strong>
+make the gaps between them equal instead, leaving the outer two where they are (things that
+overlap too much to keep their order are left as they are). <strong>Match Width</strong> gives every
+selected thing the width of the widest one and <strong>Match Height</strong> the height of the tallest,
+each keeping its other side; <strong>Match Width and Height</strong> does both, so the width and the height
+can come from two different things. With <strong>To stage</strong> they use the stage's width and height.
+Each thing keeps its top-left corner, and a straight line keeps its zero width or height. Tick <strong>To stage</strong> in the Align panel (or press <strong>Ctrl+Alt+8</strong>) to align to the
+stage instead of the selection. A single shape always aligns to the stage. Align works across
+layers.</p>
+<h3 id="grouping">Grouping</h3>
+<p>Select some artwork and choose <strong>Modify › Group</strong> (<strong>Ctrl+G</strong>) to keep it together. A group
+moves, scales and stacks as one, and it stays out of the Library. Groups can hold anything:
+merged drawing, drawing objects, symbols, text and other groups.</p>
+<ul>
+<li><strong>Double-click</strong> a group to edit what's inside it, right where it is. The rest of the stage
+dims, and the bar above the stage shows <strong>Scene 1 › Group</strong>. Every tool works inside. Merged
+drawing in a group only cuts and joins the shapes in the same group. Double-click empty stage,
+or click <strong>Scene 1</strong> in that bar, to go back.</li>
+<li><strong>Modify › Ungroup</strong> (<strong>Ctrl+Shift+G</strong>) or <strong>Break Apart</strong> (<strong>Ctrl+B</strong>) puts the pieces back
+on the layer, exactly where they showed. Merged drawing then cuts and joins what it lands on.</li>
+<li>A group can have a colour effect, and it fades as one.</li>
+</ul>
+<p>A group has one frame. To animate what's inside, make it a symbol with <strong>Modify › Convert to
+Symbol…</strong> (<strong>F8</strong>), as described in <a href="symbols-and-library.html">Symbols and the Library</a>.</p>
+<h3 id="combine-objects">Combine Objects</h3>
+<p><strong>Modify › Combine Objects</strong> joins or cuts two or more selected shapes on one layer. The
+topmost shape is the one on top in the stacking order.</p>
+<ul>
+<li><strong>Union</strong> joins them into one. Shapes of one colour become one drawing object. Several
+colours, or lines, become a group of the merged shapes.</li>
+<li><strong>Intersect</strong> keeps only the area every shape covers, in the top shape's fill and stroke.</li>
+<li><strong>Punch</strong> cuts the top shape's area out of the shapes under it, and removes the top shape.</li>
+<li><strong>Crop</strong> keeps only the parts of the shapes under it that are inside the top shape, and
+removes the top shape.</li>
+</ul>
+<p>The top shape cuts with its fill, so it needs one. Break symbols, text and groups apart first
+(<strong>Ctrl+B</strong>).</p>
+<h2 id="colour-effects">Colour effects</h2>
+<p>Every shape, text block and symbol instance has a <strong>Colour effect</strong> in Properties, with the
+same styles as Animate: <strong>None</strong>, <strong>Brightness</strong> (−100 % black to 100 % white), <strong>Tint</strong> (a
+colour and an amount), <strong>Advanced</strong> (a multiplier and an offset for red, green, blue and
+alpha) and <strong>Alpha</strong> (transparency). Switching style keeps the look where it can. On symbol instances, classic and motion tweens
+animate the colour effect too (see <a href="tweens.html">Tweens</a>).</p>
+<h2 id="filters-and-blend-modes">Filters and blend modes</h2>
+<p>Movie clip and button instances can also have <strong>Filters</strong> and <strong>Blending</strong>, as in Animate.
+Convert your artwork to a movie clip symbol first (see
+<a href="symbols-and-library.html">Symbols and the Library</a>). Text takes filters as it is, with no
+symbol needed (see <a href="text.html#filters-on-text">Text</a>).</p>
+<p><strong>Filters</strong>: choose <strong>Add filter</strong> under Filters in Properties, and stack as many as you like:
+<strong>Drop Shadow</strong>, <strong>Blur</strong>, <strong>Glow</strong>, <strong>Bevel</strong>, <strong>Gradient Glow</strong>, <strong>Gradient Bevel</strong> and
+<strong>Adjust Color</strong>. Each has its own settings (blur, strength, quality, colour, angle, distance,
+knockout and so on); the gradient ones have a colour ramp you click to add stops.</p>
+<p>Each filter in the list has a row of its own:</p>
+<ul>
+<li><strong>The order matters</strong>: filters apply from the top down, so a Glow above Adjust Color is
+greyed with the artwork, and one below it stays in colour. Drag a filter by its grip (the
+dots on the left) to move it; or click the grip and press <strong>Alt+Up</strong> or <strong>Alt+Down</strong>; or
+right-click the row for <strong>Move Up</strong> and <strong>Move Down</strong>.</li>
+<li><strong>The eye</strong> switches a filter off without losing its settings, and back on. A filter that is
+off draws nothing anywhere: on the stage, in Test Movie and in every export.</li>
+<li><strong>The bin</strong> removes the filter.</li>
+</ul>
+<p>The <strong>…</strong> button next to <strong>Add filter</strong> has <strong>Copy All Filters</strong>, <strong>Paste Filters</strong> (adds the
+copied filters after the instance's own; select another movie clip or button first),
+<strong>Enable All</strong>, <strong>Disable All</strong> and <strong>Remove All</strong>. Right-click a filter's row for <strong>Copy
+Filter</strong> to copy just that one.</p>
+<p><strong>Filter presets</strong> keep a list of filters under a name, for any document. Click the folder
+button next to <strong>Add filter</strong>: <strong>Save as Preset…</strong> names the current list; click a preset's
+name to apply it (it replaces the instance's filters, as in Animate; <strong>Edit › Undo</strong> takes it
+back). <strong>Rename Preset</strong> and <strong>Delete Preset</strong> manage them (deleting asks first; artwork keeps
+the filters it got). <strong>Export Presets…</strong> writes them to a small JSON file and <strong>Import
+Presets…</strong> adds a file's presets to yours, to move them to another computer. Presets are kept
+in your preferences.</p>
+<p>The menu starts with AniCraft's <strong>built-in presets</strong>: <strong>Soft Shadow</strong>, <strong>Hard Shadow</strong>, <strong>Neon
+Glow</strong>, <strong>Outline</strong>, <strong>Emboss</strong>, <strong>Engrave</strong>, <strong>Soft Focus</strong> and <strong>Greyscale</strong>. They are a
+starting point: apply one, then change its values in the list. Built-in presets can't be
+renamed or deleted. If you don't use one, open <strong>Built-in Presets</strong> in the same menu and
+untick it to take it off the menu; tick it to bring it back. To keep your own version of one,
+change it and <strong>Save as Preset…</strong> under a new name.</p>
+<p><strong>Tweening filters</strong>: a classic tween changes filter values and colours smoothly between two
+keyframes, as in Animate: a Blur from 0 to 20 is 10 halfway. On/off, Inner, Knockout, the Type
+and Quality stay as the first keyframe has them. The filters don't have to match: one that
+only the second keyframe has fades in, one that only the first has fades out, and the filters
+both have (the same kinds in the same order, switched-off ones included) change from one to
+the other. To change a filter's colour, quality or switches part way, use a motion tween (see
+<a href="tweens.html#animating-filters">Tweens</a>).</p>
+<p><strong>Blending</strong> sets how the instance mixes with what's below it: Normal, Layer, Darken,
+Multiply, Lighten, Screen, Overlay, Hard Light, Add, Subtract, Difference, Invert, Alpha and
+Erase.</p>
+<p>Filters and blend modes show on the stage and in exports. Some export formats can't carry
+every filter or blend mode, and their reports say when one is left out (see
+<a href="exporting-and-publish.html">Exporting and publishing</a>).</p>
+<p>To resize a rounded button or panel without stretching its corners, use <strong>9-slice scaling</strong>
+on its symbol (see <a href="symbols-and-library.html#9-slice-scaling">Symbols and the Library</a>).</p>
+<h2 id="rulers-grid-and-guides">Rulers, grid and guides</h2>
+<ul>
+<li><strong>View › Rulers</strong> (<strong>Ctrl+Alt+Shift+R</strong>) shows rulers along the top and left of the stage,
+in pixels from the stage's top-left corner. They follow zoom and pan and mark where the
+pointer is.</li>
+<li><strong>Guides</strong>: drag from the top ruler for a horizontal guide, or from the left ruler for a
+vertical one. With the Selection tool, drag a guide to move it, or drag it back onto a ruler
+to delete it. Each scene keeps its own guides, saved with the document.
+<ul>
+<li><strong>View › Guides</strong>: <strong>Show Guides</strong> (<strong>Ctrl+;</strong>), <strong>Lock Guides</strong> (<strong>Ctrl+Alt+;</strong>), <strong>Snap to
+Guides</strong> (<strong>Ctrl+Shift+;</strong>), <strong>Edit Guides</strong> (<strong>Ctrl+Alt+Shift+G</strong>), <strong>Add Guide</strong> and
+<strong>Clear Guides</strong>.</li>
+<li><strong>Edit Guides</strong> sets the colour and snap accuracy. It also lists the scene's guides by
+position, so you can type a new position, delete one, or add one without a mouse.</li>
+</ul>
+</li>
+<li><strong>Grid</strong>: <strong>View › Grid › Show Grid</strong> (<strong>Ctrl+'</strong>), <strong>Snap to Grid</strong> (<strong>Ctrl+Shift+'</strong>) and
+<strong>Edit Grid</strong> (<strong>Ctrl+Alt+G</strong>). Edit Grid sets the spacing across and down, the colour, the
+snap accuracy (up to <strong>Always snap</strong>) and <strong>Show over objects</strong>. Without that option the grid
+shows under your artwork.</li>
+<li><strong>View › Snapping</strong> has <strong>Snap to Objects</strong>, <strong>Snap to Grid</strong>, <strong>Snap to Guides</strong> and <strong>Snap
+to Pixels</strong>.</li>
+</ul>
+<p>When several things are near, a point snaps in this order:</p>
+<ol>
+<li>a corner or end of other artwork;</li>
+<li>a guide;</li>
+<li>a line or fill edge;</li>
+<li>the grid;</li>
+<li>a whole pixel.</li>
+</ol>
+<p>Guides and the grid snap across and down separately, so a point can sit where a guide crosses a
+grid line. Every drawing tool's points snap, and so do the Selection tool's moves (by the
+corner or centre nearest the pointer) and Free Transform's handles. Hold <strong>Shift</strong> to constrain
+without snapping. Rulers, the grid and guides never show in Test Movie or in exports.</p>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>Not in AniCraft yet: gradient and bitmap strokes; a transformation point that a group, text
+or a drawing object keeps after it is deselected, the transformation point of instances in
+Animate files, and transformation points and origins with Edit Multiple Frames; picking a colour
+from outside the AniCraft window; previews in the Expand Fill and Soften Fill Edges dialogs; swatch folders, bitmap swatches and the
+swatches inside Animate files; moving the Envelope's handles from the keyboard; reading a
+pen's tilt on Windows, macOS and Linux (the brushes' tilt settings are ready for it); bitmap
+and art brushes; and Animate's ragged, stipple and hatched line styles (drawn
+solid when you open an Animate file).</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="workspace.html">Previous: The workspace</a><a rel="next" href="symbols-and-library.html">Next: Symbols and the Library</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporting and Publish · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html" aria-current="page">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="exporting-and-publish">Exporting and Publish</h1>
+<p>Get your animation out of AniCraft: as pictures, animated images, video, a web page, Lottie, a
+sprite sheet or a soundtrack. Export one format at a time from <strong>File › Export</strong>, or set up
+several once in <strong>Publish Settings</strong> and write them all with one key.</p>
+<p>On a Mac, read <strong>⌘</strong> wherever this chapter says <strong>Ctrl</strong> (so <strong>Ctrl+Shift+F12</strong> is
+<strong>⇧⌘F12</strong>), and <strong>⌥</strong> for <strong>Alt</strong>.</p>
+<h2 id="every-format-at-a-glance">Every format at a glance</h2>
+<table><thead><tr><th>Format</th><th>File › Export item</th><th>Good for</th></tr></thead><tbody>
+<tr><td>PNG image</td><td><strong>Export Frame as PNG…</strong></td><td>A still of the current frame</td></tr>
+<tr><td>SVG image</td><td><strong>Export Frame as SVG…</strong></td><td>A still of the current frame as a vector drawing</td></tr>
+<tr><td>PNG sequence</td><td><strong>Export PNG Sequence…</strong></td><td>One PNG per frame, for compositing and editing tools</td></tr>
+<tr><td>SVG sequence</td><td><strong>Export SVG Sequence…</strong></td><td>One SVG per frame (<code>frame_00001.svg</code>, …), for programs that read vector frames</td></tr>
+<tr><td>Animated GIF</td><td><strong>Export Animated GIF…</strong></td><td>Short loops anywhere; 256 colours</td></tr>
+<tr><td>Animated PNG</td><td><strong>Export Animated PNG…</strong></td><td>Full colour and real transparency, for the web and chat apps</td></tr>
+<tr><td>Animated WebP</td><td><strong>Export Animated WebP…</strong></td><td>Like animated PNG, lossless and usually smaller</td></tr>
+<tr><td>Video</td><td><strong>Export Video…</strong></td><td>WebM or MP4, made by ffmpeg installed on your computer</td></tr>
+<tr><td>Sprite sheet</td><td><strong>Export Sprite Sheet…</strong></td><td>Frames in a grid on one PNG plus a JSON frame map, for game engines</td></tr>
+<tr><td>Lottie</td><td><strong>Export Lottie Animation…</strong></td><td>A JSON animation for websites and apps</td></tr>
+<tr><td>HTML canvas</td><td><strong>Export HTML Canvas…</strong></td><td>One web page that plays the movie, buttons and scripts included</td></tr>
+<tr><td>Audio</td><td><strong>Export Audio…</strong></td><td>The soundtrack as a WAV file</td></tr>
+</tbody></table>
+<p>The picture exports (PNG, sequences, GIF, animated PNG and WebP, video and sprite sheets) draw
+exactly what the stage shows: tweens, masks, filters, blend modes, colour effects, text and the
+camera included. SVG, Lottie and HTML canvas come very close, and say what they can't write.
+Guide layers never export, and layers shown as outlines on the stage export as normal artwork.</p>
+<h2 id="exporting-one-format">Exporting one format</h2>
+<ol>
+<li>Choose the item from <strong>File › Export</strong>.</li>
+<li>Pick where to save it. For <strong>Export PNG Sequence…</strong> you pick a folder.</li>
+<li>AniCraft exports and the status bar says where the file went, with its size.</li>
+</ol>
+<p>File › Export uses the usual settings: the whole movie, every scene in order, at 100 %, and the
+current frame for PNG and SVG stills. To choose frames, scale, looping or a background, use
+<strong>Publish Settings</strong> (below): you can turn on just the one format you need.</p>
+<p>If the file is already there, AniCraft asks before replacing it. A sprite sheet asks if either
+the PNG or its frame map is there, and a PNG or SVG sequence asks if the folder already holds
+exported frames of its kind.</p>
+<h2 id="notes-on-each-format">Notes on each format</h2>
+<h3 id="stills-and-sequences">Stills and sequences</h3>
+<ul>
+<li><strong>PNG image</strong> and <strong>PNG sequence</strong> show the stage colour behind the artwork. Turn off
+<strong>Stage colour as background</strong> in Publish Settings (or pass <code>background: false</code>) for real
+transparency where the stage has nothing. Both can be scaled up to 800 %. The sequence writes
+<code>frame_00001.png</code> and on into its folder.</li>
+<li><strong>SVG image</strong> writes one frame as a standalone vector drawing that matches the stage: shapes,
+strokes, gradients, masks (as clip paths), filters (as SVG filters) and blend modes. Bitmaps
+are embedded.</li>
+</ul>
+<h3 id="animated-images">Animated images</h3>
+<ul>
+<li><strong>Animated GIF</strong> has exact frame timing and loops by default. Like every GIF, it has only 256
+colours and hard edges on transparency.</li>
+<li><strong>Animated PNG</strong> and <strong>Animated WebP</strong> keep full colour and soft transparency. They are
+transparent by default; turn on <strong>Stage colour as background</strong> if you want the stage colour
+behind. Choose <strong>Loop forever</strong>, or a number of plays. Frames that repeat are stored once and
+shown longer, so holds and small motions cost little. WebP is lossless.</li>
+</ul>
+<h3 id="video">Video</h3>
+<p>AniCraft makes video with <strong>ffmpeg</strong>, a free program you install yourself from ffmpeg.org.
+AniCraft doesn't bundle a video encoder.</p>
+<ul>
+<li>End the file name in <code>.webm</code> for <strong>WebM</strong> (VP9, royalty-free; the default) or <code>.mp4</code> for
+<strong>MP4</strong> (H.264, if your ffmpeg has that encoder).</li>
+<li>The soundtrack goes in too: Opus in WebM, AAC in MP4. Turn off <strong>Include sound</strong> in Publish
+Settings for a silent video.</li>
+<li>AniCraft finds ffmpeg on your system path. To use another copy, set the <code>ANICRAFT_FFMPEG</code>
+environment variable to its location. If ffmpeg can't be found, AniCraft says how to get it.</li>
+<li>Odd sizes are padded to even ones, which most video formats need.</li>
+<li>Button sounds stay out of the soundtrack.</li>
+</ul>
+<h3 id="sprite-sheet">Sprite sheet</h3>
+<p>One PNG with the frames in a grid, and a <code>.json</code> frame map beside it in the common "JSON hash"
+layout, with each frame's rectangle, size and duration. In Publish Settings you can set the
+<strong>Columns</strong> (or <strong>Auto</strong>), <strong>Padding</strong> and <strong>Scale</strong>. It is transparent unless you turn on the
+stage colour.</p>
+<h3 id="lottie">Lottie</h3>
+<p>A Lottie JSON animation for websites and apps. Shapes, strokes, solid and gradient fills,
+colour effects, opacity and masks come across, and every frame shows what AniCraft shows.</p>
+<p>Tweens become Lottie keyframes with Lottie's own eases, so the file stays small and the motion
+is smooth on any screen: No Ease, Classic Ease, Quad, Cubic, Back and Bounce, Bézier handles
+and your custom curves come across exactly (a custom curve of several points becomes a key per
+piece). Objects that move, turn or scale keep their shape and move as a whole. Where Lottie
+has no matching ease (Elastic, Sine, Quart, Quint and Circ, motion along a curved guide, a
+tween inside a tweening symbol), that motion is written frame by frame instead: still exact at
+every frame, and the status bar says so.</p>
+<p>Some things can't be written exactly; the status bar names them after the export:</p>
+<ul>
+<li>bitmaps and bitmap fills, and sound;</li>
+<li>masks inside masks (the innermost is kept);</li>
+<li>symbols fading as one (each shape fades on its own);</li>
+<li>stretched round gradients (drawn as circles), gradient focal points (drawn centred),
+reflected or repeated gradients (drawn extended) and linear-RGB gradients.</li>
+</ul>
+<h3 id="html-canvas">HTML canvas</h3>
+<p>One self-contained web page that plays in any modern browser. Open it from your disk, put it on
+a server or send it as one file.</p>
+<ul>
+<li>It is interactive: movie clips play on their own timelines, buttons show Up, Over and Down and
+answer in their Hit area, and actions and frame scripts run as in Test Movie, keyboard
+included. See <a href="interactivity.html">Interactivity</a>.</li>
+<li>Sounds play, with their effects and volumes, after the viewer's first click (browsers don't
+let pages play sound sooner). Button sounds play too.</li>
+<li>Input text fields are real text boxes, so typing, the clipboard and on-screen keyboards work.
+Text that a script changes is drawn with the browser's fonts.</li>
+<li>The movie fits the browser window and stays sharp on high-density screens. In Publish
+Settings you can turn off <strong>Scale to the browser window</strong>, turn off <strong>Include sounds</strong>, and set
+the <strong>Page title</strong>.</li>
+<li>Filters (Drop Shadow, Blur, Glow, Bevel, Gradient Glow, Gradient Bevel and Adjust Color) and
+every blend mode look as they do in AniCraft. A filtered symbol that doesn't change is filtered
+once; large filtered symbols that change every frame can slow the page down, as in any
+browser movie, so keep animated filters small.</li>
+<li>Plug-in frame scripts are left out of the page, and 9-slice symbols are scaled as a whole. The
+status bar lists what was left out.</li>
+</ul>
+<h3 id="audio">Audio</h3>
+<p>The movie's soundtrack as a WAV file: every sound as it plays in the movie, with sync, loops,
+effects and layer volumes. Choose a sample rate (22,050 to 96,000 Hz) and a bit depth (16-bit,
+24-bit or 32-bit float) in Publish Settings. Muted layers and button sounds stay out. If no sound
+plays in the frames you export, the file is silent and the status bar says so.</p>
+<h2 id="publish-settings">Publish Settings</h2>
+<p><strong>File › Publish Settings…</strong> (<strong>Ctrl+Shift+F12</strong>) opens a window that stays open while you
+work. Your choices are saved in the document, and every change can be undone.</p>
+<p><img src="images/publish-settings.png" alt="The Publish Settings window, with the formats listed on the left" /></p>
+<ol>
+<li>On the left, tick each format you want to publish. Click a format's name to see its options.</li>
+<li>On the right, set its <strong>Output</strong> name and options:</li>
+</ol>
+<table><thead><tr><th>Format</th><th>Options</th></tr></thead><tbody>
+<tr><td>HTML canvas</td><td>Page title, Include sounds, Scale to the browser window</td></tr>
+<tr><td>Animated GIF</td><td>Frames, Scale, Loop</td></tr>
+<tr><td>Animated PNG, Animated WebP</td><td>Frames, Scale, Playback (Loop forever or a number of plays), Stage colour as background</td></tr>
+<tr><td>Video</td><td>Frames, Scale, Include sound</td></tr>
+<tr><td>Lottie</td><td>Frames, Stage colour as background</td></tr>
+<tr><td>Sprite sheet</td><td>Frames, Scale, Columns, Padding, Stage colour as background</td></tr>
+<tr><td>PNG sequence</td><td>Frames, Scale, Stage colour as background</td></tr>
+<tr><td>PNG image</td><td>Frame (or <strong>Playhead</strong>), Scale, Stage colour as background</td></tr>
+<tr><td>SVG image</td><td>Frame (or <strong>Playhead</strong>)</td></tr>
+<tr><td>Audio</td><td>Frames, Sample rate, Bit depth</td></tr>
+</tbody></table>
+<p><strong>Frames</strong> is <strong>All</strong> (every frame of every scene, in order) or a range you set. Frame numbers
+count through the whole movie, scene after scene.</p>
+<h3 id="output-names">Output names</h3>
+<p>Output names are relative to the folder your document is saved in, and <code>{name}</code> stands for the
+document's name. The defaults are <code>{name}.html</code>, <code>{name}.gif</code>, <code>{name}_animated.png</code>,
+<code>{name}.webp</code>, <code>{name}.webm</code>, <code>{name}.json</code>, <code>{name}_sheet.png</code>, <code>{name}_frames</code> (a folder),
+<code>{name}.png</code>, <code>{name}.svg</code> and <code>{name}.wav</code>. <strong>Default</strong> puts a format's usual name back.</p>
+<ul>
+<li>You can put outputs in folders below the document's, for example <code>web/{name}.html</code>.</li>
+<li>A name can't point outside the document's folder, and two formats can't write the same file.</li>
+<li>A name without an extension gets the format's. <code>{name}</code> is the only placeholder.</li>
+<li>Each name is checked as you type, and the full path shows below it.</li>
+</ul>
+<h3 id="presets">Presets</h3>
+<p>Save settings you use often as a preset, and apply them to any document:</p>
+<ul>
+<li>Type a name next to <strong>Preset</strong> and press <strong>Save Preset</strong>. Saving under an existing name
+updates that preset.</li>
+<li>Choose a preset from the menu to apply it. <strong>Default</strong> turns the HTML page on and every other
+format off. Applying a preset is one undo step.</li>
+<li><strong>Delete Preset</strong> asks once more, because deleting a preset can't be undone.</li>
+</ul>
+<p>Presets live in your preferences, not in the document.</p>
+<h2 id="publish">Publish</h2>
+<p>Choose <strong>File › Publish</strong> (<strong>Shift+F12</strong>), or press <strong>Publish</strong> at the bottom of Publish
+Settings.</p>
+<ol>
+<li>If the document has never been saved, AniCraft asks you to save it first, since the files go
+beside it.</li>
+<li>If any output is already there, AniCraft asks once before replacing it. Files that this
+session published itself are replaced without asking again.</li>
+<li>The formats publish in the background, so you can keep working. A window shows each format's
+progress, with <strong>Cancel</strong>.</li>
+<li>When it finishes, the <strong>Publish report</strong> lists, for each format, what it wrote, what it
+skipped and why (video in a browser, audio with no sounds), what it left out, or why it
+failed.</li>
+</ol>
+<p>One failing format doesn't stop the others.</p>
+<h2 id="in-the-web-version">In the web version</h2>
+<p>Exports and Publish download their files. Publish sends several files as one ZIP named after
+the document. Video export isn't available in a browser, because it needs ffmpeg; export a GIF,
+animated PNG or WebP, a PNG sequence or an HTML page instead. A PNG sequence downloads each
+frame on its own, and your browser may ask once to allow several downloads.</p>
+<h2 id="from-the-command-line">From the command line</h2>
+<p>Every export and Publish also run without opening the window, for batch work and build
+scripts. See <a href="working-headless.html">Working headless</a>.</p>
+<h2 id="not-yet">Not yet</h2>
+<ul>
+<li>Lossy WebP.</li>
+<li>Reading Animate's own publish settings from an Animate file.</li>
+<li>Placeholders other than <code>{name}</code>, and outputs outside the document's folder.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="data-driven-animation.html">Previous: Data-driven animation</a><a rel="next" href="opening-animate-files.html">Next: Opening Animate files</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

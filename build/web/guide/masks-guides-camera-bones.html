@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masks, guides, camera and bones · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html" aria-current="page">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="masks-guides-camera-and-bones">Masks, guides, camera and bones</h1>
+<p>Some layers do a special job. This chapter covers mask layers, guide layers and motion guides,
+the camera layer, bones for posing a character, and Asset Warp for bending artwork with pins.</p>
+<p>A note on keys: AniCraft uses <strong>Ctrl</strong> on Windows and Linux and <strong>⌘</strong> (Command) on macOS, and
+<strong>Alt</strong> is <strong>⌥</strong> (Option) on macOS. So <strong>Ctrl+Z</strong> is <strong>⌘Z</strong> on a Mac.</p>
+<h2 id="mask-layers">Mask layers</h2>
+<p>A mask layer shows the layers under it only where the mask has fills: a spotlight, a window, a
+wipe, or text that reveals a picture.</p>
+<h3 id="making-a-mask">Making a mask</h3>
+<ol>
+<li>Put the artwork you want to reveal on a layer.</li>
+<li>Make a new layer right above it and draw the mask shape there, with a fill.</li>
+<li>Right-click the mask layer and choose <strong>Mask</strong> (or choose <strong>Modify › Timeline › Mask</strong>).</li>
+</ol>
+<p>The layer below becomes <strong>masked</strong>: it's indented under the mask, which gets a stencil icon.
+The new mask layer is <strong>locked</strong>, as Animate leaves it, so you see the result and nothing else.
+Click its padlock when you want to move or reshape the mask. To
+mask more layers with the same mask, right-click each layer right under the group and choose
+<strong>Masked</strong>, or move it in under the mask with the up and down buttons. Moving a layer out of the
+group takes it out of the mask.</p>
+<h3 id="how-masks-behave">How masks behave</h3>
+<ul>
+<li>Only the mask's <strong>fills</strong> count. Strokes, and the mask artwork's opacity, are ignored.</li>
+<li>The mask always applies, on the stage and in every export, so what you see is what you get.
+If you're coming from Animate, there's no need to lock both layers to preview it.</li>
+<li>While the mask layer is unlocked, its shapes' edges show on the stage in the layer colour, so
+you can select and reshape them. Lock the mask layer to hide the edge: a mask you've just
+made, or one that came in with an SVG, is locked already. The edge is only there while you
+edit; it's never in Test Movie or an export.</li>
+<li>Parts of the masked artwork that are hidden can't be picked on the stage.</li>
+<li>Hiding the mask layer turns the mask off.</li>
+<li>The mask layer's artwork can have keyframes and tweens like any other layer, for moving
+spotlights and wipes.</li>
+<li>A mask moves with its whole group when you reorder layers. Masks work inside folders and inside
+symbols too.</li>
+</ul>
+<h3 id="soft-masks">Soft masks</h3>
+<p>A mask doesn't have to have hard edges. Double-click the mask layer's icon (or right-click it and
+choose <strong>Properties…</strong>) and pick a <strong>Mask type</strong>:</p>
+<ul>
+<li><strong>Shape</strong>: the mask's fills reveal fully, whatever their colour or opacity. This is what
+Animate's masks do, and it's the default.</li>
+<li><strong>Alpha</strong>: the mask's opacity reveals. Fill the mask with a gradient that goes to transparent
+and the artwork fades out with it; a shape at 50 % opacity shows the artwork at half strength.
+Strokes, bitmaps and colour effects on the mask count too.</li>
+<li><strong>Luminance</strong>: the mask's brightness reveals: white shows, black hides, greys show partly.
+This is how SVG masks work.</li>
+</ul>
+<p>Soft masks show on the stage and in Test Movie, and export to SVG, Lottie (as track mattes) and
+HTML.</p>
+<h2 id="guide-layers">Guide layers</h2>
+<p>A <strong>guide</strong> layer holds artwork that helps you draw, such as a layout sketch, a grid or safe
+areas. It shows on the stage but never in Test Movie or an export. Right-click a layer and
+choose <strong>Guide</strong> to make it one, and choose it again to turn it back into a normal layer.</p>
+<p>The built-in templates use a locked guide layer for their layout guides.</p>
+<h2 id="motion-guides">Motion guides</h2>
+<p>A <strong>motion guide</strong> is a guide layer with a path that the classic tweens on the layer below
+follow.</p>
+<ol>
+<li>Make a classic tween on a layer (see <a href="tweens.html">Tweens</a>).</li>
+<li>Right-click that layer and choose <strong>Add Classic Motion Guide</strong> (or choose <strong>Insert › Timeline ›
+Add Classic Motion Guide</strong>). A guide layer appears above it, and your layer becomes
+<strong>guided</strong>.</li>
+<li>On the guide layer, draw the path with the <strong>Pen</strong>, <strong>Pencil</strong> or <strong>Line</strong> tool.</li>
+</ol>
+<p>The tweened artwork now travels along the line, from the point nearest its start keyframe to
+the point nearest its end keyframe. To make it turn as the path bends, click a frame of the
+tween and turn on <strong>Orient to path</strong> in <strong>Properties › Frame</strong>.</p>
+<p>To guide another layer by the same path, right-click a layer right under the guide and choose
+<strong>Guided</strong>. The path shows on the stage while you work and never appears in exports.</p>
+<p>For motion tweens, you don't need a guide layer: they have their own motion path, which you
+bend right on the stage. See <a href="tweens.html#motion-paths">Motion paths</a>.</p>
+<h2 id="the-camera">The camera</h2>
+<p>The camera lets you pan, zoom and turn the view of the scene, as a film camera would, without
+moving your artwork.</p>
+<h3 id="adding-a-camera">Adding a camera</h3>
+<p>Do any of these:</p>
+<ul>
+<li>click the camera button in the timeline header;</li>
+<li>choose <strong>Insert › Timeline › Add Camera</strong>;</li>
+<li>pick the <strong>Camera</strong> tool (<strong>C</strong>). If the scene has no camera yet, it adds one.</li>
+</ul>
+<p>A <strong>Camera</strong> layer appears at the top of the timeline. On the stage, an orange outline shows the
+part of the scene the movie will show.</p>
+<h3 id="moving-the-camera">Moving the camera</h3>
+<p>With the Camera tool:</p>
+<ul>
+<li>drag on the stage to pan;</li>
+<li>drag the round handle above the frame to turn the camera;</li>
+<li>use the mouse wheel to zoom.</li>
+</ul>
+<p>Each drag is one undo step. For exact values, use <strong>Properties › Camera</strong>: <strong>Position</strong>,
+<strong>Zoom</strong> (5 to 2,000 %), <strong>Rotation</strong>, and a <strong>Colour effect</strong> over the whole view: <strong>Brightness</strong>,
+<strong>Tint</strong> or <strong>Advanced</strong> (red, green and blue multipliers and offsets), as on a symbol instance.
+The camera has no opacity, so there is no Alpha style. Colour effects tween with the camera.
+<strong>Reset</strong> puts the camera back to the plain stage: centred, 100 %, no turn and no colour effect.</p>
+<h3 id="animating-the-camera">Animating the camera</h3>
+<p>The camera animates like any object. Add keyframes on the Camera layer, change the camera on
+each, and create a classic or motion tween between them. In the Motion Editor, the camera's zoom
+is <strong>Scale X</strong>.</p>
+<p>The Camera layer holds only the camera. Draw your artwork on other layers.</p>
+<h3 id="layer-depth">Layer depth</h3>
+<p>Once the scene has a camera, each layer can have a <strong>depth</strong>: how far behind the stage it sits,
+in pixels (a negative depth puts it in front, down to −500). The camera sees the layers as a real
+camera would (a pinhole camera 1,000 px from the stage): when it pans, a deeper layer moves less;
+when it zooms in, a deeper layer grows less. Deeper layers are drawn behind nearer ones; layers at
+the same depth keep their timeline order. With the camera at rest, every layer looks just as you
+drew it, and a layer at depth 0 behaves exactly as it always did.</p>
+<p>Open <strong>Window › Layer Depth</strong> to see the layers listed by depth, nearest first. Drag a layer's
+handle along its track (left is nearer, right is farther) or type its depth. Each drag is one
+undo step. The <strong>Depth</strong> row in <strong>Properties › Frame</strong> sets the active layer's depth too.</p>
+<p><strong>Animating depth.</strong> Click the diamond beside a depth to key it on the current frame. The depth
+then tweens evenly between keys and holds before the first and after the last. Click a filled
+diamond to remove that key.</p>
+<h3 id="attaching-a-layer-to-the-camera">Attaching a layer to the camera</h3>
+<p>Titles, captions and HUDs should stay put while the camera moves. Click the camera icon on a
+layer's row in the timeline (or <strong>Attach</strong> in the Layer Depth panel) to attach the layer to the
+camera: it then stays exactly where you drew it on screen, whatever the camera does. Draw it as
+it should look in the frame, with the camera at rest.</p>
+<h3 id="preview-through-camera">Preview Through Camera</h3>
+<p>Choose <strong>View › Preview Through Camera</strong> (also in the Camera layer's right-click menu and in
+<strong>Properties › Camera</strong>) to see the stage just as the movie will look. While you preview, the
+<strong>Selection</strong> tool still works: click artwork where you see it to select it, and drag it to move
+it. It follows the pointer at any depth and zoom. The drawing tools pause; turn the preview off to
+draw.</p>
+<p>While you're editing, the stage otherwise stays in stage space, so your artwork doesn't jump
+around as the camera moves. Test Movie and every export always see through the camera.</p>
+<h3 id="turning-the-camera-off-or-removing-it">Turning the camera off or removing it</h3>
+<ul>
+<li>Hide the Camera layer (its eye) to turn the camera off: the movie then shows the stage as it
+is.</li>
+<li>To remove the camera, click the camera button in the timeline header again, or choose
+<strong>Modify › Timeline › Remove Camera</strong>. If the camera is animated, AniCraft asks first. Undo
+brings it back.</li>
+</ul>
+<p>Not there yet: tools other than Selection while previewing, depth inside symbols, depth keys that
+move with inserted frames, and cameras or layer depth from Animate files.</p>
+<h2 id="bones-and-inverse-kinematics">Bones and inverse kinematics</h2>
+<p>Bones join symbol instances into a jointed <strong>armature</strong>, such as an arm, a leg or a tail. You
+then pose the whole chain by dragging its end, and the joints above it turn to follow. This is
+called inverse kinematics.</p>
+<h3 id="building-an-armature">Building an armature</h3>
+<ol>
+<li>Make each body part a symbol instance (select it and press <strong>F8</strong>).</li>
+<li>Pick the <strong>Bone</strong> tool (<strong>M</strong>).</li>
+<li>Drag from one instance (for example, the upper arm) to the next (the forearm). A bone joins
+them, and both move to a new <strong>armature</strong> layer, shown with a bone icon in the timeline.</li>
+<li>To continue the chain, drag from the last instance (the forearm) to the next one (the
+hand). The new bone always starts at the end of the bone before it, wherever on the
+instance you began, so the chain stays joined.</li>
+<li>To branch, drag from any instance of the armature to another one. Branches from the first
+instance (the root, such as a torso) start where you begin the drag; branches from any other
+instance start at its joint.</li>
+</ol>
+<p>Bones show on the stage as wedges, from a round joint to their end, in the armature layer's
+colour. Click a bone to select it.</p>
+<h3 id="posing">Posing</h3>
+<p>With the <strong>Selection</strong> tool (<strong>V</strong>):</p>
+<ul>
+<li>drag a bone or an instance, and the bones above it turn so the point you grabbed follows the
+pointer (drag a bone's end to pull the end). If the point is out of reach, the chain stretches
+straight towards it;</li>
+<li>drag the root instance, or the joint its first bone starts at, to move the whole armature.</li>
+</ul>
+<p>Each drag is one undo step.</p>
+<h3 id="animating-poses">Animating poses</h3>
+<p>Move the playhead to another frame and pose the armature: AniCraft keys the pose there. Poses
+in between are tweened with the span's easing, and each pose is exact on its own frame. Test
+Movie and every export show the poses.</p>
+<h3 id="bone-properties">Bone properties</h3>
+<p>Select a bone to see <strong>Properties › Bone</strong>:</p>
+<ul>
+<li><strong>Angle</strong>: the joint's turn at the playhead. Changing it keys the pose.</li>
+<li><strong>Constrain rotation</strong>, with <strong>Limits</strong> (min and max): how far the joint may turn, in every
+pose.</li>
+<li><strong>Pin</strong>: the bone, and the bones it hangs from, stay put while you drag the bones below it.
+Handy for keeping a shoulder in place while you pose a hand.</li>
+<li><strong>X translation</strong> and <strong>Y translation</strong>: <strong>Enable</strong> lets the joint slide along the x or y axis
+of what the bone starts on (as that part is turned), so the bone can stretch away from it,
+like a piston or a neck that extends. <strong>Constrain</strong> limits how far, with <strong>Limits</strong> (min and
+max, in pixels). <strong>Slide</strong> sets how far the joint has slid at the playhead, and keys the pose.
+When you drag with the <strong>Selection</strong> tool, joints turn first and slide only to reach where
+turning can't.</li>
+<li><strong>Spring</strong> and <strong>Damping</strong> (0 to 100): secondary motion. A bone with a spring lags behind
+when the bones it hangs from move, swings past its pose and settles back, like a tail, an
+antenna or a ponytail. A higher <strong>Spring</strong> is stiffer: it swings faster and lags less; 0 is
+no spring. <strong>Damping</strong> sets how quickly the swing dies down: 0 swings on for a while, 100
+absorbs it all.</li>
+<li><strong>Springs: Enable</strong> turns every spring of the armature on or off. Turn them off while you
+pose, to see exactly the poses you key; Test Movie and every export play them while they
+are on.</li>
+<li><strong>Remove Bone</strong> (or <strong>Delete</strong>): removes the bone and those below it. What they moved stays
+where it is, on a layer of its own. If the armature has more than one pose, AniCraft asks
+first.</li>
+</ul>
+<p>Selecting a bone also selects the instance it moves. Properties then shows that instance's
+<strong>Colour effect</strong>, and for movie clips and buttons its <strong>Blending</strong> and <strong>Filters</strong>. Change
+them there, and the instance keeps the look in every pose, while its bone still places it.</p>
+<p>Springs never change your poses: AniCraft works out the swing from how the armature moves up
+to each frame, so jumping to a frame shows exactly what playing to it shows. Each swing fades
+out within six seconds of the motion that caused it.</p>
+<h3 id="bones-inside-a-shape">Bones inside a shape</h3>
+<p>A shape can have bones of its own, so the shape itself bends, like a tail, a tentacle or a
+strand of hair, with no symbols needed.</p>
+<ol>
+<li>Draw the shape. A shape with points along its length bends more smoothly.</li>
+<li>With the <strong>Bone</strong> tool (<strong>M</strong>), drag from inside the shape to where the first bone ends.
+The shape moves to a new armature layer. It becomes a drawing object, so shapes you draw
+later don't cut into it.</li>
+<li>Drag from the end of the last bone to add the next one, or from inside the shape to start
+a branch.</li>
+</ol>
+<p>Every point of the outline follows the bones nearest to it. Points near a joint are shared by
+the bones that meet there, so the shape bends smoothly. Pose and animate it as you would any
+armature: drag its bones with the <strong>Selection</strong> tool, and drag the shape to move it. Lines keep
+their width as the shape bends.</p>
+<p><strong>The Bind tool</strong> (<strong>Shift+M</strong>) changes which points follow which bone. With it, the shape's
+points show as small squares, or as triangles where several bones share a point. Click a bone
+to pick it, and the points it moves fill in. Then:</p>
+<ul>
+<li>click a point (or drag a box around several) to make it follow only that bone;</li>
+<li><strong>Shift</strong>-click to share the bone with the bones the point already follows;</li>
+<li><strong>Ctrl</strong>-click (<strong>⌘</strong>-click on a Mac) to take the point away from the bone. A point that no
+bone moves stays where it was drawn.</li>
+</ul>
+<p><strong>Properties › Bone</strong> shows how many of the shape's points the bone moves. <strong>Rebind All</strong> goes
+back to the automatic binding. Adding or removing bones rebinds the points you haven't bound
+by hand.</p>
+<p><strong>Painting weights.</strong> For a softer or more exact bend than clicks give, paint how much a bone
+moves each point. Pick a bone with the <strong>Bind</strong> tool, then turn on <strong>Paint Weights</strong> in
+<strong>Properties › Bone</strong>. The outline and its points turn into a heat map of that bone's share:
+blue where it moves nothing, through green and yellow, to red where it moves the point alone.
+Drag over the shape to paint:</p>
+<ul>
+<li><strong>Add</strong> gives the bone more of the points under the brush, <strong>Subtract</strong> gives it less, and
+<strong>Smooth</strong> evens out its share, softening a hard edge between two bones;</li>
+<li><strong>Size</strong> is the brush's radius (<strong>[</strong> and <strong>]</strong> change it), and <strong>Strength</strong> is how much one
+pass changes the weights at its centre. The effect fades to nothing at the rim.</li>
+</ul>
+<p>A point's shares always add up to 100 %. What one bone gains the point's other bones lose, in
+proportion. A point taken from its only bone goes to the next nearest bone. Each stroke is one
+step to undo. Painted points count as bound by hand, so adding a bone later leaves them alone.</p>
+<p><strong>Typing a weight.</strong> Properties › Bone also shows one point's weights as numbers. Click a
+point with the Bind tool, or type its number in <strong>Point</strong>. Then type the bone's share in
+<strong>Weight</strong>, and <strong>Follows</strong> lists every bone the point follows. Keyboard users can do all of
+this without the stage.</p>
+<p><strong>Reshaping a shape that has bones.</strong> At the rest pose (every bone as drawn), use the
+<strong>Subselection</strong> tool to edit the shape's outline. You can move points and handles,
+double-click the outline to add a point, delete points, or make them smooth or corners. The
+bones keep their binding. Moved points keep their weights, and a new point takes the weights
+of the points on either side, blended by where it sits between them. A deleted point's
+weights go with it. Every pose bends the new outline. At a posed frame AniCraft asks you to go
+to the rest pose first.</p>
+<p>Bones inside a shape take joint translation and springs too.</p>
+<h3 id="symbols-and-shapes-in-one-armature">Symbols and shapes in one armature</h3>
+<p>One armature can hold both: a body drawn as a shape that bends, with a head, hands or props
+that are symbol instances, and more than one shape with bones. They pose, tween, spring and
+slide as one armature, on one armature layer.</p>
+<ul>
+<li><strong>A symbol on a shape's bone.</strong> With the <strong>Bone</strong> tool, drag from the end of a bone inside
+the shape (the neck joint, say) and release over a symbol instance. The instance joins the
+armature and follows that joint.</li>
+<li><strong>A shape on a symbol's bone.</strong> Drag from an instance and release over a shape. The bone
+moves the shape as a whole. To make it bend as well, drag from that bone's end inside the
+shape: this draws the shape's first bone, and its points are bound to it.</li>
+<li>From the end of any bone you can go on either way, so a chain can run body, head, then a
+feather on the head that bends.</li>
+</ul>
+<p>Drag any bone or part with the <strong>Selection</strong> tool, and the whole chain follows: pulling the
+head bends the body under it. The <strong>Bind</strong> tool shows the points of every shape with bones.
+Pick a bone, and you bind or paint the points of the shape that bone is inside.</p>
+<p><strong>Remove Bone</strong> frees what the bone and the bones below it moved: instances and whole shapes
+go to a layer of their own, as they look at that moment. A shape that loses its last inside
+bone, but still hangs from a bone, stays in the armature and keeps the outline it showed.</p>
+<p>Files with such an armature need this version of AniCraft or a later one. An earlier version
+says the file is newer rather than opening it with parts missing. Documents without one are
+saved as before and open everywhere.</p>
+<p>Not there yet: joining two armatures into one, reshaping at a posed frame, armatures that
+scripts pose while the movie plays, and armatures from Animate files.</p>
+<h2 id="asset-warp">Asset Warp</h2>
+<p>Asset Warp bends a shape or a bitmap with pins, without bones: a flag in the wind, a squashed
+ball, a character's sleeve, a photo curled at one corner.</p>
+<ol>
+<li>Pick the <strong>Asset Warp</strong> tool (<strong>Shift+Q</strong>, next to Free Transform).</li>
+<li>Click the artwork to pin it there. The first pin covers it with a <strong>warp mesh</strong>, a fine grid
+that shows faintly while the tool is in hand. Add a few more pins: where the artwork should
+hold still, and where you want to pull it.</li>
+<li>Drag a pin. The artwork bends around the other pins as you drag, keeping its parts as
+rigid as it can (no shearing or squashing near the pins). With only one pin, the whole thing
+moves. Dragging artwork where there is no pin adds one there and drags it. Each drag is one
+undo step.</li>
+</ol>
+<p>Click a pin to pick it (it turns blue), then press <strong>Delete</strong> to remove it, or <strong>Esc</strong> to let
+it go. Pins don't move anything when you add them, and the artwork with all its pins where you
+placed them looks exactly as you drew it.</p>
+<p><strong>Animating a warp.</strong> Pins live on keyframes, like a pose. Make a keyframe (<strong>F6</strong>), move the
+pins there, and add a classic tween between the keyframes: the pins tween with the span's
+easing and the artwork bends smoothly between the two shapes. Moving a pin in the middle of a
+tween adds a keyframe there. A pin you add later appears on every keyframe of the artwork.</p>
+<p><strong>Properties › Asset Warp</strong> shows the mesh's <strong>resolution</strong> (cells along the artwork's longer
+side: more cells bend more smoothly, fewer are faster), how many pins it has, <strong>Remove Pin</strong>
+and <strong>Remove Warp</strong> (the artwork goes back to how you drew it, on every keyframe). The same
+commands are in <strong>Modify › Asset Warp</strong>.</p>
+<p>The warped artwork becomes a drawing object, so shapes you draw later don't cut into it. If you
+reshape it with another tool afterwards, the warp starts again from the new shape, with its
+pins where they are. A gradient fill keeps its place while the outline bends; a bitmap bends
+with the mesh. Every export shows the bent artwork. SVG writes a bent bitmap as an image, and
+HTML and Lottie can't bend a bitmap yet (the export report says so).</p>
+<p>Not there yet: warping symbols and text, tying pins to bones, and warped artwork from Animate
+files.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li>More on layers and keyframes: <a href="timeline.html">The timeline</a>.</li>
+<li>Tween kinds, easing and the Motion Editor: <a href="tweens.html">Tweens</a>.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="tweens.html">Previous: Tweens</a><a rel="next" href="text.html">Next: Text</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

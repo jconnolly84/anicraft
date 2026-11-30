@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command reference · AniCraft User Guide</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="../index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="../search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="../index.html">AniCraft User Guide</a></li>
+<li><a href="../getting-started.html">Getting started</a></li>
+<li><a href="../workspace.html">The workspace</a></li>
+<li><a href="../drawing.html">Drawing</a></li>
+<li><a href="../symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="../timeline.html">The timeline</a></li>
+<li><a href="../tweens.html">Tweens</a></li>
+<li><a href="../masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="../text.html">Text</a></li>
+<li><a href="../images-and-sound.html">Images and sound</a></li>
+<li><a href="../interactivity.html">Interactivity</a></li>
+<li><a href="../data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="../exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="../opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="../preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="../plugins.html">Plug-ins</a></li>
+<li><a href="../saved-commands.html">Saved commands</a></li>
+<li><a href="../working-headless.html">Working headless</a></li>
+<li><a href="../using-this-guide.html">Using this guide</a></li>
+<li><a href="../troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="../coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="../reference/commands.html" aria-current="page">Command reference</a></li>
+<li><a href="../reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="command-reference">Command reference</h1>
+<p>Everything you can do in AniCraft is a command: the menus, the shortcuts, the command palette (<strong>Ctrl+K</strong>, macOS <strong>⌘K</strong>), <code>anicraft-cli</code> and AI assistants over MCP all run the same 406 commands, listed here by menu. The id is what scripts and <a href="../working-headless.html">working headless</a> use; the parameters are what a command takes as JSON. Commands that change the document are one undo step each. Your own shortcuts (<strong>Help › Keyboard Shortcuts</strong>) replace the defaults shown here; see the <a href="shortcuts.html">shortcut reference</a>.</p>
+<p>This page is generated from the command registry, so it always matches the version of AniCraft it came with.</p>
+<h2 id="file">File</h2>
+<ul>
+<li><strong>New</strong> <code>file.new</code> · <strong>Ctrl+N</strong> (macOS <strong>⌘N</strong>)
+Parameters: <code>{width?, height?, fps?}</code></li>
+<li><strong>New from Sample</strong> <code>file.new_sample</code>
+Parameters: <code>{which?: demo (default) | interactive (a menu with a Play button, for Test Movie) | arm (three parented layers, ADR 0113)}</code></li>
+<li><strong>New from Template…</strong> <code>file.new_from_template</code>
+Parameters: <code>{template? (a built-in template's id, from file.templates) | path? (a template file: any .anicraft opens as a new, untitled document)}</code></li>
+<li><strong>Open…</strong> <code>file.open</code> · <strong>Ctrl+O</strong> (macOS <strong>⌘O</strong>)
+Parameters: <code>{path, unsaved? (opens it as unsaved work: a restored copy), untitled? (with no file name, so Save asks for one)}</code></li>
+<li><strong>Save</strong> <code>file.save</code> · <strong>Ctrl+S</strong> (macOS <strong>⌘S</strong>)
+Parameters: <code>{path?, confirm?}</code></li>
+<li><strong>Save As…</strong> <code>file.save_as</code> · <strong>Ctrl+Shift+S</strong> (macOS <strong>⇧⌘S</strong>)
+Parameters: <code>{path, confirm?}</code></li>
+<li><strong>Save as Template…</strong> <code>file.save_as_template</code>
+Parameters: <code>{folder (the user templates folder), name, category? (default “My Templates”), confirm? (to replace a template of that name)} → {path, thumbnail}: the document as it is, kept as &lt;folder&gt;/&lt;category&gt;/&lt;name&gt;.anicraft with a picture of its first frame; the open document is unchanged</code></li>
+<li><strong>Export Frame as PNG…</strong> <code>file.export_png</code> · File › Export
+Parameters: <code>{path, frame? (in the current scene), scale?, background? (default true: the stage colour; false: transparent)}</code></li>
+<li><strong>Import to Stage…</strong> <code>file.import</code> · File › Import · <strong>Ctrl+R</strong> (macOS <strong>⌘R</strong>) · changes the document
+Parameters: <code>{path (.svg, .png, .jpg; or a .wav, .ogg or .mp3 sound: onto a new layer at the playhead), x?, y? (top-left on the stage; default: centred), cx?, cy? (centred on that point instead), layer? (new (default) | active: a one-layer drawing goes into the active layer's keyframe at the playhead), match_stage?: false (SVG only: set the stage to the SVG size rounded up to whole pixels, and place it at the origin unless coordinates are given)}</code></li>
+<li><strong>Export Frame as SVG…</strong> <code>file.export_svg</code> · File › Export
+Parameters: <code>{path, frame? (in the current scene), confirm?}</code></li>
+<li><strong>Export Video…</strong> <code>file.export_video</code> · File › Export
+Parameters: <code>{path (.mp4 or .webm), from?, to? (movie frames), scale?, audio? (default true: the movie's sounds, Opus in WebM, AAC in MP4), ffmpeg? (path; else ANICRAFT_FFMPEG, else ffmpeg on the PATH), confirm?}</code></li>
+<li><strong>Export Sprite Sheet…</strong> <code>file.export_sprite_sheet</code> · File › Export
+Parameters: <code>{path (.png; the frame map goes beside it as .json), from?, to? (movie frames), scale?, columns?, padding?, background?, confirm?}</code></li>
+<li><strong>Export PNG Sequence…</strong> <code>file.export_png_sequence</code> · File › Export
+Parameters: <code>{dir, from?, to? (movie frames: every scene in order), scale?, background? (default true: the stage colour; false: transparent)}</code></li>
+<li><strong>Export SVG Sequence…</strong> <code>file.export_svg_sequence</code> · File › Export
+Parameters: <code>{dir, from?, to? (movie frames: every scene in order), confirm?} → one frame_00001.svg per frame (vectors, gradients and masks kept)</code></li>
+<li><strong>Export Animated GIF…</strong> <code>file.export_gif</code> · File › Export
+Parameters: <code>{path, from?, to? (movie frames: every scene in order), scale?, loop?, confirm?}</code></li>
+<li><strong>Export Animated PNG…</strong> <code>file.export_apng</code> · File › Export
+Parameters: <code>{path (.png or .apng), from?, to? (movie frames: every scene in order), scale?, loop? (true (default): forever; false: once; or how many times it plays), background? (default false: transparent), confirm?}</code></li>
+<li><strong>Export Animated WebP…</strong> <code>file.export_webp</code> · File › Export
+Parameters: <code>{path (.webp; lossless), from?, to? (movie frames: every scene in order), scale?, loop? (true (default): forever; false: once; or how many times it plays), background? (default false: transparent), confirm?}</code></li>
+<li><strong>Export Lottie Animation…</strong> <code>file.export_lottie</code> · File › Export
+Parameters: <code>{path, from?, to? (movie frames: every scene in order), background? (default false: transparent), confirm?}</code></li>
+<li><strong>Export HTML Canvas…</strong> <code>file.export_html</code> · File › Export
+Parameters: <code>{path (.html: one self-contained page), title? (default: the file name), sound? (default true: embed the movie's sounds), fit? (default true: scale to the browser window), confirm?}</code></li>
+<li><strong>Publish Settings…</strong> <code>publish.settings_get</code> · <strong>Ctrl+Shift+F12</strong> (macOS <strong>⇧⌘F12</strong>)
+Parameters: <code>{} (the document's publish profile, and where each format would go)</code></li>
+<li><strong>Publish</strong> <code>file.publish</code> · <strong>Shift+F12</strong> (macOS <strong>⇧F12</strong>)
+Parameters: <code>{formats? ([format, …]: only these; default: the ones Publish Settings has on), confirm? (to replace files already there)}</code></li>
+<li><strong>Recover Autosaved Documents…</strong> <code>file.recovery_list</code>
+Parameters: <code>{dir (the recovery folder)}</code></li>
+<li><strong>Import Data Table…</strong> <code>data.import_table</code> · File › Import · changes the document
+Parameters: <code>{path (.csv, .tsv or .json, up to 32 MB: the first record names the columns; cells that aren't numbers become gaps, and a column with no number is left out), name? (default the file's name), table? (id or name of a table to replace: its bindings stay), key? (the column rows are looked up by, e.g. an age or a time; default by row number, or the replaced table's key), format?: auto|csv|tsv|json} → {table, name, rows, columns, key, skipped, gaps, truncated, replaced, bindings, missing (columns bindings read that are gone)}</code></li>
+<li><strong>Import to Library…</strong> <code>file.import_to_library</code> · File › Import · changes the document
+Parameters: <code>{path (.wav, .ogg or .mp3 sound; .png or .jpg image; .svg drawing: a graphic symbol named after the file holding its shapes), name?}</code></li>
+<li><strong>Export Audio…</strong> <code>file.export_audio</code> · File › Export
+Parameters: <code>{path (.wav), from?, to? (movie frames), rate? (Hz, default 44100), bits? (16, 24 or 32 = float; default 16), confirm?}</code></li>
+<li><strong>Import Video…</strong> <code>file.import_video</code> · File › Import · changes the document
+Parameters: <code>{path (any video your ffmpeg reads: .mp4, .mov, .webm, .mkv, .avi, .gif…), mode? (frames (default): the video's frames become bitmaps on a new layer from the playhead, one keyframe each at the document's frame rate, with its sound as a stream sound on a layer of its own | reference: a locked guide layer right under the active layer (under its folder, if it is in one) that shows the video beneath what you draw, for tracing; the video stays a file and is in no export), step? (frames: one picture every 1–60 document frames; default 1), max_edge? (frames: longest edge of the pictures in pixels, 16–4096; default 1280; a smaller video is never enlarged), start? (seconds into the video to begin at), length? (frames: seconds of video to take), max_frames? (frames: most pictures to take, 1–2000), audio? (frames: default true), ffmpeg? (path; else ANICRAFT_FFMPEG, else ffmpeg on the PATH)} → {mode, layer, frames, width, height, step, truncated, sound, note}. Decoding is done by your ffmpeg (ADR 0116); at most 2000 pictures and 1 GB of decoded pixels are taken, and the rest is left out (truncated)</code></li>
+</ul>
+<h2 id="edit">Edit</h2>
+<ul>
+<li><strong>Undo</strong> <code>edit.undo</code> · <strong>Ctrl+Z</strong> (macOS <strong>⌘Z</strong>)
+Parameters: <code>{}</code></li>
+<li><strong>Redo</strong> <code>edit.redo</code> · <strong>Ctrl+Y</strong> (macOS <strong>⌘Y</strong>)
+Parameters: <code>{}</code></li>
+<li><strong>Cut Frames</strong> <code>timeline.cut_frames</code> · Edit › Timeline · <strong>Ctrl+Alt+X</strong> (macOS <strong>⌥⌘X</strong>) · changes the document
+Parameters: <code>{layer? | layers?: [..], frame?, count?}</code></li>
+<li><strong>Copy Frames</strong> <code>timeline.copy_frames</code> · Edit › Timeline · <strong>Ctrl+Alt+C</strong> (macOS <strong>⌥⌘C</strong>)
+Parameters: <code>{layer? | layers?: [..], frame?, count?}</code></li>
+<li><strong>Paste Frames</strong> <code>timeline.paste_frames</code> · Edit › Timeline · <strong>Ctrl+Alt+V</strong> (macOS <strong>⌥⌘V</strong>) · changes the document
+Parameters: <code>{layer?, frame?} (top layer and first frame; default: active layer, playhead)</code></li>
+<li><strong>Select All</strong> <code>edit.select_all</code> · <strong>Ctrl+A</strong> (macOS <strong>⌘A</strong>)
+Parameters: <code>{}</code></li>
+<li><strong>Deselect All</strong> <code>edit.deselect</code> · <strong>Ctrl+Shift+A</strong> (macOS <strong>⇧⌘A</strong>)
+Parameters: <code>{}</code></li>
+<li><strong>Clear</strong> <code>edit.delete</code> · <strong>Delete</strong> (macOS <strong>⌫</strong>) · changes the document
+Parameters: <code>{} (on every layer with selected items)</code></li>
+<li><strong>Duplicate</strong> <code>edit.duplicate</code> · <strong>Ctrl+D</strong> (macOS <strong>⌘D</strong>) · changes the document
+Parameters: <code>{dx?, dy?} (each copy on its original's layer)</code></li>
+<li><strong>Cut</strong> <code>edit.cut</code> · <strong>Ctrl+X</strong> (macOS <strong>⌘X</strong>) · changes the document
+Parameters: <code>{}</code></li>
+<li><strong>Copy</strong> <code>edit.copy</code> · <strong>Ctrl+C</strong> (macOS <strong>⌘C</strong>)
+Parameters: <code>{} (the selection on every layer, each layer's artwork kept apart)</code></li>
+<li><strong>Paste in Center</strong> <code>edit.paste</code> · <strong>Ctrl+V</strong> (macOS <strong>⌘V</strong>) · changes the document
+Parameters: <code>{x?, y?, float?: true} (centre of the pasted artwork; default: offset 10 px). With float (as the editor pastes) raw shapes stay whole and selected on top, and go into the drawing when they are deselected or dropped after a move; without it they cut and join what they land on at once. Artwork copied from one layer lands on the active layer; from several, back on those layers when they are all here, else on the active layer and the ones below it, creating missing ones</code></li>
+<li><strong>Paste in Place</strong> <code>edit.paste_in_place</code> · <strong>Ctrl+Shift+V</strong> (macOS <strong>⇧⌘V</strong>) · changes the document
+Parameters: <code>{float?: true} (layers and float as edit.paste)</code></li>
+<li><strong>Edit Symbols</strong> <code>symbol.edit</code> · <strong>Ctrl+E</strong> (macOS <strong>⌘E</strong>)
+Parameters: <code>{id?: instance element id, symbol?: library symbol id} opens a symbol's timeline for editing: the instance `id` (default: the selected instance) in place, or a Library symbol at the stage's centre. A group (ADR 0073) or a drawing object (ADR 0080) opens in place the same way: inside, its raw shapes merge only with each other, and a drawing object closes as one object again (a group of its pieces when an edit left several). Every command then works inside it. With nothing to open while a symbol is open, goes back to the document (Animate's Ctrl+E)</code></li>
+<li><strong>Edit Document</strong> <code>symbol.exit</code>
+Parameters: <code>{all?: bool} closes the open symbol (default: one level; all: back to the scene), selecting the instance it was opened from</code></li>
+<li><strong>Find and Replace</strong> <code>find.search</code> · <strong>Ctrl+F</strong> (macOS <strong>⌘F</strong>)
+Parameters: <code>{kind: text | font | color | symbol | sound | bitmap, text? (kind text: what to find), match_case?, whole_word?, regex? (a pattern; linear-time engine, size-limited), font? (family), color? (#rrggbb; alpha is ignored), symbol? | sound? | bitmap?: library id, in?: [text, labels, layers, instances, scripts] (kind text) | [fills, strokes, text] (kind color) (default: all), scope?: scene (the current scene and the symbols it uses; default) | document, offset?, limit? (default 500, at most 10000)} → {hits: [{kind, field, scene | symbol, layer, layer_name, frame (keyframe start; null on a layer name), element?, start, end (characters, text only), found, context}], total, truncated}</code></li>
+</ul>
+<h2 id="view">View</h2>
+<ul>
+<li><strong>Snap to Objects</strong> <code>draw.snap_to_objects</code> · View › Snapping · <strong>Ctrl+Shift+/</strong> (macOS <strong>⇧⌘/</strong>)
+Parameters: <code>{on?: bool} (default: toggle) dragged points and selections, and the points the Line, Rectangle, Oval, PolyStar and Pen tools draw, snap to points, lines and fill edges (while it is off, the `snap` params of element.translate, raw.move_point and draw.snap only snap to guides, the grid and pixels, as View › Guides, Grid and Snapping say)</code></li>
+<li><strong>Rulers</strong> <code>view.rulers</code> · <strong>Ctrl+Alt+Shift+R</strong> (macOS <strong>⌥⇧⌘R</strong>)
+Parameters: <code>{on?: bool} (default: toggle) rulers along the stage's top and left edges, in stage pixels from its top-left corner; drag from one to make a guide</code></li>
+<li><strong>Hide Edges</strong> <code>view.hide_edges</code> · <strong>Ctrl+Shift+E</strong> (macOS <strong>⇧⌘E</strong>)
+Parameters: <code>{on?: bool} (default: toggle) the stage selection marks: artwork, selection and active tool handles are kept</code></li>
+<li><strong>Show Grid</strong> <code>view.grid_show</code> · View › Grid · <strong>Ctrl+'</strong> (macOS <strong>⌘'</strong>)
+Parameters: <code>{on?: bool} (default: toggle) the grid on the stage (never in pictures or exports)</code></li>
+<li><strong>Snap to Grid</strong> <code>view.grid_snap</code> · View › Grid · <strong>Ctrl+Shift+'</strong> (macOS <strong>⇧⌘'</strong>)
+Parameters: <code>{on?: bool} (default: toggle) points being drawn, dragged or moved snap to the grid's lines (shown or not)</code></li>
+<li><strong>Edit Grid…</strong> <code>view.grid_set</code> · View › Grid · <strong>Ctrl+Alt+G</strong> (macOS <strong>⌥⌘G</strong>) · changes the document
+Parameters: <code>{spacing?, spacing_x?, spacing_y? (stage pixels, 1..=4096), color?: "#rrggbb[aa]", over_objects?: bool, show?: bool, snap?: bool, accuracy?: "close"|"normal"|"distant"|"always"} sets the grid; spacing and colour are saved with the document (one undo step), the rest is the editor's; returns everything as view.aids does</code></li>
+<li><strong>Show Guides</strong> <code>view.guides_show</code> · View › Guides · <strong>Ctrl+;</strong> (macOS <strong>⌘;</strong>)
+Parameters: <code>{on?: bool} (default: toggle) this scene's guides on the stage (never in pictures or exports)</code></li>
+<li><strong>Lock Guides</strong> <code>view.guides_lock</code> · View › Guides · <strong>Ctrl+Alt+;</strong> (macOS <strong>⌥⌘;</strong>)
+Parameters: <code>{on?: bool} (default: toggle) locked guides can't be dragged, moved or deleted one by one (new ones can still be added, and Clear Guides clears them)</code></li>
+<li><strong>Snap to Guides</strong> <code>view.guides_snap</code> · View › Guides · <strong>Ctrl+Shift+;</strong> (macOS <strong>⇧⌘;</strong>)
+Parameters: <code>{on?: bool} (default: toggle) points being drawn, dragged or moved snap to the guides</code></li>
+<li><strong>Edit Guides…</strong> <code>view.guides_set</code> · View › Guides · <strong>Ctrl+Alt+Shift+G</strong> (macOS <strong>⌥⇧⌘G</strong>) · changes the document
+Parameters: <code>{color?: "#rrggbb[aa]", show?: bool, lock?: bool, snap?: bool, accuracy?: "close"|"normal"|"distant"} sets the guides; the colour is saved with the document (one undo step), the rest is the editor's; returns everything as view.aids does</code></li>
+<li><strong>Add Guide…</strong> <code>view.guide_add</code> · View › Guides · changes the document
+Parameters: <code>{axis: "horizontal"|"vertical", at} adds a guide to this scene at `at` stage pixels (y for a horizontal guide, x for a vertical one); returns {index, guides}</code></li>
+<li><strong>Clear Guides</strong> <code>view.guides_clear</code> · View › Guides · changes the document
+Parameters: <code>{} removes every guide from this scene (undoable)</code></li>
+<li><strong>Snap to Pixels</strong> <code>view.snap_pixels</code> · View › Snapping
+Parameters: <code>{on?: bool} (default: toggle) points being drawn, dragged or moved go to whole stage pixels where nothing else snaps them</code></li>
+</ul>
+<h2 id="insert">Insert</h2>
+<ul>
+<li><strong>Frame</strong> <code>timeline.insert_frame</code> · Insert › Timeline · <strong>F5</strong> · changes the document
+Parameters: <code>{layer? | layers?: [..] | all_layers?: true (every layer with frames at or after the frame, as F5 with no frame selection; the active layer when none has), frame?, count?, advance?: true (the playhead moves onto the last frame inserted, as the key does in the editor)}</code></li>
+<li><strong>Remove Frame</strong> <code>timeline.remove_frame</code> · Insert › Timeline · <strong>Shift+F5</strong> (macOS <strong>⇧F5</strong>) · changes the document
+Parameters: <code>{layer? | layers?: [..] | all_layers?: true (every layer with frames at or after the frame, as Shift+F5 with no frame selection: the layers stay in step), frame?, count?}</code></li>
+<li><strong>Keyframe</strong> <code>timeline.insert_keyframe</code> · Insert › Timeline · <strong>F6</strong> · changes the document
+Parameters: <code>{layer? | layers?: [..], frame?, count? (every frame of the range becomes a keyframe), advance?: true (on a keyframe the new key goes on the next frame, and the playhead moves onto it, as the key does in the editor)}</code></li>
+<li><strong>Blank Keyframe</strong> <code>timeline.insert_blank_keyframe</code> · Insert › Timeline · <strong>F7</strong> · changes the document
+Parameters: <code>{layer? | layers?: [..], frame?, count? (every frame of the range becomes a blank keyframe; keyframes already there are kept), advance?: true (on a keyframe the blank key goes on the next frame instead of clearing it, and the playhead moves onto it)}</code></li>
+<li><strong>Clear Keyframe</strong> <code>timeline.clear_keyframe</code> · Insert › Timeline · <strong>Shift+F6</strong> (macOS <strong>⇧F6</strong>) · changes the document
+Parameters: <code>{layer? | layers?: [..] | all_layers?: true (every layer with a keyframe there, as Shift+F6 with no frame selection), frame?, count?}</code></li>
+<li><strong>Create Motion Tween</strong> <code>timeline.create_motion_tween</code> · changes the document
+Parameters: <code>{layer?, frame?} (several objects on the key become one graphic symbol; a one-frame span grows to a second)</code></li>
+<li><strong>Create Classic Tween</strong> <code>timeline.create_tween</code> · changes the document
+Parameters: <code>{layer?, frame?, easing? (as timeline.set_easing takes it)}</code></li>
+<li><strong>Create Shape Tween</strong> <code>timeline.create_shape_tween</code> · changes the document
+Parameters: <code>{layer?, frame?, easing? (as timeline.set_easing takes it)}</code></li>
+<li><strong>Remove Tween</strong> <code>timeline.remove_tween</code> · changes the document
+Parameters: <code>{layer?, frame?} (a motion tween leaves its object as it is on the first frame)</code></li>
+<li><strong>New Layer</strong> <code>layer.new</code> · Insert › Timeline · changes the document
+Parameters: <code>{name?}</code></li>
+<li><strong>New Folder</strong> <code>layer.new_folder</code> · Insert › Timeline · changes the document
+Parameters: <code>{name?, wrap?: bool (default: true when several layers are selected: they go into the new folder, which lands where the top one was; false: an empty folder above the active layer)}</code></li>
+<li><strong>Add Classic Motion Guide</strong> <code>layer.add_motion_guide</code> · Insert › Timeline · changes the document
+Parameters: <code>{layer?}</code></li>
+<li><strong>Add Camera</strong> <code>camera.add</code> · Insert › Timeline · changes the document
+Parameters: <code>{} (a camera layer on top of the scene, at rest: it sees the stage as it is; nothing happens if there is one)</code></li>
+<li><strong>New Scene</strong> <code>scene.new</code> · changes the document
+Parameters: <code>{name?}</code></li>
+</ul>
+<h2 id="modify">Modify</h2>
+<ul>
+<li><strong>Document Settings</strong> <code>doc.set_stage</code> · <strong>Ctrl+J</strong> (macOS <strong>⌘J</strong>) · changes the document
+Parameters: <code>{width?, height?, fps?, background?: "#rrggbb"}</code></li>
+<li><strong>Envelope</strong> <code>modify.envelope</code> · Modify › Transform
+Parameters: <code>{} opens an envelope around the selected shapes and drawing objects on the active layer (ADR 0080): a mesh of 4 × 4 Bézier control points over their bounds, at rest → {points: [[x, y] × 16] (row by row from the top-left), bounds: [x, y, w, h], shapes}. Then modify.envelope_move bends them. Symbols, text, groups and bitmaps can't be bent: break them apart first</code></li>
+<li><strong>Delete Layer</strong> <code>layer.delete</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer? | layers?: [ids] (default: every layer selected in the layer list; a folder goes with its contents)}</code></li>
+<li><strong>Move Layer Up</strong> <code>layer.move_up</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer?}</code></li>
+<li><strong>Move Layer Down</strong> <code>layer.move_down</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer?}</code></li>
+<li><strong>Mask</strong> <code>layer.toggle_mask</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer?} turns the layer into a mask over the layer below, or back into a normal layer. A new mask is locked: unlocked, its edge shows on the stage in the layer colour, to pick and reshape it</code></li>
+<li><strong>Layer Properties</strong> <code>layer.set_properties</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer?, name?, type?: normal|mask|masked|guide|guided, mask?: coverage|alpha|luminance (a mask layer's mask type), color?, outline?: bool (view as outlines), height?: 100|200|300, opacity?: 0..100 (percent), visible?, locked?, onion?} sets several at once, as one undo step; answers with the layer's properties</code></li>
+<li><strong>Remove Camera</strong> <code>camera.remove</code> · Modify › Timeline · changes the document
+Parameters: <code>{} (removes the camera layer and its moves; asks first when the camera is animated)</code></li>
+<li><strong>Remove Parent</strong> <code>layer.remove_parent</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer? (default: the active layer), layers?: [ids], keep?: bool (default true)} the layer stops following its parent layer and stays where it is on stage at the playhead (layer.set_parent with parent: null)</code></li>
+<li><strong>Add Warp Mesh</strong> <code>warp.add</code> · Modify › Asset Warp · changes the document
+Parameters: <code>{element? (a shape or bitmap; default the one selected), resolution? (cells along the longer side, 2…48; default 12)} → {element, created, resolution, columns, rows}. Covers the artwork with a warp mesh on every keyframe of its layer that holds it (it becomes a drawing object); on artwork that has one, changes the mesh's resolution</code></li>
+<li><strong>Remove Warp</strong> <code>warp.remove</code> · Modify › Asset Warp · changes the document
+Parameters: <code>{element?} takes the warp mesh and its pins off the artwork on every keyframe of its layer: it shows as drawn again</code></li>
+<li><strong>Split Motion</strong> <code>motion.split</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer?, frame?}: the motion tween becomes two at the frame, each moving as before → {first, second}</code></li>
+<li><strong>Join Motion</strong> <code>motion.join</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer?, frame?, to? (the last frame of the spans to join; default: the span after the one at the frame)}: adjacent motion tweens of one object become one, keeping every frame as it was → {start, frames, joined}</code></li>
+<li><strong>Add Shape Hint</strong> <code>tween.add_hint</code> · Modify › Shape · <strong>Ctrl+Shift+H</strong> (macOS <strong>⇧⌘H</strong>) · changes the document
+Parameters: <code>{layer?, frame? (in the shape tween, or the keyframe it ends on)} → the new hint's letter; it starts at the shapes' centre, unplaced</code></li>
+<li><strong>Remove All Hints</strong> <code>tween.clear_hints</code> · Modify › Shape · changes the document
+Parameters: <code>{layer?, frame?}</code></li>
+<li><strong>Duplicate Scene</strong> <code>scene.duplicate</code> · Modify › Scene · changes the document
+Parameters: <code>{scene?}</code></li>
+<li><strong>Rename Scene</strong> <code>scene.rename</code> · Modify › Scene · changes the document
+Parameters: <code>{name, scene?}</code></li>
+<li><strong>Delete Scene</strong> <code>scene.delete</code> · Modify › Scene · changes the document
+Parameters: <code>{scene?}</code></li>
+<li><strong>Move Scene Earlier</strong> <code>scene.move_up</code> · Modify › Scene · changes the document
+Parameters: <code>{scene?}</code></li>
+<li><strong>Move Scene Later</strong> <code>scene.move_down</code> · Modify › Scene · changes the document
+Parameters: <code>{scene?}</code></li>
+<li><strong>Bring to Front</strong> <code>arrange.bring_to_front</code> · Modify › Arrange · <strong>Ctrl+Shift+Up</strong> (macOS <strong>⇧⌘↑</strong>) · changes the document
+Parameters: <code>{} (within each layer)</code></li>
+<li><strong>Bring Forward</strong> <code>arrange.bring_forward</code> · Modify › Arrange · <strong>Ctrl+Up</strong> (macOS <strong>⌘↑</strong>) · changes the document
+Parameters: <code>{} (within each layer)</code></li>
+<li><strong>Send Backward</strong> <code>arrange.send_backward</code> · Modify › Arrange · <strong>Ctrl+Down</strong> (macOS <strong>⌘↓</strong>) · changes the document
+Parameters: <code>{} (within each layer)</code></li>
+<li><strong>Send to Back</strong> <code>arrange.send_to_back</code> · Modify › Arrange · <strong>Ctrl+Shift+Down</strong> (macOS <strong>⇧⌘↓</strong>) · changes the document
+Parameters: <code>{} (within each layer)</code></li>
+<li><strong>Convert to Symbol…</strong> <code>modify.convert_to_symbol</code> · <strong>F8</strong> · changes the document
+Parameters: <code>{name? (default: the next free “Symbol n”; a name the folder holds gets a number), kind?: graphic|movie_clip|button (default: graphic), folder?: Library folder id (default: the top level)} → {symbol, instance, name, layer, folder} (a selection on several layers becomes one symbol with those layers inside; the instance lands on the topmost)</code></li>
+<li><strong>Convert to Bitmap</strong> <code>modify.convert_to_bitmap</code> · changes the document
+Parameters: <code>{} the selection, as it is drawn at the playhead, becomes one bitmap in the Library (the next free “Bitmap n”), placed where the selection was, on the topmost of its layers, and selected → {bitmap, element, name, width, height}</code></li>
+<li><strong>Trace Bitmap…</strong> <code>modify.trace_bitmap</code> · Modify › Bitmap · changes the document
+Parameters: <code>{color_threshold? (1..500, default 100: neighbouring pixels whose red, green and blue differ by less, added up, are one colour), min_area? (1..1000 pixels, default 8: smaller areas join the neighbour they share the most edge with), curve_fit?: pixels|very_tight|tight|normal|smooth|very_smooth (default normal), corner_threshold?: many|normal|few (default normal)} the selected bitmaps become filled raw shapes, one per area of colour, in their place (pixels under half opacity stay empty) → {shapes, elements}</code></li>
+<li><strong>Break Apart</strong> <code>modify.break_apart</code> · <strong>Ctrl+B</strong> (macOS <strong>⌘B</strong>) · changes the document
+Parameters: <code>{} the selected symbol instances become their contents, text becomes shapes, and drawing objects become raw shapes that merge with the raw shapes they touch</code></li>
+<li><strong>Group</strong> <code>modify.group</code> · <strong>Ctrl+G</strong> (macOS <strong>⌘G</strong>) · changes the document
+Parameters: <code>{} puts the selected elements on each layer into one group there (ADR 0073), where the topmost of them was, and selects it → {group, members} (one layer) or {layers: [..]}. Members keep their places exactly. The group's registration point is the centre of what was grouped, and members are stored relative to it. Raw shapes inside merge only with each other; double-click the group (symbol.edit) to edit it in place</code></li>
+<li><strong>Ungroup</strong> <code>modify.ungroup</code> · <strong>Ctrl+Shift+G</strong> (macOS <strong>⇧⌘G</strong>) · changes the document
+Parameters: <code>{} puts each selected group's members back on its layer where it was, each placed and coloured as the group showed it, and selects them; raw shapes among them merge with the drawing there → {members}</code></li>
+<li><strong>Union</strong> <code>modify.union</code> · Modify › Combine Objects · changes the document
+Parameters: <code>{} combine with op union</code></li>
+<li><strong>Intersect</strong> <code>modify.intersect</code> · Modify › Combine Objects · changes the document
+Parameters: <code>{} combine with op intersect</code></li>
+<li><strong>Punch</strong> <code>modify.punch</code> · Modify › Combine Objects · changes the document
+Parameters: <code>{} combine with op punch</code></li>
+<li><strong>Crop</strong> <code>modify.crop</code> · Modify › Combine Objects · changes the document
+Parameters: <code>{} combine with op crop</code></li>
+<li><strong>Rotate 90° CW</strong> <code>modify.rotate_cw</code> · Modify › Transform · <strong>Ctrl+Shift+9</strong> (macOS <strong>⇧⌘9</strong>) · changes the document
+Parameters: <code>{origin?: selection|registration|center (default: the mode set with modify.transform_origin; selection unless changed)} about the centre of the whole selection, or each selected object about its own point</code></li>
+<li><strong>Rotate 90° CCW</strong> <code>modify.rotate_ccw</code> · Modify › Transform · <strong>Ctrl+Shift+7</strong> (macOS <strong>⇧⌘7</strong>) · changes the document
+Parameters: <code>{origin?: selection|registration|center (default: the mode set with modify.transform_origin; selection unless changed)} about the centre of the whole selection, or each selected object about its own point</code></li>
+<li><strong>Flip Horizontal</strong> <code>modify.flip_h</code> · Modify › Transform · changes the document
+Parameters: <code>{origin?: selection|registration|center (default: the mode set with modify.transform_origin; selection unless changed)} about the centre of the whole selection, or each selected object about its own point</code></li>
+<li><strong>Flip Vertical</strong> <code>modify.flip_v</code> · Modify › Transform · changes the document
+Parameters: <code>{origin?: selection|registration|center (default: the mode set with modify.transform_origin; selection unless changed)} about the centre of the whole selection, or each selected object about its own point</code></li>
+<li><strong>Next Transformation Origin</strong> <code>modify.transform_origin</code> · Modify › Transform
+Parameters: <code>{mode?: selection|registration|center (default: the next one)} what several selected objects turn, scale and skew about with Free Transform and Modify › Transform: selection (one point for them all, as one arrangement; the default), registration (each about its own point: a symbol instance's or group's registration point, the centre of anything else) or center (each about the centre of its own box). Tool state, not part of the document → {mode}</code></li>
+<li><strong>Reset Transformation Point</strong> <code>modify.reset_transformation_point</code> · Modify › Transform · changes the document
+Parameters: <code>{} puts the selected symbol instances' transformation point back at the centre (none kept: tools use the centre of the box, tweens the registration point) → {reset}</code></li>
+<li><strong>Remove Transform</strong> <code>modify.remove_transform</code> · Modify › Transform · <strong>Ctrl+Shift+Z</strong> (macOS <strong>⇧⌘Z</strong>) · changes the document
+Parameters: <code>{}</code></li>
+<li><strong>Distribute to Layers</strong> <code>modify.distribute_to_layers</code> · Modify › Timeline · <strong>Ctrl+Shift+D</strong> (macOS <strong>⇧⌘D</strong>) · changes the document
+Parameters: <code>{} each selected object (symbol instance, group, drawing object, text, bitmap) on the keyframe at the playhead moves to a new layer of its own just above its layer, named after its symbol when it is an instance, for the same frames. Each new layer keeps its layer's settings (camera depth, attachment, the layer it follows). Raw shapes stay where they are; refused for a tweened keyframe or the end of a tween, an instance that goes on from the keyframe before or after, a layer below full opacity, and mask, guide and other special layers → {layers: [new layer ids], left_raw}</code></li>
+<li><strong>Left</strong> <code>align.left</code> · Modify › Align · <strong>Ctrl+Alt+1</strong> (macOS <strong>⌥⌘1</strong>) · changes the document
+Parameters: <code>{to_stage?}</code></li>
+<li><strong>Horizontal Center</strong> <code>align.hcenter</code> · Modify › Align · <strong>Ctrl+Alt+2</strong> (macOS <strong>⌥⌘2</strong>) · changes the document
+Parameters: <code>{to_stage?}</code></li>
+<li><strong>Right</strong> <code>align.right</code> · Modify › Align · <strong>Ctrl+Alt+3</strong> (macOS <strong>⌥⌘3</strong>) · changes the document
+Parameters: <code>{to_stage?}</code></li>
+<li><strong>Top</strong> <code>align.top</code> · Modify › Align · <strong>Ctrl+Alt+4</strong> (macOS <strong>⌥⌘4</strong>) · changes the document
+Parameters: <code>{to_stage?}</code></li>
+<li><strong>Vertical Center</strong> <code>align.vcenter</code> · Modify › Align · <strong>Ctrl+Alt+5</strong> (macOS <strong>⌥⌘5</strong>) · changes the document
+Parameters: <code>{to_stage?}</code></li>
+<li><strong>Bottom</strong> <code>align.bottom</code> · Modify › Align · <strong>Ctrl+Alt+6</strong> (macOS <strong>⌥⌘6</strong>) · changes the document
+Parameters: <code>{to_stage?}</code></li>
+<li><strong>Distribute Horizontal Centers</strong> <code>align.distribute_h</code> · Modify › Align · changes the document
+Parameters: <code>{}</code></li>
+<li><strong>Distribute Vertical Centers</strong> <code>align.distribute_v</code> · Modify › Align · changes the document
+Parameters: <code>{}</code></li>
+<li><strong>Match Width</strong> <code>align.match_width</code> · Modify › Align · changes the document
+Parameters: <code>{to_stage?} sets each selected object's width to the widest one's (to_stage: the stage's width), keeping its height and its left edge; an object with no width (a vertical line) keeps none</code></li>
+<li><strong>Match Height</strong> <code>align.match_height</code> · Modify › Align · changes the document
+Parameters: <code>{to_stage?} sets each selected object's height to the tallest one's (to_stage: the stage's height), keeping its width and its top edge; an object with no height (a horizontal line) keeps none</code></li>
+<li><strong>Match Width and Height</strong> <code>align.match_size</code> · Modify › Align · changes the document
+Parameters: <code>{to_stage?} sets each selected object's width to the widest one's and its height to the tallest one's, which may be two different objects (to_stage: the stage's width and height), keeping its top-left corner; a side an object has no extent along stays as it is</code></li>
+<li><strong>Space Evenly Horizontally</strong> <code>align.space_h</code> · Modify › Align · changes the document
+Parameters: <code>{} moves the selected objects (three or more) so the gaps between them across are equal; the first and last (by their left edges) stay where they are. Refused when the objects overlap too much to keep their order</code></li>
+<li><strong>Space Evenly Vertically</strong> <code>align.space_v</code> · Modify › Align · changes the document
+Parameters: <code>{} moves the selected objects (three or more) so the gaps between them down are equal; the first and last (by their top edges) stay where they are. Refused when the objects overlap too much to keep their order</code></li>
+<li><strong>Bind to Data…</strong> <code>data.bind</code> · Modify › Data · changes the document
+Parameters: <code>{property: x|y|scale_x|scale_y|rotation|alpha|frame (x, y pixels; scales and alpha percent; rotation degrees; frame: the 0-based frame of its symbol a graphic instance shows), table (id or name), column, element? (a symbol instance's id; default the selected one), start? (the span's first frame, 0-based; default the first frame the instance is on), frames? (the span's length; default one frame per row, or with a key column the frames the instance is on), from?, to? (the keys the first and last frame show; default the table's first and last; to before from plays it backwards), interpolation?: linear|step, scale?, offset? (value = column × scale + offset)} one binding per property of an instance; before the span it shows the first frame's value, after it the last's → {element, property, table, column, start, frames, value}</code></li>
+<li><strong>Remove Data Bindings</strong> <code>data.unbind</code> · Modify › Data · changes the document
+Parameters: <code>{element? (default every selected instance), property? (default all of them)} → {removed}</code></li>
+<li><strong>Bake Data to Keyframes</strong> <code>data.bake</code> · Modify › Data · changes the document
+Parameters: <code>{element? (default every selected instance with bindings), property? (default all of them)} writes what the bindings show as keyframes on the instance's layer (one where the value changes; one per frame inside a classic tween) and removes the bindings: every frame looks as it did → {keys, elements, removed}</code></li>
+<li><strong>Attach Text to Path</strong> <code>text.attach_path</code> · Modify › Text · changes the document
+Parameters: <code>{path?: element id of a shape (default: the other selected element, a shape), x?, y? (pick the shape at this stage point instead), offset? (px along the path; default by the text's alignment: its start, middle or end), flip?: bool} sets the selected static text along a copy of the shape's outline (its first contour); the shape stays as it is (ADR 0070)</code></li>
+<li><strong>Release Text from Path</strong> <code>text.release_path</code> · Modify › Text · changes the document
+Parameters: <code>{} the selected text on a path goes back to lines of text (ADR 0070)</code></li>
+<li><strong>Convert Lines to Fills</strong> <code>modify.lines_to_fills</code> · Modify › Shape · changes the document
+Parameters: <code>{id? (default: the selected shapes)} each line becomes a fill of its exact outline in the line's colour: caps, joins, dashes and width profile included. A raw line's fill joins the drawing (it merges with the fills it touches); a drawing object keeps its fill and gets the outline as an object above it → {converted, elements: [ids]}</code></li>
+<li><strong>Expand Fill…</strong> <code>modify.expand_fill</code> · Modify › Shape · changes the document
+Parameters: <code>{distance (stage units, above 0 up to 1000), direction?: expand|inset (default expand), id? (default: the selected shapes)} moves each fill's outline out or in by the distance: expanding rounds corners, insetting keeps them; holes shrink as the fill grows; a fill thinner than twice an inset is removed. A drawing object's line follows its new outline → {changed, removed}</code></li>
+<li><strong>Soften Fill Edges…</strong> <code>modify.soften_fill_edges</code> · Modify › Shape · changes the document
+Parameters: <code>{distance (the soft edge's width in stage units, above 0 up to 1000), steps? (1..=50 bands, default 4), direction?: expand|inset (default expand: the edge is added round the fill; inset: taken from it), id? (default: the selected shapes)} surrounds each fill with bands of its own paint whose alpha steps down outwards: band i of n has (n + 1 - i) / (n + 1) of the fill's alpha. Colour and gradient fills only → {softened, bands}</code></li>
+<li><strong>Convert Audio to Keyframes…</strong> <code>sound.to_keyframes</code> · Modify › Timeline · changes the document
+Parameters: <code>{property: scale|scale_x|scale_y|alpha|x|y|rotation|first_frame, min, max (the property's value in silence and at the loudest frame: scale % of the object's size, alpha %, x and y pixels from where it is, rotation degrees from how it is turned, first_frame a 0-based frame of the graphic symbol), layer? (the layer that gets the keys; default the active layer), element? (the object on it; default the selected one, or the only one), sound_layer?, sound_frame? (the sound's keyframe; default the sound at the playhead), threshold? (0–0.99 of the loudest frame: quieter is silence; default 0.05), smoothing? (0–24 frames either side; default 1), channel?: both|left|right, step? (a key every n frames, 1–240; default 1), output?: auto|keyframes|motion (motion writes the property's curve in the motion tween on the span; auto picks it when the span has one), from?, to? (frames; default the frames the sound is heard on)} → {keys, from, to, output, property, layer, element}</code></li>
+<li><strong>Auto Lip-Sync…</strong> <code>sound.lip_sync</code> · Modify › Timeline · changes the document
+Parameters: <code>{layer? (the layer with the mouth; default the active layer), element? (a graphic symbol instance of mouth poses on it; default the selected one, or the only one), mouths?: {rest, open, wide, round, closed} (each a 0-based frame of the symbol or a frame label in it; default by the symbol's frame labels, as the Lip-sync mouth chart template names them), sound_layer?, sound_frame? (the speech; default the sound at the playhead), threshold? (0–0.99 of the loudest frame: quieter is silence; default 0.08), hold? (fewest frames a mouth is held, 1–12; default 2), from?, to? (frames; default the frames the sound is heard on)} → {keys, from, to, layer, element, mouths, counts}</code></li>
+</ul>
+<h2 id="commands">Commands</h2>
+<ul>
+<li><strong>Install Plug-in…</strong> <code>plugin.install</code>
+Parameters: <code>{path: a .wasm plug-in, confirm? (when it replaces an installed plug-in's file)} validates and installs it; with a plug-ins folder it is copied there</code></li>
+<li><strong>Manage Plug-ins…</strong> <code>plugin.list</code>
+Parameters: <code>{} lists the installed plug-ins (the app shows them in a window)</code></li>
+<li><strong>Reload Plug-ins</strong> <code>plugin.reload</code>
+Parameters: <code>{folder? (makes it the plug-ins folder first)} re-reads every .wasm in the plug-ins folder</code></li>
+<li><strong>Run Command…</strong> <code>macro.run</code> · changes the document
+Parameters: <code>{name + folder (a saved command) | path (a saved command's file, or a JSON array of {cmd, params}) | steps: [{cmd, params?, label?}], name? (for steps)} → {name, steps, results}: runs the steps in order as one undo step named after it. At the first step that fails nothing is changed and the error names the step. Steps may call what a plug-in may, never macro.*</code></li>
+<li><strong>Manage Saved Commands…</strong> <code>macro.list</code>
+Parameters: <code>{folder} → {commands: [{name, path, steps}], problems: [{file, error}]}: the saved commands in the folder, in their order (the app shows them in a window)</code></li>
+</ul>
+<h2 id="control">Control</h2>
+<ul>
+<li><strong>Next Frame</strong> <code>timeline.next_frame</code> · <strong>.</strong>
+Parameters: <code>{} (on the last frame it stays there)</code></li>
+<li><strong>Previous Frame</strong> <code>timeline.prev_frame</code> · <strong>,</strong>
+Parameters: <code>{} (on the first frame it stays there)</code></li>
+<li><strong>Go to First Frame</strong> <code>timeline.first_frame</code> · <strong>Home</strong>
+Parameters: <code>{}</code></li>
+<li><strong>Go to Last Frame</strong> <code>timeline.last_frame</code> · <strong>End</strong>
+Parameters: <code>{}</code></li>
+<li><strong>Previous Scene</strong> <code>scene.prev</code> · <strong>Shift+PageUp</strong> (macOS <strong>⇧PageUp</strong>)
+Parameters: <code>{}</code></li>
+<li><strong>Next Scene</strong> <code>scene.next</code> · <strong>Shift+PageDown</strong> (macOS <strong>⇧PageDown</strong>)
+Parameters: <code>{}</code></li>
+<li><strong>Test Movie</strong> <code>control.test_movie</code> · <strong>Ctrl+Enter</strong> (macOS <strong>⌘↩</strong>)
+Parameters: <code>{frames?: steps to play (default 10 s of frames, at most 10,000), events?: [{tick, type: move|down|up|click|leave, x, y} or {tick, type: key_down|key_up|key, key: code|letter|LEFT…}], seed?: Math.random()'s seed (default 0)} plays the movie with its actions and frame scripts from the first frame; returns the output, the sounds it started ({tick, sound, name, sync, gain}; buttons' as the pointer changes their state) and where it ended (the app opens the Test Movie window)</code></li>
+</ul>
+<h2 id="not-in-a-menu">Not in a menu</h2>
+<p>These commands have no menu item: the panels, the stage and the timeline use them, and so can scripts and assistants.</p>
+<ul>
+<li><strong>Document Info</strong> <code>doc.info</code>
+Parameters: <code>{}</code></li>
+<li><strong>Delete Template</strong> <code>file.delete_template</code>
+Parameters: <code>{folder, name, category?, confirm}: removes a user template and its picture (cannot be undone)</code></li>
+<li><strong>List Templates</strong> <code>file.templates</code>
+Parameters: <code>{folder? (the user templates folder)} → {builtin: [{id, name, category, description, width, height, fps, frames}], user: [{name, category, path, thumbnail}]}</code></li>
+<li><strong>Export with Plug-in…</strong> <code>file.export_plugin</code>
+Parameters: <code>{format: an exporter plug-in's id (see file.export_formats), path, from?, to? (movie frames: every scene in order), options?: {…} (the plug-in's; missing ones take their defaults), confirm?}</code></li>
+<li><strong>Export Formats</strong> <code>file.export_formats</code>
+Parameters: <code>{} → every export format: the built-in ones (with their command) and the exporter plug-ins (with their extension and options)</code></li>
+<li><strong>Envelope</strong> <code>modify.envelope_move</code> · changes the document
+Parameters: <code>{points: [[x, y] × 16] (the whole mesh) | index: 0..15, x, y (one control point; a corner or side handle moves the inner points with it, as a Coons patch), tolerance? (stage units, default 0.05)} bends the open envelope's shapes from where they were when it opened → {points, shapes}. One undo step</code></li>
+<li><strong>Close Envelope</strong> <code>modify.envelope_close</code> · changes the document
+Parameters: <code>{} closes the open envelope: bent raw shapes merge with the drawing they now touch (as after a move). Nothing to close is no error → {closed}</code></li>
+<li><strong>Publish Settings</strong> <code>publish.settings_set</code> · changes the document
+Parameters: <code>{profile? (a whole profile, as publish.settings_get returns it), format? (html | gif | apng | webp | video | lottie | sprite_sheet | png_sequence | png | svg | audio), enabled?, output? (relative to the document's folder; {name} is the document's name), and that format's options: title, sound, fit (html); from, to, scale, loop (gif); from, to, scale, loop (true, false or how many times it plays; 0: forever), background (apng, webp); from, to, scale, audio (video); from, to, background (lottie); from, to, scale, columns, padding, background (sprite_sheet); from, to, scale, background (png_sequence); frame, scale, background (png); frame (svg); from, to, rate, bits (audio). from/to/frame are movie frames, null for the movie's ends}</code></li>
+<li><strong>Open Recent</strong> <code>file.open_recent</code>
+Parameters: <code>{index? (in file.recent_list order, from 0) | path?, confirm? (needed over unsaved changes)}: opens it as file.open does; a file that is no longer there stays on the list, marked missing</code></li>
+<li><strong>Recent Files</strong> <code>file.recent_list</code>
+Parameters: <code>{} → {files: [{index, path, name, pinned, missing, thumb}]}: pinned favourites first, then the last 10 files opened or saved, most recent first (`thumb` names the start screen's picture)</code></li>
+<li><strong>Pin to Recent Files</strong> <code>prefs.recent_pin</code>
+Parameters: <code>{index? | path?, pinned? (default: toggle)}: a pinned file stays at the top of Open Recent</code></li>
+<li><strong>Remove from Recent Files</strong> <code>prefs.recent_remove</code>
+Parameters: <code>{index? | path?}</code></li>
+<li><strong>Clear Recent Files</strong> <code>prefs.recent_clear</code>
+Parameters: <code>{pinned? (default false: pinned favourites stay)} → {removed}</code></li>
+<li><strong>Add to Applications Menu</strong> <code>desktop.integrate</code>
+Parameters: <code>{appimage: absolute path to the .AppImage, data_home: absolute path (the user's $XDG_DATA_HOME, e.g. ~/.local/share), refresh? (default true: run update-mime-database and update-desktop-database, and bring an existing icon cache up to date)} writes the launcher, icons and file types there; again only rewrites what changed</code></li>
+<li><strong>Remove from Applications Menu</strong> <code>desktop.remove</code>
+Parameters: <code>{data_home, refresh? (default true)} deletes the launcher, icons and file types desktop.integrate wrote; nothing when the entry there isn't AniCraft's</code></li>
+<li><strong>Applications Menu Status</strong> <code>desktop.status</code>
+Parameters: <code>{data_home, appimage? (to say whether the entry starts this copy)} whether AniCraft is in the applications menu, and which AppImage it starts</code></li>
+<li><strong>Import Dropped Files</strong> <code>file.drop</code> · changes the document
+Parameters: <code>{paths: [..] (or path; SVG, PNG, JPEG, WAV, OGG, MP3; at most 64), to: stage | library | timeline, x?, y? (stage and timeline: the point in the edited space to centre on, default the stage centre), folder? (library: a folder id), layer, frame (timeline: a layer id and a frame, from 0)} → {elements, items, layers}: on the stage each drawing, image and sound goes onto the active layer's keyframe at the playhead, centred on the drop point (a drawing with several layers or masks gets its own layers, as Import to Stage); in the Library images and sounds are added, and drawings become graphic symbols, into `folder`; on the timeline the playhead goes to the frame, a sound goes onto the layer's keyframe there (one sound per drop) and drawings and images onto the layer in a keyframe starting at that frame (made if needed, keeping what the frame showed; a drawing with several layers or masks goes in as a graphic symbol). One undo step</code></li>
+<li><strong>Restore Autosaved Document</strong> <code>file.recover</code>
+Parameters: <code>{dir, session (an id from file.recovery_list), confirm? (needed over unsaved changes)}</code></li>
+<li><strong>Discard Autosaved Document</strong> <code>file.discard_recovery</code>
+Parameters: <code>{dir, session, confirm (always: it cannot be undone)}</code></li>
+<li><strong>Autosave Now</strong> <code>file.autosave</code>
+Parameters: <code>{dir, session? (default headless-&lt;process id&gt;)}</code></li>
+<li><strong>Move Keyframes</strong> <code>timeline.move_keyframes</code> · changes the document
+Parameters: <code>{layer? | layers?: [..], from, to?, by, layer_by? (rows down; negative = up)}</code></li>
+<li><strong>Move Spans</strong> <code>timeline.move_spans</code> · changes the document
+Parameters: <code>{layer? | layers?: [..], from, to?, by, layer_by? (rows down; negative = up), copy?: true (Alt-drag: the frames stay where they were too)}: the spans starting in from..=to move whole, keeping their lengths and tweens (as dragging a tween span in Animate), replacing what they land on; the frames they leave are empty</code></li>
+<li><strong>Set Tween Easing</strong> <code>timeline.set_easing</code> · changes the document
+Parameters: <code>{easing: a preset name (Linear, QuadIn … ElasticInOut) | {classic: -100..100} | {bezier: [x1, y1, x2, y2]} | {custom: {points: [..]} | [[x, y], ..]} | {saved: name} | {plugin: id, ease: id} (an ease plug-in's; the tween keeps its sampled curve), group?: all|position|rotation|scale|color|filters (classic tweens: that property group's own ease), layer?, frame?}</code></li>
+<li><strong>Orient to Path</strong> <code>timeline.set_orient</code> · changes the document
+Parameters: <code>{orient: bool, layer?, frame?}</code></li>
+<li><strong>Keep Area</strong> <code>timeline.set_keep_area</code> · changes the document
+Parameters: <code>{keep_area: bool, layer?, frame?}: squash and stretch that keeps the object's area (ADR 0115). The span's tween (classic, shape or motion) moves scale X and Y geometrically between keys instead of in straight lines, so keys of one area keep it on every frame; on a motion tween a scale axis without keys of its own follows the other inversely. Off by default</code></li>
+<li><strong>Frame Label</strong> <code>timeline.set_label</code> · changes the document
+Parameters: <code>{label, layer?, frame?}</code></li>
+<li><strong>Go to Frame</strong> <code>timeline.goto</code>
+Parameters: <code>{frame}</code></li>
+<li><strong>Rename Layer</strong> <code>layer.rename</code> · changes the document
+Parameters: <code>{name, layer?}</code></li>
+<li><strong>Show/Hide Layer</strong> <code>layer.toggle_visible</code> · changes the document
+Parameters: <code>{layer?, on?: bool (default: the other way), all?: true (every layer but the camera, as the eye above the layers: hides them all when all show, else shows them all)}</code></li>
+<li><strong>Lock/Unlock Layer</strong> <code>layer.toggle_lock</code> · changes the document
+Parameters: <code>{layer?, on?: bool (default: the other way), all?: true (every layer but the camera, as the padlock above the layers: unlocks them all when all are locked, else locks them all)}</code></li>
+<li><strong>Outline Layer</strong> <code>layer.toggle_outline</code> · changes the document
+Parameters: <code>{layer?, on?: bool (default: the other way), all?: true (every layer but the camera, as the square above the layers: back to artwork when all are outlines, else all as outlines)}</code></li>
+<li><strong>Select Layer</strong> <code>layer.select</code>
+Parameters: <code>{layer: id} or {index}, select?: bool (also select all of its artwork at the playhead, as a click on the layer's name does; nothing on a locked or hidden layer), add?: "toggle" (Ctrl-click: the layer joins or leaves the layers selected with the active one) | "range" (Shift-click: every layer from the active one to this one) → {layer: the active layer, layers: [the selected layers, top to bottom]}</code></li>
+<li><strong>Move Layer To</strong> <code>layer.move</code> · changes the document
+Parameters: <code>{layer? | layers?: [ids] (default: every layer selected in the layer list; they land together, in the order they had), before?: layer id | after?: layer id | into?: folder id} moves layers anywhere in the stack, as a drag in the timeline does; a folder, mask or guide moves with everything in it. before / after: it lands just above that layer, or just below it and whatever it holds, beside it (in the same folder, or under the same mask or guide: normal layers only). into: it becomes the first layer in that folder. None of them: the bottom of the stack, outside every folder</code></li>
+<li><strong>Layer Type</strong> <code>layer.set_type</code> · changes the document
+Parameters: <code>{type: normal|mask|masked|guide|guided, layer?}</code></li>
+<li><strong>Onion Skin Layer</strong> <code>layer.set_onion</code> · changes the document
+Parameters: <code>{onion?: bool (default: the other way), solo?: bool, layer?} whether onion skin draws the layer's frames around the playhead. solo: only this layer is onion-skinned (every other layer off); solo again on the only layer on turns them all back on (Alt-click)</code></li>
+<li><strong>Layer Colour</strong> <code>layer.set_color</code> · changes the document
+Parameters: <code>{color: "#rrggbb", layer?} the layer's colour: its outlines in outline mode and its bar on the timeline</code></li>
+<li><strong>Layer Height</strong> <code>layer.set_height</code> · changes the document
+Parameters: <code>{height: 100 | 200 | 300 (percent of a normal row), layer?} the layer's row height on the timeline</code></li>
+<li><strong>Layer Opacity</strong> <code>layer.set_opacity</code> · changes the document
+Parameters: <code>{opacity: 0..100 (percent), layer?} how strongly the layer shows, in the movie and every export: its artwork is drawn together and then faded, so its overlapping parts don't show through each other. A folder's opacity fades the layers in it; mask and guide artwork ignore it (ADR 0111) → {layer, opacity}</code></li>
+<li><strong>Mask Type</strong> <code>layer.set_mask</code> · changes the document
+Parameters: <code>{mask: coverage|alpha|luminance, layer?} how a mask layer reveals the layers it masks: coverage (its fills' area), alpha (its artwork's opacity: gradients and faded shapes make soft edges) or luminance (its brightness: white shows, black hides; SVG's mask) (ADR 0070)</code></li>
+<li><strong>Get Layer Properties</strong> <code>layer.properties</code>
+Parameters: <code>{layer?} the layer's name, type, mask type (mask layers), colour, outline, height (percent), opacity (percent), visible, locked and onion</code></li>
+<li><strong>Camera</strong> <code>camera.set</code> · changes the document
+Parameters: <code>{x?, y? (camera centre, stage px), dx?, dy? (pan by), zoom? (%, 5–2000), zoom_by? (factor), rotation? (°), rotate_by? (°), reset?: bool, frame?, and the colour effect as element.set_color_effect takes it: style?: none|brightness|tint|advanced, brightness? (%), tint? (#rrggbb), tint_amount? (%), red_multiplier? … blue_offset? (the camera has no opacity: no alpha values)}</code></li>
+<li><strong>Camera Info</strong> <code>camera.info</code>
+Parameters: <code>{frame?} → the camera at the frame (x, y, zoom %, rotation °, tint) and its frame on the stage</code></li>
+<li><strong>Layer Depth</strong> <code>layer.set_depth</code> · changes the document
+Parameters: <code>{depth (px behind the stage, −500…10000; through the camera a deeper layer moves and scales less, and draws behind nearer ones), layer?, key?: bool (default: whether the layer's depth is keyed), frame? (default: the playhead)} with `key` sets a depth key at the frame (the first key away from frame 0 also keys frame 0 with the depth it had), so the depth tweens linearly between keys; `key: false` makes the depth one value again (ADR 0082)</code></li>
+<li><strong>Remove Depth Key</strong> <code>layer.remove_depth_key</code> · changes the document
+Parameters: <code>{layer?, frame? (default: the playhead)} removes the layer's depth key at the frame; removing the last one leaves the depth it had there</code></li>
+<li><strong>Attach Layer to Camera</strong> <code>layer.set_attached</code> · changes the document
+Parameters: <code>{attached?: bool (default: toggles), layer?} an attached layer stays where it is on screen while the camera moves (titles, HUDs); its depth plays no part (ADR 0082)</code></li>
+<li><strong>Layer Depths</strong> <code>layer.depths</code>
+Parameters: <code>{frame?} → {camera: bool, layers: [{layer, name, depth, keyed, key_here, attached}]} the layers that can have a depth, nearest first (ties in timeline order), at the frame</code></li>
+<li><strong>Parent Layer</strong> <code>layer.set_parent</code> · changes the document
+Parameters: <code>{parent: layer id | null (null removes the parent), layer? (default: the active layer), layers?: [ids] (several at once), keep?: bool (default true)} layer parenting (ADR 0113): the layer's artwork follows the first object on the parent layer at every frame (position, rotation, scale, skew; not colour or filters), while keeping its own keys and tweens. With `keep` the layer stays where it is on stage at the playhead: every key is re-expressed for the new parent, in one undo step. A layer can't follow itself or a layer that follows it; folders, guides, the camera and armature layers can't follow, and folders, guides and the camera can't lead</code></li>
+<li><strong>Layer Parents</strong> <code>layer.parents</code>
+Parameters: <code>{frame?} → {layers: [{layer, name, parent, parent_name, ancestors: [ids, nearest first], children: [ids], can_follow, can_lead, space: [a, b, c, d, tx, ty] (the layer's own coordinates → the stage's at the frame)}]} top to bottom</code></li>
+<li><strong>Add Bone</strong> <code>bone.add</code> · changes the document
+Parameters: <code>{from? (instance or shape id: the bone starts on it) | parent? (bone id: the bone starts on its end; for a bone inside a shape, on its joint), to (instance or shape id: the bone moves it as a whole), head?: [x, y] (the joint on a root, stage px, default its registration point; from something that hangs from a bone the joint is always that bone's end, so chains stay joined), tail?: [x, y] (default `to`'s registration point), name?} → {bone, layer}. Both go to an armature layer (made for the first bone). Instances and shapes mix in one armature: a bone inside a shape can carry an instance (parent), and a bone can end on a shape that then gets bones of its own (bone.add_in_shape with parent)</code></li>
+<li><strong>Add Bone in Shape</strong> <code>bone.add_in_shape</code> · changes the document
+Parameters: <code>{shape? (shape id: the first bone, or another bone from the shape), parent? (bone id: continue the chain from its end; a bone that ends on a shape starts that shape's first bone inside it), head?: [x, y] (the joint, stage px; default the parent bone's end), tail: [x, y] (stage px), name?} → {bone, layer, created, points, shape}. The first bone moves the shape to an armature layer of its own, as an object (merge drawing leaves it alone), unless a bone already moves it; the shape's points are bound to the nearest bones inside it. An armature may hold several shapes with bones</code></li>
+<li><strong>Bind Points</strong> <code>bone.bind</code> · changes the document
+Parameters: <code>{bone, points?: [point index…] (default every point; see bone.info with points), mode?: "only" (the points follow just this bone; default) | "add" (they share it with the bones they follow) | "remove" | "auto" (back to automatic binding)} → {bone, changed, bound (how many points the bone moves)}. A shape armature's binding: which points of the shape follow which bone</code></li>
+<li><strong>Paint Weights</strong> <code>bone.paint_weights</code> · changes the document
+Parameters: <code>{bone, at: [[x, y]…] (dab centres, stage px, at most 4096), radius? (px, 1–2000, default 20), strength? (0–100 at the centre, default 25), mode?: "add" (default) | "subtract" | "smooth", frame?} → {bone, changed, bound}. The Bind tool's brush: raises, lowers or evens out how much the bone moves the shape's points within the radius of each dab (a smooth falloff to the rim); each point's weights stay normalised (its other bones share what is left) and the points become hand-bound. A drag sends many in one gesture: one undo step</code></li>
+<li><strong>Set Point Weight</strong> <code>bone.set_weight</code> · changes the document
+Parameters: <code>{bone, points: [point index…] (see bone.info with points), weight (0–100: the bone's share of each point)} sets exactly how much the bone moves the points; their other bones share the rest in proportion (a point that followed only this bone gives the rest to its nearest other bones). Hand-bound</code></li>
+<li><strong>Remove Bone</strong> <code>bone.remove</code> · changes the document
+Parameters: <code>{bone} removes it and the bones below it → {removed, freed, unbound, layer, armature_removed}; the instances and shapes they moved go to a layer of their own as they look at the playhead (with the last bone, the whole armature does); a shape left with no bones inside stays as it looks there; asks first when the armature has more than one pose</code></li>
+<li><strong>Joint Limits</strong> <code>bone.set_limits</code> · changes the document
+Parameters: <code>{bone, constrain?: bool (false: turns freely), min?, max? (°, −360…360, from where it was drawn)} limits how far the joint turns, in every pose</code></li>
+<li><strong>Joint Translation</strong> <code>bone.set_translation</code> · changes the document
+Parameters: <code>{bone, axis: "x" | "y" (along the axes of what the bone starts on, as it is turned), enabled?: bool (false: the joint doesn't slide that way), constrain?: bool (false: slides freely), min?, max? (px, ±10,000, from where it was drawn)} lets the joint slide, in every pose; posing (bone.solve, the Selection tool) slides it only where turning can't reach</code></li>
+<li><strong>Bone Spring</strong> <code>bone.set_spring</code> · changes the document
+Parameters: <code>{bone, strength? (0–100: 0 is no spring; stiffer swings faster and lags less), damping? (0–100: how quickly the swing dies down; 100 absorbs it all)} secondary motion: the bone lags behind and swings past its pose as the bones it hangs from move, then settles. Evaluated, never stored: the keyed poses don't change</code></li>
+<li><strong>Enable Springs</strong> <code>bone.enable_springs</code> · changes the document
+Parameters: <code>{enabled: bool, layer? (the armature layer) | bone?} turns the armature's springs on or off (off: it plays its keyed poses exactly, as while posing)</code></li>
+<li><strong>Pin Bone</strong> <code>bone.pin</code> · changes the document
+Parameters: <code>{bone, pinned: bool} a pinned bone (and the bones it hangs from) stays put while dragging bones below it</code></li>
+<li><strong>Pose Bone</strong> <code>bone.pose</code> · changes the document
+Parameters: <code>{bone?, angle? (°, the joint angle: 0 as drawn), rotate_by? (°), slide_x?, slide_y? (px: how far the joint slides, within its translation limits), dx?, dy? (moves the whole armature), layer? (the armature layer, when no bone is given), frame?} keys the pose at the frame</code></li>
+<li><strong>Drag Bone</strong> <code>bone.solve</code> · changes the document
+Parameters: <code>{bone, x, y (stage px: where the bone's end goes), local?: [x, y] (the point dragged, in the bone's instance's space; default its end), frame?} → {reached, error (px), chain}; inverse kinematics turns the bone and the bones above it (limits respected, pinned bones kept)</code></li>
+<li><strong>Armatures</strong> <code>bone.info</code>
+Parameters: <code>{frame?, layer?, points?: bool} → every armature on the scene at the frame: its bones with joint and end (stage px, as keyed), joint angle and limits (°), slide and translation limits (px), spring (0–100) and its swing at the frame (°, what the spring adds to the angle), pinned; whether springs are on; the armature's members and whether it is mixed; each shape with bones (shapes: its bones, how many points, and with points every point on the stage with the bones it follows), the shape each bone is inside and how many points it moves; `shape` and `points` are the first shape's</code></li>
+<li><strong>Add Warp Pin</strong> <code>warp.pin_add</code> · changes the document
+Parameters: <code>{element?, x, y (stage px, on the artwork)} → {element, pin, created}. Pins the artwork there (adding the mesh first if it has none), on every keyframe that bends the same mesh; nothing moves</code></li>
+<li><strong>Move Warp Pin</strong> <code>warp.pin_move</code> · changes the document
+Parameters: <code>{element?, pin, x?, y? (stage px: where the pin goes), dx?, dy? (stage px: by how much), frame?} → {element, pin, at}. Bends the artwork at the frame (keying it inside a tween); pins tween between keyframes</code></li>
+<li><strong>Remove Warp Pin</strong> <code>warp.pin_remove</code> · changes the document
+Parameters: <code>{element?, pin} removes the pin from every keyframe that bends the same mesh; the artwork follows the pins that are left</code></li>
+<li><strong>Warp Mesh</strong> <code>warp.info</code>
+Parameters: <code>{element?, frame?} → the artwork's warp at the frame: resolution, the mesh's columns, rows, vertices and triangles, whether it is bent, and its pins (id, where they show in stage px, and where they were placed on the artwork as drawn, in its own space)</code></li>
+<li><strong>Property Keyframe</strong> <code>motion.set_key</code> · changes the document
+Parameters: <code>{property: x|y|scale_x|scale_y|rotation|skew|alpha|brightness|tint (amount)|tint_red|tint_green|tint_blue (0..255)|red_multiplier|green_multiplier|blue_multiplier|alpha_multiplier (%)|red_offset|green_offset|blue_offset|alpha_offset (-255..255)|filter.&lt;slot&gt;.&lt;blur_x|blur_y|strength (%)|angle|distance|brightness|contrast|saturation|hue&gt; (a number of the object's filter at that place, 0 the first; ADR 0092)|filter.&lt;slot&gt;.&lt;color|shadow_color|highlight_color|stop_&lt;n&gt;&gt;_&lt;red|green|blue (0..255)|alpha (%)&gt; (a channel of one of the filter's colours, stop_0 the ramp's first stop)|filter.&lt;slot&gt;.&lt;quality (1..3)|inner|knockout|hide_object (0 or 1)&gt; (stepped: a key holds until the next one; ADR 0099), value (px, %, °), frame?, layer?} or {property: filter.&lt;slot&gt;.&lt;color|shadow_color|highlight_color|stop_&lt;n&gt;&gt;, color: "#rrggbb" or "#rrggbbaa"} to key a filter colour's four channels at once (colour properties of several styles compose into Advanced, ADR 0056)</code></li>
+<li><strong>Remove Property Keyframe</strong> <code>motion.remove_key</code> · changes the document
+Parameters: <code>{property? (default: every property; a filter colour such as filter.0.color names its four channels), frame?, layer?}</code></li>
+<li><strong>Property Ease</strong> <code>motion.set_ease</code> · changes the document
+Parameters: <code>{easing (as timeline.set_easing takes it, saved eases too), property? (default: every property; a filter colour such as filter.0.color names its four channels), frame? (inside the segment), layer?} (stepped properties hold their keys and take no ease)</code></li>
+<li><strong>Motion Tween</strong> <code>motion.info</code>
+Parameters: <code>{layer?, frame?} → the span's properties, keys, eases and values at the frame, its motion path, its anchors pinned to frames (pins) and where the object is</code></li>
+<li><strong>Edit Motion Path</strong> <code>motion.set_path</code> · changes the document
+Parameters: <code>{d: SVG path data in stage space (its first subpath; ends are the start and end positions), layer?, frame?}</code></li>
+<li><strong>Remove Motion Path</strong> <code>motion.clear_path</code> · changes the document
+Parameters: <code>{layer?, frame?}: back to the straight path the X/Y curves trace</code></li>
+<li><strong>Orient to Path</strong> <code>motion.orient</code> · changes the document
+Parameters: <code>{orient: bool, layer?, frame?}: turn the object as its motion path turns</code></li>
+<li><strong>Add Motion Path Point</strong> <code>motion.add_point</code> · changes the document
+Parameters: <code>{x, y, slop? (stage units, default 4) | segment, t (0..1), layer?, frame?}: an anchor on the motion path, its shape unchanged → {anchor}</code></li>
+<li><strong>Delete Motion Path Points</strong> <code>motion.delete_points</code> · changes the document
+Parameters: <code>{anchors: [index, ..] (as motion.info lists them; the ends stay), layer?, frame?}: the path refits through the rest</code></li>
+<li><strong>Convert Motion Path Point</strong> <code>motion.convert_point</code> · changes the document
+Parameters: <code>{anchor, smooth: bool, layer?, frame?}: smooth (handles in line) or corner (handles on the anchor)</code></li>
+<li><strong>Move Motion Path</strong> <code>motion.move_path</code> · changes the document
+Parameters: <code>{dx, dy, layer?, frame?}: the whole path with its object, keeping the timing</code></li>
+<li><strong>Pin Motion Path Point</strong> <code>motion.pin_point</code> · changes the document
+Parameters: <code>{anchor? (default: a new anchor where the object is), frame? (the frame to pin it to, between the first and last position keys), layer?}: the object passes the anchor exactly on that frame → {anchor, frame, pins}</code></li>
+<li><strong>Unpin Motion Path Point</strong> <code>motion.unpin_point</code> · changes the document
+Parameters: <code>{anchor? | frame?, layer?}: the anchor shapes the path only again; the X/Y keys of its frame go → {anchor, frame, pins}</code></li>
+<li><strong>Move Property Keyframes</strong> <code>motion.move_keys</code> · changes the document
+Parameters: <code>{keys: [{property, frame}, ..] (frames as motion.info lists them), by (frames; negative = earlier), layer?, frame? (in the span; default: the first key's)}: values and eases travel with their keys; no key moves outside the span or onto or past a key of its property that isn't moving (the move stops there); a pinned path point's X and Y keys move together → {by, keys}</code></li>
+<li><strong>Span Length</strong> <code>timeline.resize_span</code> · changes the document
+Parameters: <code>{frames (the new length), layer?, frame?, scale_keys?: false (keep a motion tween's keys where they are; default: they stretch in proportion, as dragging the span's end in Animate)}: later frames move with the end, as with F5 / Shift+F5 → {start, frames, scaled}</code></li>
+<li><strong>Ease</strong> <code>ease.info</code>
+Parameters: <code>{target: layer?, frame?, group? | property? | saved?} → the ease (as easing params take it), its label, and its curve as points (exact unless the preset is fitted)</code></li>
+<li><strong>Set Ease</strong> <code>ease.set</code> · changes the document
+Parameters: <code>{easing: a preset name | {classic: n} | {bezier: [..]} | {custom: ..} | {saved: name} | {plugin: id, ease: id} (the tween keeps the sampled curve) | {sampled: ..}, layer?, frame?, group? | property? | saved?}</code></li>
+<li><strong>Add Ease Point</strong> <code>ease.add_point</code> · changes the document
+Parameters: <code>{t: time 0..1 on the curve (its shape stays), layer?, frame?, group? | property? | saved?} → {index}</code></li>
+<li><strong>Move Ease Point</strong> <code>ease.move_point</code> · changes the document
+Parameters: <code>{index, x (time, kept between its neighbours), y (value, may overshoot), layer?, frame?, group? | property? | saved?} (the ends stay at (0, 0) and (1, 1))</code></li>
+<li><strong>Move Ease Handle</strong> <code>ease.move_handle</code> · changes the document
+Parameters: <code>{index, handle: in|out, x, y (absolute; x stays between the point and its neighbour), layer?, frame?, group? | property? | saved?} (a smooth point's other handle turns with it)</code></li>
+<li><strong>Delete Ease Point</strong> <code>ease.delete_point</code> · changes the document
+Parameters: <code>{index (not an end), layer?, frame?, group? | property? | saved?}</code></li>
+<li><strong>Convert Ease Point</strong> <code>ease.convert_point</code> · changes the document
+Parameters: <code>{index, smooth: bool (handles in line) or corner (handles on the point), layer?, frame?, group? | property? | saved?}</code></li>
+<li><strong>Ease Properties Separately</strong> <code>ease.separate</code> · changes the document
+Parameters: <code>{separate: bool, layer?, frame?}: a classic tween with one ease per property group (each starting from the tween's), or one ease for all (the groups' own go)</code></li>
+<li><strong>Save Ease</strong> <code>ease.save</code> · changes the document
+Parameters: <code>{name, easing? (default: the target's ease), replace?: bool, layer?, frame?, group? | property?} → saved in the document, offered with the presets</code></li>
+<li><strong>Delete Saved Ease</strong> <code>ease.delete</code> · changes the document
+Parameters: <code>{name} (tweens using it keep their curves)</code></li>
+<li><strong>Rename Saved Ease</strong> <code>ease.rename</code> · changes the document
+Parameters: <code>{name, to}</code></li>
+<li><strong>Eases</strong> <code>ease.list</code>
+Parameters: <code>{} → the presets (name, label, family, direction), the eases saved in the document, and the installed ease plug-ins' eases ({plugin, ease} as easing params take them)</code></li>
+<li><strong>Copy Ease</strong> <code>ease.copy</code>
+Parameters: <code>{layer?, frame?, group? | property? | saved?}: the ease, for ease.paste</code></li>
+<li><strong>Paste Ease</strong> <code>ease.paste</code> · changes the document
+Parameters: <code>{layer?, frame?, group? | property? | saved?}: the copied ease onto this target</code></li>
+<li><strong>Move Shape Hint</strong> <code>tween.move_hint</code> · changes the document
+Parameters: <code>{hint: a..z, x, y, side?: start|end (default: the side the frame shows), layer?, frame?} (snaps to the nearest shape edge on that keyframe)</code></li>
+<li><strong>Remove Shape Hint</strong> <code>tween.remove_hint</code> · changes the document
+Parameters: <code>{hint: a..z, layer?, frame?} (later letters move down one)</code></li>
+<li><strong>Shape Hints</strong> <code>tween.hints</code>
+Parameters: <code>{layer?, frame?} → the shape tween's hints: letter, start and end points, and whether each is on an edge</code></li>
+<li><strong>Go to Scene</strong> <code>scene.select</code>
+Parameters: <code>{scene: index}</code></li>
+<li><strong>Artwork on Multiple Frames</strong> <code>frames.artwork</code>
+Parameters: <code>{first, last} lists every element Edit Multiple Frames shows in frames first..=last (0-based): [layer, frame (its keyframe's first frame), id] with stage bounds; the playhead's elements as they look there</code></li>
+<li><strong>Move on Multiple Frames</strong> <code>frames.edit_multiple</code> · changes the document
+Parameters: <code>{first, last, dx, dy, items?: [[layer, frame, id], ..], merge?: bool} moves artwork on every keyframe within frames first..=last (0-based) on visible, unlocked layers, as Edit Multiple Frames does: the items given (a keyframe's first frame and an element id), or all of them; a motion tween's path and X/Y keys move with its object; raw shapes merge again where they land unless merge is false; one undo step; answers the items after the move</code></li>
+<li><strong>Transform on Multiple Frames</strong> <code>frames.transform</code> · changes the document
+Parameters: <code>{first, last, items?, merge?, a, b, c, d, e, f} (an affine in stage space) | {rotate? (degrees), scale_x?, scale_y?, skew_x?, skew_y? (degrees), pivot?: [x, y] (default: the centre of every item's bounds together)} transforms the items on each keyframe about one shared pivot, as Free Transform does with Edit Multiple Frames on; one undo step</code></li>
+<li><strong>Align on Multiple Frames</strong> <code>frames.align</code> · changes the document
+Parameters: <code>{first, last, edge: left|hcenter|right|top|vcenter|bottom, items?, to_stage? (default: one item aligns to the stage), merge?} lines the items up with the edge of their bounds together (or the stage's), each on its own keyframe</code></li>
+<li><strong>Clear on Multiple Frames</strong> <code>frames.delete</code> · changes the document
+Parameters: <code>{first, last, items?} deletes the items (default: everything shown) from their keyframes</code></li>
+<li><strong>Copy on Multiple Frames</strong> <code>frames.copy</code>
+Parameters: <code>{first, last, items?} copies the items (default: everything shown), remembering each one's keyframe: Paste on Multiple Frames puts them back keyframe by keyframe, Paste puts them all on the current frame</code></li>
+<li><strong>Cut on Multiple Frames</strong> <code>frames.cut</code> · changes the document
+Parameters: <code>{first, last, items?} frames.copy, then frames.delete</code></li>
+<li><strong>Paste in Place on Multiple Frames</strong> <code>frames.paste</code> · changes the document
+Parameters: <code>{first, last, layer?} pastes in place onto the keyframes within the markers: artwork copied from several keyframes onto the keyframe covering the frame each came from (on the layers it came from when it came from several, else on `layer` or the active layer); artwork copied on one frame onto every keyframe of the layer; raw shapes merge where they land</code></li>
+<li><strong>Merge on Multiple Frames</strong> <code>frames.merge</code> · changes the document
+Parameters: <code>{first, last, items} the raw shapes among the items merge again with what they touch on their keyframes (the end of a drag made with merge: false); answers the items after the merge</code></li>
+<li><strong>Rectangle</strong> <code>draw.rect</code> · changes the document
+Parameters: <code>{x, y, w, h, radius?, fill?, stroke?, stroke_width?, profile?, cap?, join?, style?, dash?, object?}</code></li>
+<li><strong>Oval</strong> <code>draw.ellipse</code> · changes the document
+Parameters: <code>{x, y, w, h, fill?, stroke?, stroke_width?, profile?, cap?, join?, style?, dash?, object?}</code></li>
+<li><strong>PolyStar</strong> <code>draw.star</code> · changes the document
+Parameters: <code>{cx, cy, outer (the corners' radius), shape?: star|polygon (default star; the PolyStar Tool Settings, ADR 0080), sides? (or points; 3..64, default 5), point_size? (0..1, default 0.5: how deep a star's points are, 1 is the polygon through its tips), inner? (an exact inner radius instead of point_size), fill?, stroke?, stroke_width?, profile?, cap?, join?, style?, dash? (the line style), object?}</code></li>
+<li><strong>Line</strong> <code>draw.line</code> · changes the document
+Parameters: <code>{x0, y0, x1, y1, stroke?, stroke_width?, profile? (a width profile name or [[t, left, right], ..]), cap?, join?, miter?, style?, dash?, dash_offset?, dot_spacing? (the line style, as stroke.set_style; default: the tool's), object? (true: a drawing object; default: Object Drawing, off: it merges with the raw shapes it touches)}</code></li>
+<li><strong>Object Drawing</strong> <code>draw.object_drawing</code> · <strong>J</strong>
+Parameters: <code>{on?: bool} (default: toggle)</code></li>
+<li><strong>Select Elements</strong> <code>element.select</code>
+Parameters: <code>{ids: [..], add?: bool, toggle?: bool, layer?} selects elements on any visible, unlocked layer at the playhead (ids are unique; `layer` looks only there); `toggle` takes each one that is selected out of the selection and adds the others (Shift+Space on a stage element); the active layer becomes the first one's unless it has some of them</code></li>
+<li><strong>Select at Point</strong> <code>element.pick</code>
+Parameters: <code>{x, y, add?: bool, view?: stage|camera} the topmost element there on a visible, unlocked layer; `add` (Shift) adds it to the selection, or lets go of it, on any layer; with `view: camera` the point is on the movie's picture as the camera shows it (each layer through its depth)</code></li>
+<li><strong>Move</strong> <code>element.translate</code> · changes the document
+Parameters: <code>{dx, dy, snap?, from?: [x, y]} moves the selection, on every layer; with `snap` (a distance) one of its corners or ends, or its box's corners or centre (the nearest to `from`), then snaps within that distance by the snap engine's priority (ADR 0076): a point, guide, line or fill edge of the rest, the grid, a whole pixel</code></li>
+<li><strong>Transform</strong> <code>element.set_transform</code> · changes the document
+Parameters: <code>{x?, y?, sx?, sy?, rotation? (degrees)} x and y place the registration point. A new scale or rotation alone is applied about a symbol instance's transformation point when it has one (modify.transformation_point), else about the registration point</code></li>
+<li><strong>Fill Colour</strong> <code>element.set_fill</code> · changes the document
+Parameters: <code>{color: "#rrggbb" | "#rrggbbaa" | null, or on: true | false} (the alpha is the fill's own; 00 is a clear fill, not the same as null. on: false turns the fill off like null; on: true puts back the fill each shape had before, else the tool's fill colour. With only raw lines selected the fill goes to what they surround)</code></li>
+<li><strong>Stroke</strong> <code>element.set_stroke</code> · changes the document
+Parameters: <code>{on?: true | false (false removes the stroke like color: null; true puts back the stroke each shape had before, else the tool's), color?: "#rrggbb" | "#rrggbbaa" | null, width?, profile?: uniform|taper_both|taper_start|taper_end|bulge|pinch | [[t, left, right], ..], cap?, join?, miter?, style?, dash?, dash_offset?, dot_spacing? (as stroke.set_style)}</code></li>
+<li><strong>Alpha</strong> <code>element.set_alpha</code> · changes the document
+Parameters: <code>{alpha: 0..1} sets the alpha multiplier and keeps the rest of the colour effect (None becomes Alpha; Brightness and Tint become Advanced below 1)</code></li>
+<li><strong>Colour Effect</strong> <code>element.set_color_effect</code> · changes the document
+Parameters: <code>{style?: none|brightness|tint|advanced|alpha (default: the style the values belong to, else each element's own), alpha? (%, 0..100), brightness? (%, -100..100), tint? (#rrggbb), tint_amount? (%, 0..100), red_multiplier?, green_multiplier?, blue_multiplier?, alpha_multiplier? (%, -100..100), red_offset?, green_offset?, blue_offset?, alpha_offset? (-255..255)} on every selected element (ADR 0056); values not given keep each element's own. A new style starts from the look it can keep: Advanced is exactly the effect before, Alpha keeps the opacity, Brightness and Tint start at 0 %. The camera has no opacity (no Alpha style, alpha multiplier or offset)</code></li>
+<li><strong>Blending</strong> <code>element.set_blend</code> · changes the document
+Parameters: <code>{mode: normal|layer|darken|multiply|lighten|screen|overlay|hardlight|add|subtract|difference|invert|alpha|erase} on the selected movie clip and button instances</code></li>
+<li><strong>Filters</strong> <code>element.set_filters</code> · changes the document
+Parameters: <code>{filters: [{type: blur|drop_shadow|glow|bevel|gradient_glow|gradient_bevel|adjust_color, …values, enabled?: bool (default true; false switches it off, keeping its settings)}]} replaces the selected movie clip and button instances' filters (in order; [] removes them). Bevel: shadow_color, highlight_color, side: inner|outer|full, knockout; gradient filters: stops: [{offset 0..1, color "#rrggbbaa"}] (Gradient Glow's start and Gradient Bevel's middle stay transparent)</code></li>
+<li><strong>Looping</strong> <code>element.set_loop</code> · changes the document
+Parameters: <code>{loop?: loop|play_once|single_frame, first_frame?}</code></li>
+<li><strong>Symbol Type</strong> <code>symbol.set_kind</code> · changes the document
+Parameters: <code>{kind: graphic|movie_clip|button, symbol?: id (default: the symbols of every selected instance)}</code></li>
+<li><strong>9-Slice Scaling</strong> <code>symbol.set_scale_grid</code> · changes the document
+Parameters: <code>{symbol?: id (default: the symbol open for editing, else the selected instance's), on?: bool, left?, right?, top?, bottom? (guide positions in the symbol's space)} turns a symbol's guides for 9-slice scaling on or off, or moves them (ADR 0055). Turning them on brings back the guides it had when they were turned off (ADR 0057), else puts them a quarter of the way in from each edge of the symbol's artwork; moving one turns them on. Scaled instances then keep the corners outside the guides unscaled, stretch the edges one way and the centre both ways → {symbol, scale_grid: {left, right, top, bottom} | null}</code></li>
+<li><strong>Instance Name</strong> <code>element.rename</code> · changes the document
+Parameters: <code>{name}</code></li>
+<li><strong>Place on Stage</strong> <code>library.place</code> · changes the document
+Parameters: <code>{symbol | bitmap | sound: id, x?, y?} or {items: [{symbol | bitmap | sound: id}, ..], x?, y?} → {element, elements, sound?}: symbols and bitmaps centred on x, y (default: the stage centre; inside an open symbol, in its space) in the active layer's keyframe at the playhead, selected; a sound goes onto that keyframe, its span grown to fit (one sound per keyframe). One undo step</code></li>
+<li><strong>Move Guide</strong> <code>view.guide_move</code> · changes the document
+Parameters: <code>{index, at} moves this scene's guide `index` (as view.aids lists them) to `at`; refused while guides are locked</code></li>
+<li><strong>Delete Guide</strong> <code>view.guide_delete</code> · changes the document
+Parameters: <code>{index} removes this scene's guide `index`; refused while guides are locked</code></li>
+<li><strong>Rulers, Grid and Guides</strong> <code>view.aids</code>
+Parameters: <code>{} whether the rulers, grid and guides show and snap, whether selection edges are hidden, the grid's and guides' settings, and this scene's guides [{axis, at}, ..]</code></li>
+<li><strong>Combine Objects</strong> <code>modify.combine</code> · changes the document
+Parameters: <code>{op: union|intersect|punch|crop} combines the selected shapes on the active layer, bottom to top as they are stacked (ADR 0073). union: one drawing object of everything (a group of the merged pieces when they have more than one colour or keep lines); intersect: the area every one covers, in the topmost's fill and stroke; punch: the topmost's area cut out of each of the others; crop: each of the others cut to the topmost's area. Punch and crop remove the topmost. A result of one fill (or one line) is a drawing object, one of several is a group of raw shapes → {op, created}</code></li>
+<li><strong>List Library</strong> <code>library.items</code>
+Parameters: <code>{} every folder (id, name, parent, path) and item (symbol | bitmap | sound id, kind, name, folder, path, uses, unused) in Library order; `uses` counts instances, bitmap fills and keyframe sounds once per keyframe</code></li>
+<li><strong>New Folder</strong> <code>library.new_folder</code> · changes the document
+Parameters: <code>{name? (default: the next free “Folder n”), parent?: folder id} → {folder, name}; names are unique within a folder (case aside) and can't hold “/”</code></li>
+<li><strong>Rename</strong> <code>library.rename</code> · changes the document
+Parameters: <code>{symbol | bitmap | sound | folder: id, name} renames a Library item or folder; the name must be free in its folder (case aside) and can't hold “/”</code></li>
+<li><strong>Move to Folder</strong> <code>library.move</code> · changes the document
+Parameters: <code>{items: [{symbol | bitmap | sound | folder: id}, ..], to: folder id | null (the top level)} moves items and folders (with what they hold) into a folder; a folder can't go inside itself, and a name the folder already has stops the move</code></li>
+<li><strong>Duplicate Symbol</strong> <code>library.duplicate</code> · changes the document
+Parameters: <code>{symbol, name? (default: “&lt;name&gt; copy”)} → {symbol, name}: a copy in the same folder, with its own layers and elements and no linkage class</code></li>
+<li><strong>Delete</strong> <code>library.delete</code> · changes the document
+Parameters: <code>{items: [{symbol | bitmap | sound | folder: id}, ..]} deletes items and folders with everything in them; instances of deleted symbols, shapes filled with deleted bitmaps and keyframes' deleted sounds go too (asks first when anything deleted is in use or a folder isn't empty)</code></li>
+<li><strong>Select Unused Items</strong> <code>library.unused</code>
+Parameters: <code>{} → {items: [..]} the items nothing in the movie reaches: not in a scene, nor inside a symbol that is; symbols with a linkage class count as used</code></li>
+<li><strong>Delete Unused Items</strong> <code>library.delete_unused</code> · changes the document
+Parameters: <code>{} deletes every item `library.unused` lists (asks first)</code></li>
+<li><strong>Allow Smoothing</strong> <code>library.set_smoothing</code> · changes the document
+Parameters: <code>{bitmap, on?: bool (default: toggle)} whether the bitmap is filtered when scaled or turned (off: hard-edged pixels)</code></li>
+<li><strong>Swap Bitmap</strong> <code>element.swap_bitmap</code> · changes the document
+Parameters: <code>{bitmap} the selected bitmaps and bitmap-filled shapes show another bitmap: a placed bitmap keeps its transform and top-left corner and takes the new bitmap's size; a bitmap fill keeps its shape and fill transform</code></li>
+<li><strong>Swap Symbol</strong> <code>element.swap_symbol</code> · changes the document
+Parameters: <code>{symbol} the selected instances show another symbol, keeping their transform, colour effect, blending, filters, looping, actions and instance name</code></li>
+<li><strong>Drop</strong> <code>draw.drop</code> · changes the document
+Parameters: <code>{} the selected raw shapes cut and join the raw shapes they touch (after a move), on each layer</code></li>
+<li><strong>Float</strong> <code>draw.float</code> · changes the document
+Parameters: <code>{} the selected raw shapes stay whole, on top of the drawing, until they are deselected: then they cut and join what they lie on (as the editor leaves a moved selection, ADR 0122)</code></li>
+<li><strong>Select Connected</strong> <code>element.select_connected</code>
+Parameters: <code>{x, y, add?, slop?} a raw stroke and the strokes joined to it, or a raw fill and the strokes on and in it</code></li>
+<li><strong>Transform</strong> <code>modify.transform</code> · changes the document
+Parameters: <code>{a, b, c, d, e, f, origin?: selection|registration|center (default selection)} affine applied in stage space (free transform), to the selection on every layer. With origin registration or center, the matrix's scale, rotation and skew are applied to each selected object about its own point instead (see modify.transform_origin) and its move (e, f) is left out</code></li>
+<li><strong>Set Transformation Point</strong> <code>modify.transformation_point</code> · changes the document
+Parameters: <code>{x, y} (stage space, as modify.transform) moves the selected symbol instances' transformation point there (the white circle Free Transform shows): what each then turns, scales and skews about with Free Transform, the Modify › Transform commands, the Properties fields and in tweens. It is kept with the instance, in the instance's own space, so it travels with it. Anything else has no point of its own to keep (ADR 0111) → {set, x, y}</code></li>
+<li><strong>Pen Path</strong> <code>draw.path</code> · changes the document
+Parameters: <code>{d: SVG path data (stage space), fill?, stroke?, stroke_width?, object?}</code></li>
+<li><strong>Pencil Stroke</strong> <code>draw.freehand</code> · changes the document
+Parameters: <code>{points: [[x, y], ..], mode?: "smooth"|"straighten"|"ink", tolerance? (stage units), closed?, stroke?, stroke_width?, object?}</code></li>
+<li><strong>Move Points</strong> <code>path.move_points</code> · changes the document
+Parameters: <code>{id (a shape, or text on a path: the path it follows, ADR 0107), points: [[cmd, slot], ..], dx, dy, smooth?: bool} (a handle moved alone at a smooth anchor turns the other one with it, keeping its length, unless smooth is false: Alt breaks the pair)</code></li>
+<li><strong>Add Anchor Point</strong> <code>path.add_point</code> · changes the document
+Parameters: <code>{id, x, y, slop?}</code></li>
+<li><strong>Delete Anchor Points</strong> <code>path.delete_points</code> · changes the document
+Parameters: <code>{id, cmds: [..]}</code></li>
+<li><strong>Convert Anchor Point</strong> <code>path.convert_point</code> · changes the document
+Parameters: <code>{id, cmd, smooth: bool}</code></li>
+<li><strong>Continue Path</strong> <code>path.extend</code> · changes the document
+Parameters: <code>{id, d: SVG path data (stage space) of the new piece, drawn away from the end it continues, end?: "end" | "start" (default end), close?: bool}: continues an open path (one subpath, not closed) from one of its ends, as the Pen does (ADR 0115). The piece joins the path's own end point (its M is where the pen started and isn't kept); with close the path is closed after it</code></li>
+<li><strong>Bend Segment</strong> <code>path.bend_segment</code> · changes the document
+Parameters: <code>{x, y, dx, dy, id?, cmd?, t?, slop?, merge?: bool} the segment at (x, y) (of shape `id`, else the one there) bends so that point moves by (dx, dy), its ends staying; a raw shape's copies of the edge bend with it and merge again (unless merge is false)</code></li>
+<li><strong>Move Point</strong> <code>raw.move_point</code> · changes the document
+Parameters: <code>{x, y, to_x, to_y, with?: [[x, y], ..], points?: [[id, cmd], ..], snap?, slop?, merge?: bool} moves the corner or end at (x, y), with every raw shape that shares it, to (to_x, to_y), snapped within `snap` to points, lines and fill edges (while Snap to Objects is on); the anchors at `with` move by as much; returns the points to pass on while a drag goes on</code></li>
+<li><strong>Select Parts</strong> <code>raw.select_rect</code> · changes the document
+Parameters: <code>{x0, y0, x1, y1, add?: bool} the marquee, on every visible, unlocked layer: the parts of raw fills and strokes under the rectangle (cut at its edges, per layer) and the objects it touches</code></li>
+<li><strong>Merge Shapes</strong> <code>raw.merge</code> · changes the document
+Parameters: <code>{ids?: [..]} the raw shapes (default: the selection) merge again with the raw shapes they touch, in place</code></li>
+<li><strong>Selection Tool Target</strong> <code>raw.hit</code>
+Parameters: <code>{x, y, slop?, point_slop?} what a Selection-tool drag from (x, y) takes: a point, a segment to bend, a fill, or an object</code></li>
+<li><strong>Subselect</strong> <code>raw.subselect</code>
+Parameters: <code>{x, y, add?: bool, slop?} the Subselection tool's click: the raw stroke or fill at (x, y) and every raw shape connected to it are selected, to show their anchors (an object there is selected alone); returns the anchors and, on an edge, its ends</code></li>
+<li><strong>Subselect Rectangle</strong> <code>raw.subselect_rect</code>
+Parameters: <code>{x0, y0, x1, y1, add?: bool} the Subselection tool's marquee, on the active layer only: the shapes it touches are selected whole (raw ones with every raw shape connected to them); returns the raw anchors inside it</code></li>
+<li><strong>Raw Points</strong> <code>raw.points</code>
+Parameters: <code>{ids?: [..]} the anchors of raw shapes (default: the selection), once per position, and the handles of their curved segments</code></li>
+<li><strong>Move Handle</strong> <code>raw.move_handle</code> · changes the document
+Parameters: <code>{id, cmd, slot: 1|2, dx, dy, smooth?: bool, merge?: bool} moves a handle (control point `slot` of segment `cmd` of shape `id`, as `raw.points` lists it) by (dx, dy): the curve changes in every raw shape that has that edge, and they merge again (unless merge is false); at a smooth anchor the other handle turns to stay opposite, keeping its length (unless smooth is false: Alt breaks the pair)</code></li>
+<li><strong>Add Anchor Point</strong> <code>raw.add_point</code> · changes the document
+Parameters: <code>{x, y, slop?} adds an anchor on the raw line or fill edge at (x, y): every raw shape with that edge gets it, and the curve keeps its shape; returns where it is</code></li>
+<li><strong>Delete Anchor Points</strong> <code>raw.delete_points</code> · changes the document
+Parameters: <code>{points: [[x, y], ..]} deletes the raw anchors at those positions (as raw.points lists them): every shape that has one is joined across it, so the drawing stays connected; a free end shortens its line; a shape left with nothing is removed; a point where three or more edges meet is kept</code></li>
+<li><strong>Convert Anchor Points</strong> <code>raw.convert_points</code> · changes the document
+Parameters: <code>{points: [[x, y], ..], smooth: bool} makes the raw anchors at those positions smooth (their handles in one line) or corners (handles drawn in), in every shape that has them</code></li>
+<li><strong>Snap Point</strong> <code>draw.snap</code>
+Parameters: <code>{x, y, snap, moving?: bool} where a point drawn at (x, y) snaps within `snap` stage units, by the snap engine's priority (ADR 0076): an anchor (Snap to Objects), a guide (Snap to Guides), a line or fill edge, the grid (Snap to Grid), a whole pixel (Snap to Pixels); `moving`: the selection is what moves (a Free Transform handle), so it isn't a target; returns {x, y, snapped: {x, y, to: point|guide|line|grid|pixel} | null}</code></li>
+<li><strong>Replace</strong> <code>find.replace</code> · changes the document
+Parameters: <code>{the find.search query, with: text (kind text; $1 and ${name} insert groups when regex) | family (font) | #rrggbb (color; each place keeps its alpha) | library id (symbol, sound, bitmap), at?: one hit as find.search returned it (Replace); without `at`, every hit (Replace All, one undo step; asks first above 100 places)} → {replaced, skipped, notes}</code></li>
+<li><strong>Go to Found Item</strong> <code>find.goto</code>
+Parameters: <code>{layer?: id (its scene or symbol is found), scene?: index, symbol?: id, path?: [{layer, frame, element}] (instances to open in place from `scene`, or from `symbol` opened alone), frame?, element?} goes there: closes open symbols, switches scene or opens the symbol (in place through an instance that uses it when there is one), picks the layer and frame and selects the element</code></li>
+<li><strong>Movie Explorer</strong> <code>explorer.tree</code>
+Parameters: <code>{scope?: document (default) | scene, show?: {text?, symbols?, scripts?, media?, frames? (layers and keyframes)} (each default true), definitions?: bool (the Library's symbols; default true), expanded?: [row keys] (default: the top rows), all?: bool (everything open), filter?: text (rows whose names hold it, and the rows above them), offset?, limit? (default 1000, at most 10000)} → {rows: [{key, depth, kind, type?, name, extra, frame?, children, open, go: find.goto params}], total, truncated}</code></li>
+<li><strong>Brush Stroke</strong> <code>draw.brush</code> · changes the document
+Parameters: <code>{points: [[x, y], [x, y, pressure 0..1 (clamped)] or [x, y, pressure, altitude, azimuth] (the pen's tilt in degrees: altitude 90 upright to 0 flat, azimuth the way it leans, clockwise from +x)], ..] (one point paints a dab), preset? (a brush from brush.preset_list, by key or name: its settings are the defaults for the rest), size? (stage units, default 10), shape?: round|square, angle? (degrees), roundness? (5..100 %, default 100), smoothing? (0..100, default 50), curve?: linear|soft|firm|[[pressure, output], ..] (how pressure maps, both 0..1), pressure_size? (default true: pressure varies the size from 10 to 100 %), pressure_opacity? (default false: the stroke's average pressure sets its opacity), taper_start?, taper_end? (0..50 % of the stroke's length), spacing? (0 continuous, or 5..1000 % of the size between dabs), jitter? (0..50 % of the size: a ragged edge), texture? (0..100 %: a paper grain of holes through the paint), scatter? (0..200 % of the size: dabs thrown either side of the line, varied in size), tilt_angle? (the pen's tilt turns the tip: its angle plus the azimuth), tilt_width? (the pen's tilt widens the tip, up to twice as wide flat; also the Paint Brush's width), as_stroke? (default false; true: the Paint Brush, a variable-width stroke in the stroke colour, editable with the Width tool), mode?: normal|fills|behind|selection|inside (Paint Normal covers fills and lines, Paint Fills leaves lines, Paint Behind paints only empty areas, Paint Selection only inside the selected fills, Paint Inside only inside the fill the stroke starts on or the empty area closed off around it; ADR 0080), color? (default: the fill colour, or the stroke colour as a stroke), unit? (stage units per screen point, default 1: smoothing and accuracy follow it), object? (default the Object Drawing setting; a fill that is not fully opaque is its own shape, so it composites over what is behind it)}</code></li>
+<li><strong>Brush Presets</strong> <code>brush.preset_list</code>
+Parameters: <code>{} the built-in brushes and yours, with their settings</code></li>
+<li><strong>Save Brush</strong> <code>brush.preset_save</code>
+Parameters: <code>{name, from? (a preset to start from; default: the plain brush), size?, shape?, angle?, roundness?, smoothing?, curve?, pressure_size?, pressure_opacity?, taper_start?, taper_end?, spacing?, jitter?, texture?, scatter?, tilt_angle?, tilt_width? (as draw.brush)} saves a brush of your own (replacing yours of that name; kept in your preferences)</code></li>
+<li><strong>Rename Brush</strong> <code>brush.preset_rename</code>
+Parameters: <code>{name, to}</code></li>
+<li><strong>Delete Brush</strong> <code>brush.preset_delete</code>
+Parameters: <code>{name} deletes a brush of your own (asks first: it can't be undone)</code></li>
+<li><strong>Export Brushes</strong> <code>brush.preset_export</code>
+Parameters: <code>{path, names? (default: all yours)} writes your brushes to a brush set file (JSON)</code></li>
+<li><strong>Import Brushes</strong> <code>brush.preset_import</code>
+Parameters: <code>{path} adds the brushes in a brush set file to yours (a name you have already gets a number)</code></li>
+<li><strong>Move Filter</strong> <code>filter.move</code> · changes the document
+Parameters: <code>{from, to} moves the filter at index `from` (0 is the first, applied first) to index `to` in the lists of the selected movie clips, buttons and text; the order changes how they draw</code></li>
+<li><strong>Enable Filter</strong> <code>filter.enable</code> · changes the document
+Parameters: <code>{enabled: bool, index? (default: every filter)} switches a filter on or off; a filter switched off keeps its settings and draws nothing</code></li>
+<li><strong>Remove Filter</strong> <code>filter.remove</code> · changes the document
+Parameters: <code>{index? (default: every filter)} removes a filter from the selected movie clips, buttons and text</code></li>
+<li><strong>Copy Filters</strong> <code>filter.copy</code>
+Parameters: <code>{index? (default: every filter)} copies the filters of the selected movie clip, button or text (one, or all), for Paste Filters</code></li>
+<li><strong>Paste Filters</strong> <code>filter.paste</code> · changes the document
+Parameters: <code>{replace? (default false: added after their own)} pastes the copied filters onto the selected movie clips, buttons and text</code></li>
+<li><strong>Filter Presets</strong> <code>filter.preset_list</code>
+Parameters: <code>{} → {presets: your filter presets, each a name and its filters; builtin: the built-in ones (ADR 0099), each with its name, filters and whether you have hidden it}</code></li>
+<li><strong>Save Filter Preset</strong> <code>filter.preset_save</code>
+Parameters: <code>{name, filters? (a list as element.set_filters takes; default: the selected object's)} saves a filter preset of your own (kept in your preferences; a name you have already is replaced, after asking; a built-in preset's name is refused)</code></li>
+<li><strong>Apply Filter Preset</strong> <code>filter.preset_apply</code> · changes the document
+Parameters: <code>{name: one of yours, or a built-in one (Soft Shadow, Hard Shadow, Neon Glow, Outline, Emboss, Engrave, Soft Focus, Greyscale)} gives the selected movie clips, buttons and text the preset's filters, replacing theirs (as Animate does)</code></li>
+<li><strong>Rename Filter Preset</strong> <code>filter.preset_rename</code>
+Parameters: <code>{name, to} (your own presets; the built-in ones keep their names)</code></li>
+<li><strong>Delete Filter Preset</strong> <code>filter.preset_delete</code>
+Parameters: <code>{name} deletes a filter preset of yours (asks first: it can't be undone; artwork that used it keeps its filters). Built-in presets can't be deleted, only hidden (filter.preset_hide)</code></li>
+<li><strong>Hide Built-in Filter Preset</strong> <code>filter.preset_hide</code>
+Parameters: <code>{name, hidden? (default true; false shows it again)} hides a built-in filter preset from the presets menu, or shows it again (kept in your preferences; a hidden preset still applies by name)</code></li>
+<li><strong>Export Filter Presets</strong> <code>filter.preset_export</code>
+Parameters: <code>{path, names? (default: all of yours; built-in ones may be named)} writes filter presets to a small JSON file</code></li>
+<li><strong>Import Filter Presets</strong> <code>filter.preset_import</code>
+Parameters: <code>{path} adds the presets in a filter preset file to yours (a name you have already gets a number)</code></li>
+<li><strong>Eraser</strong> <code>draw.erase</code> · changes the document
+Parameters: <code>{points: [[x, y] or [x, y, pressure], ..] (one point erases a dab), size? (stage units, default 10), shape?: round|square, angle?, roundness?, mode?: normal|fills|lines|selected_fills|inside (Erase Normal takes fills and lines, Erase Fills leaves lines, Erase Lines leaves fills, Erase Selected Fills only the selected fills, Erase Inside only the fill the stroke starts on), unit? (stage units per screen point)} erases from the raw shapes on the active layer; drawing objects, symbols and text are kept</code></li>
+<li><strong>Faucet</strong> <code>draw.faucet</code> · changes the document
+Parameters: <code>{x, y, slop?} deletes the whole raw fill or stroke under the point on the active layer</code></li>
+<li><strong>Erase Everything</strong> <code>draw.erase_all</code> · changes the document
+Parameters: <code>{} clears every visible, unlocked layer at the playhead (asks first; undoable)</code></li>
+<li><strong>Paint Bucket</strong> <code>paint.bucket</code> · changes the document
+Parameters: <code>{x, y, color?, gap? (stage units: how wide an opening still counts as closed), object?: bool} fills the closed area under the point, or recolours the fill there; unless `object` (default: the Object Drawing setting), the fill is raw and merges with the drawing (an area closed by raw lines and fills is filled exactly up to them)</code></li>
+<li><strong>Ink Bottle</strong> <code>paint.ink</code> · changes the document
+Parameters: <code>{x, y, color?, width?, profile?, cap?, join?, miter?, style?, dash?, dash_offset?, dot_spacing?} (the tool's line style unless given; see stroke.set_style)</code></li>
+<li><strong>Eyedropper</strong> <code>paint.pick</code>
+Parameters: <code>{x, y, other?: bool (into the other swatch only: a fill's colour into the stroke, a line's into the fill), slop?} picks the style under the point on any visible layer into the tool settings: a fill's paint (solid, gradient or bitmap, kept where it is on the stage) into the fill swatch, a line's colour, width and profile into the stroke settings</code></li>
+<li><strong>Apply Style</strong> <code>paint.apply_style</code> · changes the document
+Parameters: <code>{fill?: bool, stroke?: bool} (default both) gives the selected shapes the fill swatch's paint (shapes with a fill) and the stroke settings (shapes with a line, and drawing objects without one)</code></li>
+<li><strong>Fill</strong> <code>paint.set_fill</code> · changes the document
+Parameters: <code>{type?: solid|linear|radial|bitmap (default: the swatch's), color? (solid, "#rrggbb" or "#rrggbbaa"), stops?: [{offset: 0..1, color: "#rrggbb" | "#rrggbbaa"}, ..] (2 to 15; each stop has its own alpha), spread?: extend|reflect|repeat, linear_rgb?: bool, focal?: -0.98..0.98 (radial), bitmap?: id, selection?: bool (default true)} sets the fill swatch (what new shapes, the Paint Bucket and the Brush pour) and, unless `selection` is false, the fills of the selected shapes. A shape keeping its kind of fill keeps where its gradient or bitmap lies; one changing kind gets it fitted to its bounds. A new gradient starts white to black → {fill: {type, ..}, changed}</code></li>
+<li><strong>Gradient Transform</strong> <code>paint.transform_fill</code> · changes the document
+Parameters: <code>{element?: id (default: the selected shapes with a gradient or bitmap fill), frame?: [a, b, c, d, e, f] (the fill's frame in the space being edited: the box -1..1 onto a linear gradient's span, a radial gradient's ring or one copy of a bitmap), or changes made in this order: scale_x?, scale_y?, scale? (along the frame's own axes), skew_x?, skew_y? (degrees, along its axes), rotate? (degrees, about its centre), move?: [dx, dy], center?: [x, y]; focal?: -0.98..0.98 (radial)} moves, turns, scales or skews where a gradient or bitmap fill lies, as the Gradient Transform tool (F) does → {changed, frames: [[a, b, c, d, e, f], ..]}</code></li>
+<li><strong>Lock Fill</strong> <code>paint.lock_fill</code>
+Parameters: <code>{on?: bool (default: toggle)} Lock Fill: a gradient or bitmap from the fill swatch is poured where it lies on the stage, running on across shapes; off, each shape gets it fitted to its bounds → {on}</code></li>
+<li><strong>Swatches</strong> <code>swatch.list</code>
+Parameters: <code>{} the document's swatches, in the Swatches panel's order → {swatches: [{index, name, type, color | stops, ..}], count}</code></li>
+<li><strong>Add Swatch</strong> <code>swatch.add</code> · changes the document
+Parameters: <code>{from?: fill|stroke (default fill: the fill swatch's colour or gradient; stroke: the stroke colour), or the swatch itself: type?: solid|linear|radial, color? ("#rrggbb" | "#rrggbbaa", solid), stops?: [{offset: 0..1, color}, ..] (2 to 15), spread?: extend|reflect|repeat, linear_rgb?: bool, focal?: -0.98..0.98 (radial); name?, at? (index; default: the end)} → {index, count}</code></li>
+<li><strong>Delete Swatch</strong> <code>swatch.remove</code> · changes the document
+Parameters: <code>{index} → {count}</code></li>
+<li><strong>Move Swatch</strong> <code>swatch.move</code> · changes the document
+Parameters: <code>{from, to} (indices: the swatch at `from` ends up at `to`) → {index}</code></li>
+<li><strong>Duplicate Swatch</strong> <code>swatch.duplicate</code> · changes the document
+Parameters: <code>{index} puts a copy right after it → {index, count}</code></li>
+<li><strong>Rename Swatch</strong> <code>swatch.rename</code> · changes the document
+Parameters: <code>{index, name} (empty: no name, the hex shows on hover)</code></li>
+<li><strong>Apply Swatch</strong> <code>swatch.apply</code> · changes the document
+Parameters: <code>{index, target?: fill|stroke (default fill), selection?: bool (default true)} sets the fill swatch (as paint.set_fill: a gradient is fitted to each shape) or the stroke colour, and unless `selection` is false the selected shapes' fills or strokes. A gradient swatch can't be a stroke (strokes are one colour) → {target, changed}</code></li>
+<li><strong>Clear Swatches</strong> <code>swatch.clear</code> · changes the document
+Parameters: <code>{} removes every swatch but black and white (Animate's Clear Colors; undoable)</code></li>
+<li><strong>Default Swatches</strong> <code>swatch.reset</code> · changes the document
+Parameters: <code>{} replaces the swatches with a new document's set (undoable)</code></li>
+<li><strong>Import Swatches</strong> <code>swatch.import</code> · changes the document
+Parameters: <code>{path: a swatch file (.json, from swatch.export) or a GIMP palette (.gpl), replace?: bool (default false: added at the end)} → {imported, count}</code></li>
+<li><strong>Export Swatches</strong> <code>swatch.export</code>
+Parameters: <code>{path} writes the document's swatches to a swatch file (JSON) → {written, swatches}</code></li>
+<li><strong>Set Data Table</strong> <code>data.set_table</code> · changes the document
+Parameters: <code>{name, columns: [{name, values: [number | null, ..]}, ..] (in this order) | {name: [..], ..} (sorted by name) | [names] with rows: [[..], ..], key?, table? (id or name of the table to replace; default the table called `name`)} the table's values inline (null is a gap); replacing a table keeps its bindings → as data.import_table</code></li>
+<li><strong>Data Tables</strong> <code>data.list</code>
+Parameters: <code>{} → {tables: [{table, name, rows, columns: [names], key, source, folder, bindings}], bindings (how many in the document)}</code></li>
+<li><strong>Data Table Values</strong> <code>data.get</code>
+Parameters: <code>{table (id or name), from? (first row, 0-based), count? (rows, at most 10,000)} → {table, name, key, rows, from, columns: [{name, values: [number | null, ..]}]}</code></li>
+<li><strong>Set Data Cell</strong> <code>data.set_cell</code> · changes the document
+Parameters: <code>{table (id or name), column, row (0-based), value (number, or null for a gap)}: every binding that reads the cell shows the new value</code></li>
+<li><strong>Set Key Column</strong> <code>data.set_key</code> · changes the document
+Parameters: <code>{table (id or name), key (a column's name, or null: rows are looked up by row number)}: a table with a key keeps its rows in the key's ascending order</code></li>
+<li><strong>Delete Data Table</strong> <code>data.remove</code> · changes the document
+Parameters: <code>{table (id or name)} deletes the table and the bindings that read it (undoable) → {deleted, uses}</code></li>
+<li><strong>Data Bindings</strong> <code>data.bindings</code>
+Parameters: <code>{element? (default every binding in the document)} → {bindings: [{element, property, table, table_name, column, start, frames, from, to, interpolation, scale, offset, live (the table and column exist), value (at the playhead, or null)}]}</code></li>
+<li><strong>New Text</strong> <code>text.create</code> · changes the document
+Parameters: <code>{text (may be empty for an input field), type?: static|dynamic|input, x?, y? (top-left; default: centred), width?, font?, size? (px), bold?, italic?, color?, letter_spacing?, shift?: normal|superscript|subscript, underline?, url? ("": none), align?: left|center|right, indent? (px, first line), left_margin?, right_margin? (px), line_spacing? (px), runs?: [{chars, …character keys}] (styles of the text's characters in order; unset keys take the style above), paragraphs?: [{…paragraph keys}] (one per line of the text)} (ADR 0085)</code></li>
+<li><strong>Edit Text</strong> <code>text.edit</code> · changes the document
+Parameters: <code>{text? (the runs follow the change: typed characters continue the style before them), runs?, paragraphs? (as text.create: replace the styles), width? (px, wraps; null: one line per paragraph), font?, size? (px), bold?, italic?, color?, letter_spacing?, shift?: normal|superscript|subscript, underline?, url? ("": none) (every character), align?: left|center|right, indent? (px, first line), left_margin?, right_margin? (px), line_spacing? (px) (every paragraph)} on the selected text</code></li>
+<li><strong>Text Character Style</strong> <code>text.style</code> · changes the document
+Parameters: <code>{start?, end? (characters; default: all), font?, size? (px), bold?, italic?, color?, letter_spacing?, shift?: normal|superscript|subscript, underline?, url? ("": none)} styles those characters of the selected text, splitting and joining its runs (ADR 0085)</code></li>
+<li><strong>Text Paragraph Style</strong> <code>text.paragraph</code> · changes the document
+Parameters: <code>{start?, end? (characters; default: all), align?: left|center|right, indent? (px, first line), left_margin?, right_margin? (px), line_spacing? (px)} sets the layout of the paragraphs those characters touch in the selected text (ADR 0085)</code></li>
+<li><strong>Text Styles</strong> <code>text.styles</code>
+Parameters: <code>{start?, end? (characters; default: all)} of the first selected text: its runs, paragraphs, and what those characters share (a mixed value is null) (ADR 0085)</code></li>
+<li><strong>Fonts</strong> <code>text.fonts</code>
+Parameters: <code>{}</code></li>
+<li><strong>Text on Path</strong> <code>text.path</code> · changes the document
+Parameters: <code>{offset? (px along the path), flip?: bool (along the path backwards, on its other side), release?: bool (back to lines of text where it starts)} on the selected text on a path (ADR 0070)</code></li>
+<li><strong>Text Type</strong> <code>text.field</code> · changes the document
+Parameters: <code>{type?: static|dynamic|input, lines?: single|multiline|multiline_no_wrap|password (input only), width?, height? (the field's box, px), selectable?, border?, background?, border_color?, background_color?, max_chars? (input; 0: no limit), variable? (kept, not run), embed?: characters whose glyph outlines the HTML export carries for this field's font, so text a script sets is drawn in it where the font's licence allows ("": none; ADR 0107)} on the selected text; dynamic and input fields are named with instance.set_name and scripted in Test Movie and the HTML export (ADR 0066)</code></li>
+<li><strong>Width Profile</strong> <code>stroke.set_profile</code> · changes the document
+Parameters: <code>{profile: uniform|taper_both|taper_start|taper_end|bulge|pinch | [[t, left, right], ..], id? (default: the selected shapes)}</code></li>
+<li><strong>Width</strong> <code>stroke.set_width_point</code> · changes the document
+Parameters: <code>{id, index? (an existing point; else one is added), t? 0..1 | x, y (stage point on the stroke), left?, right?, width? (both sides; factors of the nominal width)}</code></li>
+<li><strong>Delete Width Point</strong> <code>stroke.delete_width_point</code> · changes the document
+Parameters: <code>{id, index}</code></li>
+<li><strong>Width at Point</strong> <code>stroke.width_at</code>
+Parameters: <code>{x, y, id? (default: the topmost stroke there on the active layer), slop?}</code></li>
+<li><strong>Stroke Style</strong> <code>stroke.set_style</code> · changes the document
+Parameters: <code>{cap?: none|round|square, join?: miter|round|bevel, miter? (limit, 1..=100; a corner whose point is longer than this many widths is bevelled), style?: solid|dashed|dotted, dash? ([on, off, ..] lengths in the shape's units; implies dashed), dash_offset?, dot_spacing? (between dots, edge to edge; implies dotted), id? (default: the selected shapes)}</code></li>
+<li><strong>Sample Colour</strong> <code>paint.sample</code>
+Parameters: <code>{x, y, scale? (the view's zoom, 0.01..=64, default 1: the colour of one screen pixel there)} the colour drawn at a point of what is being edited, over the stage colour: fills, gradients, bitmaps, lines, symbols and effects alike, as the CPU renderer draws them (the colour picker's eyedropper, #288) → {color: "#rrggbb", r, g, b}</code></li>
+<li><strong>Run Plug-in</strong> <code>plugin.run</code> · changes the document
+Parameters: <code>{id, params?: {…} (see plugin.list; missing ones take their defaults)} one undo step</code></li>
+<li><strong>Remove Plug-in</strong> <code>plugin.remove</code>
+Parameters: <code>{id, confirm? (when it deletes the plug-in's file from the plug-ins folder)}</code></li>
+<li><strong>Place Sound</strong> <code>sound.place</code> · changes the document
+Parameters: <code>{sound, layer?, frame? (a blank keyframe is made there if the frame is empty), sync?: event|start|stop|stream, repeat?, loop?, effect?, envelope?, extend? (lengthen the layer's last span to the sound's length)}</code></li>
+<li><strong>Sound Settings</strong> <code>sound.set</code> · changes the document
+Parameters: <code>{layer?, frame?, sound?: id | null (null takes the sound off), sync?, repeat?, loop?, effect?: none|left_channel|right_channel|fade_left_to_right|fade_right_to_left|fade_in|fade_out|custom (presets shape over the time the sound is heard; custom starts from the effect before), envelope?: [{at (seconds from the sound's start), left (0–1), right (0–1)}…] (1–16 points; makes the effect custom)}</code></li>
+<li><strong>Mute/Unmute Layer</strong> <code>layer.toggle_mute</code> · changes the document
+Parameters: <code>{layer?} (its sounds, and those in the symbols on it, go silent in playback and every export)</code></li>
+<li><strong>Layer Volume</strong> <code>layer.set_volume</code> · changes the document
+Parameters: <code>{volume? (0–1: the layer's sounds and those in the symbols on it), muted?, layer?}</code></li>
+<li><strong>Remove Sound</strong> <code>sound.remove</code> · changes the document
+Parameters: <code>{layer?, frame?}</code></li>
+<li><strong>Delete Sound</strong> <code>sound.delete</code> · changes the document
+Parameters: <code>{sound} (from the library and every keyframe that uses it)</code></li>
+<li><strong>Rename Sound</strong> <code>sound.rename</code> · changes the document
+Parameters: <code>{sound, name}</code></li>
+<li><strong>Analyse Sound</strong> <code>sound.analyse</code>
+Parameters: <code>{what?: levels|visemes (default levels), sound_layer?, sound_frame?, from?, to?, threshold?, smoothing?, channel? (levels), hold? (visemes)} → {sound, name, layer, keyframe, from, to, fps, levels (each frame's loudness, 0–1 of the loudest) and values (gated and smoothed), or visemes (rest|open|wide|round|closed per frame)}</code></li>
+<li><strong>Video Information</strong> <code>file.video_info</code>
+Parameters: <code>{path, step?, max_edge?, start?, length?, max_frames?, ffmpeg?} what importing the video with these settings would take, before anything is decoded → {width, height, seconds, fps, audio, plan: {frames, width, height, limit, truncated, memory (bytes of decoded pixels)}}</code></li>
+<li><strong>Reference Video</strong> <code>layer.set_video</code> · changes the document
+Parameters: <code>{layer?, path? (relink: another file, or the same one where it moved), start? (the timeline frame, from 0, where the video begins), offset? (seconds into the video shown there), remove? (true: the layer keeps its artwork and loses the video), ffmpeg?} changes a layer's reference video (ADR 0116) → {layer, video}</code></li>
+<li><strong>Set Actions</strong> <code>actions.set</code> · changes the document
+Parameters: <code>{actions: [{op: stop|play|goto_and_play|goto_and_stop|next_frame|prev_frame|next_scene|prev_scene|trace|set_property, target?, frame?, scene?, message?, property?, value?}] | plugin: id, entry?, symbol?: id (a movie clip's timeline), layer?, frame?} sets what the keyframe at the frame runs; or {element, event: click|press|release|over|out, actions} (or event: change on an input text field: what it does when the viewer changes its text, ADR 0107) sets an instance's event handler. An empty list clears it</code></li>
+<li><strong>Clear Actions</strong> <code>actions.clear</code> · changes the document
+Parameters: <code>{symbol?, layer?, frame?} clears the keyframe's actions; {element, event?} clears an instance's handlers (one event, or all)</code></li>
+<li><strong>List Actions</strong> <code>actions.list</code>
+Parameters: <code>{} every keyframe with actions or a frame script and every instance with event handlers, in every scene and symbol</code></li>
+<li><strong>Instance Name</strong> <code>instance.set_name</code> · changes the document
+Parameters: <code>{element?: id (default: the selected instance), name: letters, digits, _ or $, not starting with a digit; "" clears} names a movie clip or button instance, or a dynamic or input text field, for actions and scripts</code></li>
+<li><strong>Set Frame Script</strong> <code>script.set</code> · changes the document
+Parameters: <code>{text?: the script, verbatim ("" clears; at most 1 MiB), language?: actionscript3|actionscript1or2|other (default: the script's, else actionscript3), symbol?: id, layer?, frame?} keeps a script on the keyframe at the frame (it replaces actions there); ActionScript 3.0 in the subset runs in Test Movie and the HTML export, the rest is kept and not run (`runs`, `problems` say which)</code></li>
+<li><strong>Clear Frame Script</strong> <code>script.clear</code> · changes the document
+Parameters: <code>{symbol?, layer?, frame?} removes the keyframe's kept script (actions are left alone: actions.clear)</code></li>
+<li><strong>List Frame Scripts</strong> <code>script.list</code>
+Parameters: <code>{text?: bool (default true)} every kept script in every scene and symbol, with its text, whether it runs and its problems, plus symbol linkage classes and the document class</code></li>
+<li><strong>Check Frame Script</strong> <code>script.check</code>
+Parameters: <code>{text: the script, language?: actionscript3|actionscript1or2|other (default actionscript3)} whether it would run (the ActionScript 3.0 subset, ADR 0013), its problems with line and column, what is ignored, the names it takes from other frames of its timeline (`uses`), and what it compiles to (`steps`, `program`); changes nothing</code></li>
+<li><strong>Set Script Class</strong> <code>script.set_class</code> · changes the document
+Parameters: <code>{symbol?: id (default: the document), class: dotted class name ("" clears), base?: the class it extends} sets a symbol's linkage class, or the document class; kept as text, not run</code></li>
+<li><strong>List History Steps</strong> <code>macro.history</code>
+Parameters: <code>{} → {steps: [{index, label, undone, keep, commands?, why?, rewritten?}]}: every undo-history step as Save As Command keeps it: `keep` false says `why` it can't be kept; `rewritten` names params dropped so the step acts on the selection or active layer</code></li>
+<li><strong>Save As Command…</strong> <code>macro.save</code>
+Parameters: <code>{folder, name, history: [index, ..] (as macro.history lists them) | steps: [{cmd, params?, label?}], confirm? (to replace a saved command of that name)} → {name, path, steps, rewritten}: keeps the steps as &lt;folder&gt;/&lt;name&gt;.json, last in the list</code></li>
+<li><strong>Rename Saved Command</strong> <code>macro.rename</code>
+Parameters: <code>{folder, name, to} → {name, from, path}: renames a saved command (its file); its place in the list stays</code></li>
+<li><strong>Delete Saved Command</strong> <code>macro.delete</code>
+Parameters: <code>{folder, name, confirm}: deletes a saved command's file (cannot be undone)</code></li>
+<li><strong>Move Saved Command</strong> <code>macro.move</code>
+Parameters: <code>{folder, name, index (its new place in the list, 0-based)}</code></li>
+<li><strong>Add Saved Command from File</strong> <code>macro.import</code>
+Parameters: <code>{folder, path (a saved command's file), name? (default: the file's), confirm? (to replace one of that name)} → {name, path, steps}: checks it and copies it in, last in the list</code></li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="../coming-from-animate.html">Previous: Coming from Animate</a><a rel="next" href="../reference/shortcuts.html">Next: Shortcut reference</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="../search.js"></script>
+</body>
+</html>

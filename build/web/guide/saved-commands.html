@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved commands · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html" aria-current="page">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="saved-commands">Saved commands</h1>
+<p>Do the same few edits over and over? Keep them as a <strong>saved command</strong>: pick the steps in the
+History panel, save them with a name, and run them again on any selection from the <strong>Commands</strong>
+menu or with a key of your own. A saved command runs as <strong>one undo step</strong>, so a single Ctrl+Z
+takes it all back. This works as Save As Command does in Animate.</p>
+<h2 id="saving-steps-as-a-command">Saving steps as a command</h2>
+<ol>
+<li>Make the edits once on something selected (say, rotate it, fade it to 40 % and move it).</li>
+<li>In the <strong>History</strong> panel (Window › History), <strong>Ctrl+click</strong> each step you want to keep.
+<strong>Shift+click</strong> picks every step between the last one you picked and this one. A plain click
+still goes back to that step, as before. You can also right-click a step and choose
+<strong>Pick for Save As Command</strong>.</li>
+<li>Click <strong>Save As Command…</strong> at the bottom of the panel (or right-click a step and choose it
+there).</li>
+<li>Give it a name and click <strong>Save</strong>.</li>
+</ol>
+<p>The dialog lists the picked steps in order. Some steps name a particular layer or object of this
+document; where the command can work on the selection (or the active layer) instead, that's what
+the saved command does, and the dialog says so ("acts on the selection"). A step that only makes
+sense in this document, such as moving particular path points, placing a particular Library
+item or using the clipboard, can't be kept: the dialog says which step and why, and <strong>Save</strong>
+stays off until you Ctrl+click that step to take it out of the picks.</p>
+<p>Selecting things and moving the playhead aren't steps, so a saved command always works on what
+is selected when you run it.</p>
+<h2 id="running-a-saved-command">Running a saved command</h2>
+<p>Your saved commands are at the end of the <strong>Commands</strong> menu, with their keys. Choose one and it
+runs on the selection. If a step can't run (nothing is selected that it needs, say, or the layer
+is locked), the command stops there, <strong>nothing is changed</strong>, and the status line names the step
+that stopped it.</p>
+<p><strong>Commands › Run Command…</strong> runs a saved command file without adding it to your list, for
+example one a colleague sent you.</p>
+<h2 id="managing-saved-commands">Managing saved commands</h2>
+<p><strong>Commands › Manage Saved Commands…</strong> lists your commands in their menu order. For each one:</p>
+<ul>
+<li><strong>Run</strong> runs it on the selection.</li>
+<li><strong>↑</strong> and <strong>↓</strong> move it up or down the Commands menu.</li>
+<li><strong>Shortcut…</strong> opens Keyboard Shortcuts on it, waiting for the keys you press. You can also find
+it there yourself, under Commands. Keys you give a saved command follow it when you rename it.</li>
+<li><strong>Rename…</strong> renames it.</li>
+<li><strong>Delete…</strong> deletes it, after asking (undo can't bring a file back).</li>
+</ul>
+<p><strong>Add from File…</strong> copies a saved command file into your commands.</p>
+<h2 id="sharing-saved-commands">Sharing saved commands</h2>
+<p>Each saved command is a small JSON file in the <code>Commands</code> folder of your settings folder
+(Preferences › About shows where). Send the file to share it; whoever receives it uses
+<strong>Run Command…</strong> or <strong>Add from File…</strong>. The file's name is the command's name.</p>
+<p>Saved commands can do what <a href="plugins.html">plug-ins</a> may do: change the document. They can't open
+or save files, use the clipboard, change your preferences, run plug-ins or run other saved
+commands, so a file from someone else can't do any of that either. Files that aren't saved
+commands, or that ask for something they may not do, are refused with the reason.</p>
+<h2 id="on-the-command-line-and-for-ai-assistants">On the command line and for AI assistants</h2>
+<p>The same commands work <a href="working-headless.html">headless</a>:</p>
+<pre><code class="language-sh">anicraft-cli run scene.anicraft "Turn and Fade.json" --save out.anicraft
+anicraft-cli exec scene.anicraft macro.run '{"path": "Turn and Fade.json"}'
+</code></pre>
+<p><code>anicraft-cli run</code> takes either a saved command or a plain list of <code>{cmd, params}</code>. Assistants
+using the MCP server call <code>macro.run</code> through <code>anicraft_run</code>. <code>macro.history</code>, <code>macro.save</code>,
+<code>macro.list</code>, <code>macro.rename</code>, <code>macro.move</code>, <code>macro.delete</code> and <code>macro.import</code> are in the
+<a href="reference/commands.html">command reference</a>.</p>
+<h2 id="what-isnt-there-yet">What isn't there yet</h2>
+<p>Replaying picked steps without saving them, editing a saved command's steps in the app, saved
+commands that ask for a value when they run, and saved commands in the browser version.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="plugins.html">Previous: Plug-ins</a><a rel="next" href="working-headless.html">Next: Working headless</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The timeline · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html" aria-current="page">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="the-timeline">The timeline</h1>
+<p>The timeline is where your animation happens: layers stack your artwork from front to back,
+and frames lay it out in time. This chapter covers layers, frames and keyframes, playback,
+onion skin and Edit Multiple Frames.</p>
+<p>A note on keys: AniCraft uses <strong>Ctrl</strong> on Windows and Linux and <strong>⌘</strong> (Command) on macOS, and
+<strong>Alt</strong> is <strong>⌥</strong> (Option) on macOS. So <strong>Ctrl+Alt+C</strong> is <strong>⌥⌘C</strong> on a Mac. Every shortcut
+here is a default you can change in the shortcut editor (<strong>Ctrl+Alt+Shift+K</strong>); see
+<a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts and accessibility</a>.</p>
+<h2 id="a-tour-of-the-timeline">A tour of the timeline</h2>
+<p>The timeline sits under the stage. From left to right, its header holds:</p>
+<ul>
+<li>the <strong>Timeline</strong> and <strong>Motion Editor</strong> tabs;</li>
+<li>the playback buttons: First frame, Previous frame, Play / Stop, Next frame, Last frame and
+Loop playback;</li>
+<li>the onion skin buttons and their options menu;</li>
+<li>the camera button;</li>
+<li>the current frame number and the frame rate, which are fields (click the frame number and
+type a frame to go there, or drag it to scrub; a number past the end goes to the last
+frame), and the time at the playhead;</li>
+<li>the <strong>Insert frame</strong>, <strong>Insert keyframe</strong> and <strong>Insert blank keyframe</strong> buttons (a frame, a
+filled dot and a hollow dot, each with a plus), and a tween menu.</li>
+</ul>
+<p>Under the header, the layer list is on the left and the frame grid on the right, with the frame
+ruler along the top. The bar at the bottom has buttons for new layers and folders, deleting and
+moving layers, and, at its right end, the frame zoom and the <strong>Frame View</strong> menu.</p>
+<p>If the header doesn't fit in a small window, scroll it sideways with <strong>Shift</strong> and the mouse
+wheel.</p>
+<h2 id="layers">Layers</h2>
+<h3 id="making-and-removing-layers">Making and removing layers</h3>
+<ul>
+<li><strong>New layer</strong>: click <strong>+ Layer</strong> under the layer list, or choose <strong>Insert › Timeline › New
+Layer</strong>. It goes above the active layer.</li>
+<li><strong>Delete a layer</strong>: select it and click the delete button under the list, or choose
+<strong>Modify › Timeline › Delete Layer</strong>. Undo brings it back.</li>
+<li><strong>Reorder layers</strong>: drag a layer by its name to where you want it. A line shows where it
+will land; <strong>Esc</strong> cancels the drag. A folder, a mask or a guide moves with everything in it.
+From the keyboard, use the up and down buttons under the list, or <strong>Modify › Timeline › Move
+Layer Up</strong> and <strong>Move Layer Down</strong>.</li>
+<li><strong>Rename a layer</strong>: double-click its name, or right-click it and choose <strong>Rename Layer</strong>.</li>
+</ul>
+<p>Clicking a layer's name makes it the active layer and selects its artwork, as you'd expect from
+Animate. Right-click a layer for a menu with nearly everything in this section.</p>
+<h3 id="selecting-several-layers">Selecting several layers</h3>
+<ul>
+<li><strong>Ctrl</strong>-click a layer's name to add it to the selected layers, or to take it out again.</li>
+<li><strong>Shift</strong>-click a name to select every layer from the active one to it. With the timeline
+focused, <strong>Shift+Up</strong> and <strong>Shift+Down</strong> do the same one layer at a time.</li>
+<li>Click a name without a key to go back to one layer.</li>
+</ul>
+<p>The selected layers are highlighted. Together they can be:</p>
+<ul>
+<li><strong>moved</strong>: drag any one of them by its name and they all go, landing together in the order
+they had. Drop them on a folder to put them all inside;</li>
+<li><strong>put in a new folder</strong>: click the folder button under the list (or <strong>Insert › Timeline › New
+Folder</strong>). The folder appears where the top one was, with the selected layers in it;</li>
+<li><strong>deleted</strong>: the delete button and <strong>Modify › Timeline › Delete Layer</strong> take them all, after
+asking once if they hold artwork.</li>
+</ul>
+<p>Each of these is one undo step. The eye, the padlock and the other buttons on a row still act
+on that row alone, and the up and down buttons move the active layer.</p>
+<h3 id="show-lock-and-outline">Show, lock and outline</h3>
+<p>Each layer row has three toggles:</p>
+<ul>
+<li>the <strong>eye</strong> shows or hides the layer;</li>
+<li>the <strong>lock</strong> stops you from selecting or changing its artwork by accident;</li>
+<li>the <strong>colour square</strong> draws the layer as outlines in the layer's colour (<strong>View as
+Outlines</strong>).</li>
+</ul>
+<p>Outlines are a working aid only. They show on the stage, but Test Movie and every export draw
+the artwork as it really is.</p>
+<p>The eye, the padlock and the square <strong>above the layer names</strong> act on every layer at once, as in
+Animate: one click hides, locks or outlines them all, and the next click brings them all back.
+When only some layers are hidden (or locked, or outlined), the first click makes them all alike.
+The camera layer is left alone.</p>
+<p>To work on one layer without the others' rows in the way, click the <strong>View only the active
+layer</strong> button beside the <strong>Layers</strong> heading (the one after the parenting view's): the timeline
+shows the active layer's row alone, following you as you pick another layer (with the arrow
+keys or the stage). The other layers stay on the stage, and their settings are untouched.
+Click the button again to see every row.</p>
+<p>To give the frames more room, drag the line between the layer names and the frames to the left
+(or to the right for long layer names). Double-click the line to put it back. AniCraft remembers
+the width.</p>
+<h3 id="layer-colours">Layer colours</h3>
+<p>Every layer has a colour, used for its outlines and its bar on the timeline. Click the thin
+colour chip on the left edge of a layer row to pick another: choose a swatch, type a hex value,
+or click <strong>More…</strong> for any colour.</p>
+<h3 id="layer-height">Layer height</h3>
+<p>Right-click a layer and choose <strong>Layer Height</strong> › <strong>100 %</strong>, <strong>200 %</strong> or <strong>300 %</strong> to make its
+row taller. This is handy for layers you work on a lot, or for seeing sound waveforms.</p>
+<h3 id="layer-properties">Layer Properties</h3>
+<p>Double-click a layer's icon (or right-click it and choose <strong>Properties…</strong>, or choose <strong>Modify ›
+Timeline › Layer Properties</strong>) to open the Layer Properties window. Here you can set, all at
+once, the layer's name, whether it shows and is locked, its type (Normal, Mask, Masked, Guide
+or Guided), its outline colour, outlines, onion skin, opacity and height. <strong>OK</strong> applies
+everything as one undo step; <strong>Cancel</strong> changes nothing.</p>
+<h3 id="layer-opacity">Layer opacity</h3>
+<p><strong>Opacity</strong> in Layer Properties sets how strongly a layer shows, from 0 to 100 %. For the usual
+values, right-click the layer and choose <strong>Opacity</strong> › <strong>100 %</strong>, <strong>75 %</strong>, <strong>50 %</strong>, <strong>25 %</strong>
+or <strong>0 %</strong>. A faded layer shows its percentage beside its name.</p>
+<p>The layer fades <strong>as one</strong>: its artwork is drawn together first, so where two of its shapes
+overlap you don't see one through the other. A folder's opacity fades every layer in it, on
+top of each layer's own. Mask and guide layers ignore it.</p>
+<p>Layer opacity is part of your movie: you see it on the stage, in Test Movie and in every
+export. (Animate's <em>Transparent</em> layer setting is only a view while you work; to see through
+a layer while tracing without changing the movie, use <strong>View as Outlines</strong> instead.)</p>
+<p>Layer Properties works on one layer at a time. Editing several layers at once isn't there yet.</p>
+<h3 id="folders">Folders</h3>
+<p>Folders keep big timelines tidy.</p>
+<ol>
+<li>Click the folder button under the layer list, or choose <strong>Insert › Timeline › New Folder</strong>.
+The folder appears above the active layer. With
+<a href="#selecting-several-layers">several layers selected</a> they go straight into it.</li>
+<li>Drag a layer by its name onto the folder to put it inside, or between two layers of an open
+folder. Drag it above or below a layer outside the folder to take it out again. (With the up
+and down buttons: move a layer in under the folder, and off either end to take it out.)</li>
+<li>Click the folder's chevron to open or close it.</li>
+</ol>
+<p>Hiding or locking a folder hides or locks everything inside it. Folders can nest, and a folder
+moves with its contents. Deleting a folder deletes what's in it: AniCraft asks first, and undo
+brings it all back.</p>
+<h3 id="layer-parenting">Layer parenting</h3>
+<p>Layer parenting makes one layer follow another, the way Animate's does. Parent a forearm layer
+to an upper-arm layer and the forearm moves, turns and scales with the upper arm, while each
+layer keeps its own keyframes and tweens. It is the quick way to rig a cut-out character: a
+hand follows a forearm, the forearm follows the upper arm, a prop follows the hand. You don't
+need symbols inside symbols, or bones.</p>
+<p><strong>Open the parenting view.</strong> Click the small tree button beside the <strong>Layers</strong> heading, or
+choose <strong>View › Parenting View</strong>. Each layer gets a dot in its colour in a new column.</p>
+<p><strong>Parent a layer.</strong> Drag from the layer's dot to the layer it should follow. The row you can
+drop on lights up, and a line then joins the two dots. A layer that follows another steps in,
+so a chain reads like a tree. The layer stays exactly where it is on the stage: only what it
+follows changes. <strong>Esc</strong> cancels the drag.</p>
+<p><strong>Pick the parent from a menu.</strong> Click a layer's dot for a menu of the layers it can follow,
+with <strong>No Parent</strong> at the top. The same menu is under <strong>Parent</strong> when you right-click a layer,
+whether the parenting view is open or not. From the keyboard, Tab to the dot and press
+<strong>Enter</strong> or <strong>Space</strong>.</p>
+<p><strong>Remove the parent.</strong> Choose <strong>No Parent</strong> in that menu, or <strong>Modify › Timeline › Remove
+Parent</strong>. The layer again stays where it is on the stage.</p>
+<p>How it behaves:</p>
+<ul>
+<li>The layer follows the <strong>first (bottom-most) object</strong> on its parent layer, at every frame:
+its position, rotation, scale and skew. Keep one object on a layer that others follow.</li>
+<li>It does <strong>not</strong> take the parent's colour effect, filters, blend mode, opacity or visibility.
+Hiding the parent layer doesn't hide the layers that follow it.</li>
+<li>Each layer still animates on its own. Tween the upper arm's rotation and the forearm swings
+with it; tween the forearm's rotation too and the elbow bends while it swings. Draw each
+part from its joint (or give a symbol instance a transformation point there) so it turns
+about the joint.</li>
+<li>You keep working on the stage as usual: move, rotate or scale a layer that follows another,
+type its position in Properties, or draw on it, and it goes where you put it.</li>
+<li>Parenting is one undo step. If the layer already has keyframes, all of them are adjusted
+once so that the layer doesn't move at the current frame; on other frames it now goes where
+its parent takes it.</li>
+<li>A layer can't follow itself or a layer that follows it. Normal and mask layers can follow;
+normal, mask and armature layers can be followed. Folders, guide layers and the camera
+layer can't be either.</li>
+<li>Deleting a parent layer leaves the layers that followed it where they are.</li>
+<li>The camera, layer depth, masks and every export work as before: the movie shows what the
+stage shows.</li>
+</ul>
+<p>A ready-made example for scripts, the CLI and the control port:
+<code>file.new_sample {"which": "arm"}</code> opens an arm of three parented layers
+(see <a href="working-headless.html">Working headless</a>).</p>
+<p>Not there yet: changing a layer's parent part-way through the timeline, and <strong>Edit Multiple
+Frames</strong> and motion path editing on a layer that follows a turned parent (they work in the
+parent's space). Parenting in Animate files doesn't come across yet.</p>
+<h3 id="special-layer-types">Special layer types</h3>
+<p>Some layers do a special job: <strong>mask</strong> layers, <strong>guide</strong> layers, the <strong>camera</strong> layer and
+<strong>armature</strong> layers for bones. They are covered in
+<a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a>.</p>
+<h2 id="frames-and-keyframes">Frames and keyframes</h2>
+<p>A <strong>keyframe</strong> is a frame where the artwork changes. Ordinary frames after it hold that artwork
+until the next keyframe; together they make a <strong>frame span</strong>. A <strong>blank keyframe</strong> is a keyframe
+with nothing on it, so the layer is empty from there on.</p>
+<table><thead><tr><th>To do this</th><th>Key</th><th>Menu</th></tr></thead><tbody>
+<tr><td>Insert a frame (extend the span)</td><td><strong>F5</strong></td><td><strong>Insert › Timeline › Frame</strong></td></tr>
+<tr><td>Remove a frame</td><td><strong>Shift+F5</strong></td><td><strong>Insert › Timeline › Remove Frame</strong></td></tr>
+<tr><td>Insert a keyframe (copy of the artwork)</td><td><strong>F6</strong></td><td><strong>Insert › Timeline › Keyframe</strong></td></tr>
+<tr><td>Insert a blank keyframe</td><td><strong>F7</strong></td><td><strong>Insert › Timeline › Blank Keyframe</strong></td></tr>
+<tr><td>Turn a keyframe back into a plain frame</td><td><strong>Shift+F6</strong></td><td><strong>Insert › Timeline › Clear Keyframe</strong></td></tr>
+</tbody></table>
+<p>The <strong>Insert frame</strong>, <strong>Insert keyframe</strong> and <strong>Insert blank keyframe</strong> buttons in the timeline
+header do the same, and so does the right-click menu on the frames.</p>
+<p>As in Animate, the keys keep you moving along the timeline:</p>
+<ul>
+<li><strong>F5</strong> moves the playhead onto the frame it adds, so holding it down walks along the timeline.</li>
+<li><strong>F6</strong> or <strong>F7</strong> on a frame that is already a keyframe adds the new keyframe on the <em>next</em>
+frame and moves there, so you can draw, press <strong>F6</strong>, draw again, and so on. On any other
+frame they key the frame you're on.</li>
+<li>With no frames selected (for example after clicking the frame ruler or dragging the
+playhead), <strong>F5</strong> adds a frame on every layer that has frames at or after the playhead, so
+the layers stay in step. Layers that end before the playhead are left alone. When no layer
+reaches the playhead, it lengthens the layer you're on up to it. <strong>Shift+F5</strong> and
+<strong>Shift+F6</strong> act on every layer there too; <strong>F6</strong> and <strong>F7</strong> key the layer you're on.</li>
+<li>With a frame selected, the keys act on that frame's layer, and the selection moves with the
+playhead.</li>
+<li>With several frames selected, <strong>F6</strong> makes every one of them a keyframe of what it showed, and
+<strong>F7</strong> makes every one a blank keyframe, on each selected layer: select a stretch of frames
+and press <strong>F7</strong> to set up frame-by-frame drawing. Keyframes already in the range keep their
+drawings.</li>
+</ul>
+<p>An empty frame shows a hint in <strong>Properties › Frame</strong>: press <strong>F7</strong> to start drawing there.</p>
+<h3 id="selecting-frames">Selecting frames</h3>
+<ul>
+<li>Click a frame to select it and move the playhead there.</li>
+<li><strong>Shift</strong>-click, or drag across frames, to select a range. A selection can span several
+layers.</li>
+<li>Click the frame ruler, or drag the playhead, to deselect the frames, as in Animate: the
+ruler isn't a frame of any one layer. <strong>F5</strong> then adds frames on every layer, until you
+click a frame of one layer again.</li>
+<li><strong>Ctrl+Alt+A</strong> selects every frame.</li>
+</ul>
+<p>The frame keys, the header buttons and the right-click menu all act on the whole selection.
+Removing or clearing frames that hold artwork asks first.</p>
+<h3 id="moving-keyframes-and-resizing-spans">Moving keyframes and resizing spans</h3>
+<ul>
+<li><strong>Move keyframes</strong>: click a keyframe to select it (or select a range), then drag it left or
+right in time, or up and down onto other layers, as in Animate. Over selected keyframes the
+pointer is a hand, to show they can be dragged; an outline shows where they will land. Keys
+they land on are replaced, and the source keeps empty frames. <strong>Alt</strong>-drag copies a tween
+span. A drag that starts on a frame that isn't selected selects a range instead.</li>
+<li><strong>Change a span's length</strong>: drag the end of a span. The pointer turns into a resize cursor,
+and a label shows the length in frames and seconds. Later frames move with it.</li>
+</ul>
+<p>Each drag is one undo step.</p>
+<h3 id="cut-copy-and-paste-frames">Cut, copy and paste frames</h3>
+<table><thead><tr><th>Command</th><th>Key</th></tr></thead><tbody>
+<tr><td><strong>Edit › Timeline › Cut Frames</strong></td><td><strong>Ctrl+Alt+X</strong></td></tr>
+<tr><td><strong>Edit › Timeline › Copy Frames</strong></td><td><strong>Ctrl+Alt+C</strong></td></tr>
+<tr><td><strong>Edit › Timeline › Paste Frames</strong></td><td><strong>Ctrl+Alt+V</strong></td></tr>
+</tbody></table>
+<p>After you click in the timeline, plain <strong>Ctrl+X</strong>, <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> work on frames
+too. Pasting inserts the frames, as in Animate. Frames copied from several layers paste onto
+the layers below the one you paste into, and AniCraft creates any layers that are missing.
+Symbols travel with the frames, even into another document.</p>
+<h3 id="frame-labels">Frame labels</h3>
+<p>Give a keyframe a name in <strong>Properties › Frame › Label</strong>. Labels show on the timeline, and
+actions and scripts can jump to them by name, which keeps working when you move frames around.
+See <a href="interactivity.html">Interactivity</a>.</p>
+<h2 id="playback">Playback</h2>
+<ul>
+<li>Press <strong>Enter</strong>, click the Play button, or choose <strong>Control › Play</strong> to play. Press <strong>Enter</strong>
+again to stop.</li>
+<li>Turn on <strong>Loop playback</strong> (the loop button, or <strong>Control › Loop Playback</strong>) to play round and
+round.</li>
+<li>Click or drag on the frame ruler to scrub.</li>
+<li>Step with <strong>.</strong> (next frame) and <strong>,</strong> (previous frame), and jump with <strong>Home</strong> (first frame)
+and <strong>End</strong> (last frame). <strong>Shift+,</strong> and <strong>Shift+.</strong> also go to the first and last frame.</li>
+</ul>
+<p>To see the movie with its buttons and scripts working, use <strong>Control › Test Movie</strong>
+(<strong>Ctrl+Enter</strong>); see <a href="interactivity.html">Interactivity</a>.</p>
+<h3 id="frame-rate">Frame rate</h3>
+<p>The header shows the frame rate. To change it, click it there and type a new one, or drag it
+(1 to 120 fps; fractional rates such as 29.97 work too). It is the same value as
+<strong>Properties › Document › Frame rate</strong>, which shows when nothing is selected.</p>
+<h3 id="zooming-the-frames">Zooming the frames</h3>
+<p>Hold <strong>Ctrl</strong> and use the mouse wheel over the frames to zoom in and out around the pointer, or
+use the frame zoom slider at the right end of the bottom bar. The <strong>Frame View</strong> menu beside it
+picks a frame width (<strong>Tiny</strong>, <strong>Small</strong>, <strong>Normal</strong>, <strong>Medium</strong> or <strong>Large</strong>) and has <strong>Short</strong>
+for thinner rows. The wheel scrolls the layers; <strong>Shift</strong> and the wheel scroll the frames.</p>
+<h2 id="onion-skin">Onion skin</h2>
+<p>Onion skin shows the frames around the playhead faintly, so you can draw each pose in relation to
+the last.</p>
+<p><img src="images/onion-skin.png" alt="The timeline with onion skin on, per-layer onion toggles and a layer shown as outlines" /></p>
+<p>Turn it on with the onion skin button in the timeline header, <strong>View › Onion Skin</strong>, or
+<strong>Alt+Shift+O</strong>. Frames before the playhead are tinted blue, frames after it green, and each
+fades the farther it is from the playhead.</p>
+<h3 id="choosing-which-frames-show">Choosing which frames show</h3>
+<p>Two brackets on the frame ruler mark the frames onion skin shows. Drag the start and end
+markers to show more or fewer frames. By default you see two frames on each side.</p>
+<h3 id="onion-skin-options">Onion skin options</h3>
+<p>Open the options from the arrow next to the onion buttons, a right-click on the frame ruler, or
+<strong>View › Onion Skin Options</strong>:</p>
+<table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Outlines</strong></td><td>Draws onion frames as outlines only.</td></tr>
+<tr><td><strong>Keyframes Only</strong></td><td>Shows only the frames where a keyframe starts.</td></tr>
+<tr><td><strong>Always Show Markers</strong></td><td>Keeps the markers on the ruler when onion skin is off.</td></tr>
+<tr><td><strong>Anchor Markers</strong></td><td>Keeps the markers on their frames instead of moving with the playhead.</td></tr>
+<tr><td><strong>Onion 2</strong>, <strong>Onion 5</strong>, <strong>Onion All</strong></td><td>Quick ranges: 2 or 5 frames each side, or every frame.</td></tr>
+<tr><td><strong>Tint</strong></td><td>Colours frames before and after the playhead; turn it off to see their own colours.</td></tr>
+<tr><td><strong>Fade by Distance</strong></td><td>Makes farther frames fainter.</td></tr>
+<tr><td><strong>Before</strong> / <strong>After</strong> colour</td><td>Pick your own tints; <strong>Reset</strong> goes back to the theme's.</td></tr>
+</tbody></table>
+<p>AniCraft remembers your choices. As in Animate, locked layers are left out of onion skin.</p>
+<h3 id="onion-skin-per-layer">Onion skin per layer</h3>
+<p>Each layer row has its own onion toggle. Click it to leave that layer out (it then shows only
+its playhead frame). <strong>Alt</strong>-click it to onion-skin that layer only; <strong>Alt</strong>-click again to turn
+every layer back on. You can also set it in the layer's right-click menu or Layer Properties.
+Folders don't have their own toggle yet.</p>
+<p>When you edit a symbol in place, onion skin works on the symbol's own timeline, and the parent
+timeline's frames show dimmed around it.</p>
+<h2 id="edit-multiple-frames">Edit Multiple Frames</h2>
+<p>Edit Multiple Frames lets you change artwork on several keyframes at once: shift a whole walk
+cycle, or line up every pose.</p>
+<ol>
+<li>Click the <strong>Edit Multiple Frames</strong> button next to the onion skin button, or choose <strong>View ›
+Edit Multiple Frames</strong>.</li>
+<li>Drag the markers on the frame ruler to cover the keyframes you want. They show at full
+strength.</li>
+<li>Select artwork on all of them: click, <strong>Shift</strong>-click, drag a marquee, or <strong>Ctrl+A</strong>.</li>
+<li>Change it. Each change is one undo step.</li>
+</ol>
+<p>While it's on, you can:</p>
+<ul>
+<li>drag the selection, or nudge it with the arrow keys;</li>
+<li>use the <strong>Free Transform</strong> tool: one box goes round the selection on every keyframe, and
+scaling and rotating happen about one shared pivot;</li>
+<li><strong>Align</strong> it (<strong>Ctrl+Alt+1</strong> to <strong>Ctrl+Alt+6</strong>, to the stage too), rotate it 90° or flip it;</li>
+<li><strong>Cut</strong>, <strong>Copy</strong>, <strong>Paste</strong> (onto the current frame), <strong>Paste in Place</strong> (back keyframe by
+keyframe, or a one-frame copy onto every keyframe between the markers) and <strong>Clear</strong> it.</li>
+</ul>
+<p>A motion tween's path moves with its object. Merge-drawing shapes merge again on their own
+keyframe, so drawings stay connected. It also works inside a symbol you're editing in place.</p>
+<p>Not there yet: Duplicate, Distribute, Arrange and recolouring across keyframes, scaling a motion
+tween's object on several frames, and dragging the shared pivot.</p>
+<h2 id="scenes">Scenes</h2>
+<p>A movie can have several scenes, each with its own timeline, played one after another.</p>
+<ul>
+<li>Add one with <strong>Insert › New Scene</strong>.</li>
+<li>Switch scenes from the scene menu at the top left of the stage, or with <strong>Shift+Page Up</strong> and
+<strong>Shift+Page Down</strong>.</li>
+<li>Duplicate, rename, reorder and delete them under <strong>Modify › Scene</strong>. Deleting a scene with
+artwork asks first, and undo brings it back.</li>
+</ul>
+<h2 id="dropping-files-on-the-timeline">Dropping files on the timeline</h2>
+<p>You can drag files from your desktop straight onto a frame:</p>
+<ul>
+<li>a <strong>sound</strong> goes onto that frame's keyframe;</li>
+<li>an <strong>image</strong> or <strong>SVG</strong> drawing goes onto that layer at that frame, in a new keyframe if
+needed.</li>
+</ul>
+<p>A highlight shows the cell it will land in, and the drop is one undo step. Locked layers,
+folders and the camera layer won't take a drop, and AniCraft tells you why. See
+<a href="images-and-sound.html">Images and sound</a> for more.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li>Make things move between keyframes: <a href="tweens.html">Tweens</a>.</li>
+<li>Masks, motion guides, the camera and bones:
+<a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a>.</li>
+<li>Every shortcut in one place: <a href="reference/shortcuts.html">Keyboard shortcuts</a>.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="symbols-and-library.html">Previous: Symbols and the Library</a><a rel="next" href="tweens.html">Next: Tweens</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

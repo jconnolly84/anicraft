@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preferences, shortcuts, accessibility and languages · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html" aria-current="page">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="preferences-shortcuts-accessibility-and-languages">Preferences, shortcuts, accessibility and languages</h1>
+<p>This chapter shows how to make AniCraft yours: its preferences, your own keyboard shortcuts, the
+command palette, working with the keyboard or a screen reader, and the interface language.</p>
+<p>On macOS, press ⌘ where this guide says Ctrl, and ⌥ where it says Alt.</p>
+<h2 id="preferences">Preferences</h2>
+<p>Open Preferences with <strong>Edit › Preferences…</strong> (<strong>Ctrl+U</strong>) on Windows and Linux. On macOS the
+window is called Settings and lives in the application menu: <strong>AniCraft › Settings…</strong> (<strong>⌘,</strong>,
+and <strong>⌘U</strong> works too).</p>
+<p>There is no OK button. Every change shows at once, and <strong>Esc</strong> closes the window. The line at the
+bottom says which system you are on and where your settings are kept.</p>
+<p><img src="images/preferences.png" alt="The Preferences window with its Appearance, Stage, Timeline, Test Movie, Files and Safety sections" /></p>
+<h3 id="appearance">Appearance</h3>
+<ul>
+<li><strong>Language</strong>: the language of menus, panels and dialogs. See
+<a href="#interface-languages">Interface languages</a> below.</li>
+<li><strong>Theme</strong>: <strong>Dark (Graphite)</strong> (the default, which still switches to High contrast while
+your computer asks for more contrast), <strong>Follow system</strong>, <strong>Light</strong> or <strong>High contrast</strong>.
+Follow system is light or dark as your computer's apps are, and switches to High
+contrast while your computer asks for more contrast; it changes within a few seconds of your
+system, without a restart. The note under it says what your system is set to right now. A theme
+you pick by hand stays whatever the system says, and every theme applies as soon as you click it.
+Themes you made or downloaded are listed under these: see <a href="#themes-of-your-own">Themes of your own</a>.
+<ul>
+<li><strong>Dark (Graphite)</strong>: graphite panels, with colour where it means something.</li>
+<li><strong>Light</strong>: light grey panels and near-black text, for bright rooms and for eyes that find dark
+interfaces hard to read. Timeline blocks keep their colours (mint artwork, violet classic
+tweens, amber shape tweens, sky-blue motion tweens) in deeper tones that stand out on light
+grey.</li>
+<li><strong>High contrast</strong>: see <a href="#high-contrast">High contrast</a> below.</li>
+</ul>
+</li>
+<li><strong>Interface font</strong> and <strong>Data font</strong>: the bundled typefaces, or any font installed on your
+computer. The data font shows numbers, timecode, rulers and shortcuts, so only monospaced
+families are listed for it. The <strong>Preview</strong> row shows both.</li>
+<li><strong>Interface scale</strong>: from 75 % to 200 %, on top of your system's display scaling. The new size
+applies when you let go of the slider.</li>
+</ul>
+<h3 id="themes-of-your-own">Themes of your own</h3>
+<p>A theme is a small text file that gives colours to the interface's <strong>roles</strong>: the panels, the
+text, the accent, the timeline's blocks and so on. You don't need to rebuild anything: put the
+file in the themes folder and pick it.</p>
+<ol>
+<li>Open <strong>Preferences › Appearance › Theme</strong> and click <strong>Export Current Theme</strong>. AniCraft writes
+the look you are using, every colour of it, to <code>my-theme.json</code> in the themes folder and lists
+it under the built-in themes.</li>
+<li>Click <strong>Open Themes Folder</strong> and open the file in any text editor. Change some colours, and
+give it a name.</li>
+<li>Click <strong>Reload</strong>. The list is read again, and if your theme is the one in use, the whole
+interface redraws with the new colours at once.</li>
+</ol>
+<p>A theme only needs the colours it changes. This one is complete:</p>
+<pre><code class="language-json">{
+  "anicraft_theme": 1,
+  "name": "Ember",
+  "author": "Your name",
+  "base": "dark",
+  "colors": {
+    "chrome": "#1a1418",
+    "panel": "#221a20",
+    "panel_alt": "#2a2028",
+    "header": "#352833",
+    "hover": "#453441",
+    "active": "#5a4354",
+    "field": "#150f13",
+    "border": "#44333f",
+    "text": "#f2e9ee",
+    "text_dim": "#c2b1bb",
+    "text_faint": "#a8959f",
+    "icon": "#c9b6c0",
+    "icon_accent": "#d6336c59",
+    "accent": "#d6336c",
+    "accent_end": "#f08c2e",
+    "accent_dim": "#5a1f38",
+    "accent_text": "#ff8fb3"
+  }
+}
+</code></pre>
+<ul>
+<li><code>anicraft_theme</code> is always <code>1</code> for now.</li>
+<li><code>base</code> is <code>dark</code>, <code>light</code> or <code>high-contrast</code>: the built-in theme yours starts from. Every
+colour you leave out keeps that theme's value. Use <code>light</code> when your text is darker than your
+panels.</li>
+<li><code>colors</code> gives each role a colour as <code>#rrggbb</code>. An exported theme lists every role there is;
+the names say what they colour (<code>panel</code>, <code>text</code>, <code>accent</code>, <code>span</code> for a timeline span holding
+artwork, <code>tween</code>, <code>playhead</code>, <code>onion_past</code>…).</li>
+<li><strong><code>icon_accent</code></strong> fills the closed shapes of the icons with a second colour, under their
+outlines. Add two more digits for how solid it is (<code>59</code> is about a third), so the outline stays
+clear. Leave it out for plain outline icons.</li>
+<li><strong><code>accent_end</code></strong> turns the thin accent bars (beside panel titles, under the active tab) into a
+gradient from <code>accent</code> to this colour. Leave it out for a flat bar.</li>
+</ul>
+<p><strong>A theme that would be hard to read is not used.</strong> AniCraft measures the contrast of each pair
+of colours it draws together. Text needs 4.5:1 against what it sits on, and icons and the focus
+ring need 3:1 (WCAG AA). A theme that falls short stays in the list, greyed out, with a line that
+says which colours to change, for example <em>"text_dim on panel has a contrast of 2.47:1; it needs
+4.5:1"</em>. The same happens for a mistyped role name or a colour that isn't written as <code>#rrggbb</code>: the
+theme is refused whole, never applied in part. If the theme you are using stops passing after an
+edit, AniCraft shows the built-in theme it is based on until you mend the file and click
+<strong>Reload</strong>.</p>
+<p>The themes folder is <code>themes</code> in the settings folder shown at the bottom of Preferences (in a
+portable copy, <code>data/themes</code> beside the app). To check a file without opening AniCraft, run
+<code>anicraft --check-theme my-theme.json</code> in a terminal; to try one for a single session,
+<code>anicraft --theme my-theme.json</code>. The browser version has the built-in themes only.</p>
+<h3 id="stage">Stage</h3>
+<ul>
+<li><strong>Rendering</strong> decides when the stage redraws after an edit:
+<ul>
+<li><strong>Auto</strong> (the default): edits show immediately. Heavy scenes render in the background, with
+an outline preview of what you drag.</li>
+<li><strong>Immediate</strong>: every edit is drawn before the next frame. Lowest latency, but very heavy
+scenes can stutter.</li>
+<li><strong>Background</strong>: always drawn off to the side. The window never waits, but the picture can
+trail by a frame.</li>
+</ul>
+</li>
+<li><strong>Renderer</strong>: <strong>Graphics card (GPU)</strong>, the default, or <strong>CPU (reference)</strong>. The picture is the
+same either way. The note below says which graphics card is drawing, or why the CPU took over.
+Exports always use the CPU renderer.</li>
+</ul>
+<p>Both settings are also in <strong>View › Stage Rendering</strong>, so you can switch without opening
+Preferences.</p>
+<ul>
+<li><strong>Window graphics</strong>: how the whole window is drawn. <strong>Automatic</strong> (the default) tries the best
+way for your computer first and the next one if it doesn't work. If the window flickers or
+goes black, choose another way: <strong>DirectX 12</strong>, <strong>Vulkan</strong> or <strong>OpenGL</strong> on Windows, <strong>Metal</strong>
+or <strong>OpenGL</strong> on a Mac, <strong>Vulkan</strong> or <strong>OpenGL</strong> on Linux. A change takes effect the next time
+AniCraft starts. The note below names the start-up log to attach to a bug report.</li>
+</ul>
+<h3 id="timeline-test-movie-files-and-safety">Timeline, Test Movie, Files and Safety</h3>
+<ul>
+<li><strong>Timeline › Extra start gap</strong> adds room before frame 1, on top of the room the playhead needs.</li>
+<li><strong>Test Movie › Play Test Movie in a window of its own</strong>: on by default. Turn it off to have the
+movie float inside the editor instead.</li>
+<li><strong>Files › File dialogs</strong>: use your system's open and save dialogs. Turn this off on a Linux
+desktop without a desktop portal, and AniCraft asks for a path instead.</li>
+<li><strong>Files › Autosave</strong> keeps a recovery copy of unsaved work. Choose how often (<strong>Every</strong> 30
+seconds to 10 minutes, 1 minute by default) and <strong>Or after</strong> a number of changes (25 by
+default; 0 means by time only). Copies are written in the background, so drawing never waits.</li>
+<li><strong>Safety › Confirmations</strong>: if you ticked "Don't ask again this session" in a confirmation,
+<strong>Show all again</strong> brings those questions back.</li>
+</ul>
+<h3 id="about">About</h3>
+<p><strong>About</strong> shows AniCraft's version, whether this copy is installed or portable (see
+<a href="getting-started.html#portable-copies">Portable copies</a>), and every folder it keeps things in
+(preferences, autosave, logs, plug-ins, templates and the offline user guide), each with an
+<strong>Open</strong> button. Run from an AppImage on Linux, it also adds AniCraft to your applications menu or
+removes it again.</p>
+<p>Preferences also keep your shortcuts, onion skin options, Publish presets, recent files and
+whether the start screen shows. The start screen has its own checkbox: <strong>Show this screen when
+AniCraft starts</strong>.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Every menu command, every tool and the view keys (zoom, onion skin, panel focus and so on) can
+have shortcuts. The full list of defaults is in <a href="reference/shortcuts.html">the shortcut reference</a>.</p>
+<p>Open the editor with <strong>Help › Keyboard Shortcuts</strong> (<strong>Ctrl+Alt+Shift+K</strong>). Actions are grouped by menu, then
+<strong>Tools</strong>, <strong>View</strong> and <strong>Other</strong>. Type in <strong>Filter by name or key…</strong> to find an action by its
+name or by the key it uses: typing <code>F6</code> shows what F6 does.</p>
+<h3 id="change-a-shortcut">Change a shortcut</h3>
+<ol>
+<li>Find the action and click its key. To add a second key instead, click <strong>+</strong>.</li>
+<li>The button says <strong>Press keys…</strong>. Press the new key or chord, for example <strong>Ctrl+Alt+K</strong>.</li>
+<li>The new key works straight away. Esc cancels without changing anything.</li>
+</ol>
+<p>To remove a key, right-click it and choose <strong>Remove</strong>. An action can have up to four keys, or
+none.</p>
+<p>Each action has a <strong>Reset</strong> button that puts back its default keys (the tooltip says what they
+are). <strong>Reset all…</strong> at the top puts every shortcut back, after asking.</p>
+<p>Changes save as you go. Only the shortcuts you changed are stored, so every action you never
+touched keeps following AniCraft's defaults when they improve in a later version. Menus, tooltips
+and the command palette always show the keys in effect, including yours.</p>
+<h3 id="when-a-key-is-already-taken">When a key is already taken</h3>
+<p>If the key you press belongs to another action, AniCraft says so, for example "F5 is already used
+by Frame". You can then:</p>
+<ul>
+<li>choose <strong>Use it for</strong> (your action) to move the key over, so the other action loses it, or</li>
+<li>choose <strong>Cancel</strong> to keep things as they were.</li>
+</ul>
+<h3 id="keys-that-stay-fixed">Keys that stay fixed</h3>
+<p>A few keys are handled before the shortcut map, so they always do the same thing. The editor
+lists them as <strong>fixed</strong> and won't assign them to anything else:</p>
+<table><thead><tr><th>Key</th><th>Kept for</th></tr></thead><tbody>
+<tr><td><strong>Ctrl+K</strong>, <strong>Ctrl+Shift+P</strong></td><td>the command palette</td></tr>
+<tr><td><strong>F1</strong></td><td>help for what you are pointing at (see <a href="using-this-guide.html#help-for-what-youre-working-on">Using this guide</a>)</td></tr>
+<tr><td><strong>Ctrl+Alt+Shift+K</strong></td><td>the shortcut editor</td></tr>
+<tr><td><strong>Ctrl+U</strong>, <strong>Ctrl+,</strong></td><td>Preferences</td></tr>
+<tr><td><strong>Ctrl+Q</strong></td><td>quitting</td></tr>
+<tr><td><strong>Enter</strong></td><td>play and stop</td></tr>
+<tr><td><strong>Esc</strong></td><td>cancelling</td></tr>
+<tr><td><strong>Space</strong></td><td>panning with any tool (hold it and drag)</td></tr>
+<tr><td><strong>Tab</strong></td><td>moving between fields</td></tr>
+</tbody></table>
+<h2 id="the-command-palette">The command palette</h2>
+<p>The command palette finds anything by name, so you never have to remember where a command lives.</p>
+<ol>
+<li>Press <strong>Ctrl+K</strong> (or <strong>Ctrl+Shift+P</strong>), or choose <strong>Help › Command Palette…</strong>.</li>
+<li>Type part of a name: "keyframe", "onion", "export gif", "pen".</li>
+<li>Use <strong>Up</strong> and <strong>Down</strong> to choose, <strong>Enter</strong> to run it and <strong>Esc</strong> to close.</li>
+</ol>
+<p>The palette lists every menu command, every tool, view settings and your installed plug-ins, each
+with its current shortcut.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>AniCraft aims to work with the keyboard alone, with a screen reader, at large sizes and in high
+contrast.</p>
+<h3 id="moving-around-with-the-keyboard">Moving around with the keyboard</h3>
+<ul>
+<li><strong>Ctrl+F6</strong> moves the keyboard focus to the next panel: Stage, Timeline, Properties, Library,
+then Tools. <strong>Ctrl+Shift+F6</strong> goes back. The status bar says where you landed. (F6 alone still
+inserts a keyframe, as animators expect.) You can rebind both keys under <strong>View</strong> in the
+shortcut editor.</li>
+<li>Inside a panel, <strong>Tab</strong> and <strong>Shift+Tab</strong> move between controls. <strong>Enter</strong> or <strong>Space</strong> presses
+a button, ticks a checkbox or opens a menu, and the arrow keys change a slider or number field.</li>
+<li>The focused control always has a visible ring around it. When the stage has focus, the ring goes
+around the whole stage.</li>
+<li>With a button or checkbox focused, Enter, Space and the arrows belong to it, but your other
+shortcuts keep working. In a text field, every key types. <strong>Esc</strong> leaves the field.</li>
+<li>In the <strong>Library</strong>, click a row and press <strong>Enter</strong> to place the selected items in the middle of
+the view, without dragging. <strong>F2</strong> renames and <strong>Delete</strong> deletes.</li>
+</ul>
+<h3 id="selecting-on-the-stage-without-a-pointer">Selecting on the stage without a pointer</h3>
+<ol>
+<li>Press <strong>Ctrl+F6</strong> until the stage has focus.</li>
+<li>Press <strong>Tab</strong>. Focus goes to the first selected element (or the first element), and a ring
+shows it on the artwork.</li>
+<li>Move with <strong>Tab</strong>, <strong>Shift+Tab</strong> or the arrow keys.</li>
+<li>Press <strong>Enter</strong> or <strong>Space</strong> to select the focused element alone. <strong>Shift+Enter</strong> or
+<strong>Shift+Space</strong> adds it to the selection or takes it out, as Shift-click does.</li>
+<li>Use any shortcut on the selection: <strong>Delete</strong>, <strong>F8</strong> for Convert to Symbol, <strong>Ctrl+D</strong> to
+duplicate.</li>
+<li>Press <strong>Esc</strong> to go back to the stage itself, where the arrow keys nudge the selection again.</li>
+</ol>
+<p>Elements on locked layers are listed but can't be selected.</p>
+<h3 id="the-timeline-with-the-keyboard">The timeline with the keyboard</h3>
+<p>With the timeline focused, <strong>Left</strong> and <strong>Right</strong> move the playhead one frame, and <strong>Up</strong> and
+<strong>Down</strong> move to the layer above or below. <strong>Shift+Up</strong> and <strong>Shift+Down</strong> select one more layer
+(or one fewer), and the status bar says how many are selected. Each move is announced, for example "Frame 12 · Ball ·
+Frames 1–24: keyframe · motion tween". The usual keys work too: <strong>,</strong> and <strong>.</strong> for the previous
+and next frame, <strong>Home</strong> and <strong>End</strong>, and <strong>F5</strong>, <strong>F6</strong> and <strong>F7</strong> to insert.</p>
+<h3 id="the-menu-bar-with-the-keyboard">The menu bar with the keyboard</h3>
+<p>On Windows and Linux:</p>
+<ol>
+<li>Press and let go of <strong>Alt</strong>, or press <strong>F10</strong>. The File menu gets focus, and each menu title
+shows its letter underlined.</li>
+<li><strong>Left</strong> and <strong>Right</strong> move between menus. <strong>Down</strong>, <strong>Enter</strong> or <strong>Space</strong> opens one.</li>
+<li><strong>Up</strong> and <strong>Down</strong> move through the items. <strong>Right</strong> opens a submenu and <strong>Left</strong> comes back.</li>
+<li><strong>Enter</strong> runs the item. <strong>Esc</strong> closes the menu; press it again to leave the menu bar.</li>
+</ol>
+<p>You can also open a menu directly: <strong>Alt+F</strong> File, <strong>Alt+E</strong> Edit, <strong>Alt+V</strong> View, <strong>Alt+I</strong>
+Insert, <strong>Alt+M</strong> Modify, <strong>Alt+C</strong> Commands, <strong>Alt+O</strong> Control, <strong>Alt+W</strong> Window and <strong>Alt+H</strong>
+Help. If you bind one of these to something else in the shortcut editor, your binding wins.</p>
+<p>On macOS the menu bar has no keyboard route yet. Use <strong>⌘K</strong>: the command palette reaches every
+menu command.</p>
+<h3 id="screen-readers">Screen readers</h3>
+<p>AniCraft works with the screen reader built into your system: Narrator (or NVDA) on Windows,
+VoiceOver on macOS and Orca on Linux.</p>
+<ul>
+<li>Every button, toggle, field, slider, menu and list row has a name. Icon buttons are named with
+their shortcut, for example "Pen tool (P)".</li>
+<li>Number fields say what they hold: "Position X, spin button, 120".</li>
+<li>The stage is announced with the tool, the frame and the selection: "Stage · Selection tool ·
+frame 12 · 1 element selected".</li>
+<li>While the stage has focus, its elements are read as a list: "ball · Graphic: Ball", "Text:
+Hello", "Rectangle", each with its layer, position and size, and whether it is selected. Give
+instances a name in Properties to hear them by name.</li>
+<li>The active layer's frames are read as a list of spans, such as "Frames 1–24: keyframe · motion
+tween · label “walk”". Activating one moves the playhead there.</li>
+<li>The status bar is read aloud after each action ("Deleted layer — Ctrl+Z to undo") without
+moving your focus.</li>
+</ul>
+<p>These names and roles are checked by automated tests on every change. Full sessions with each
+screen reader on real machines are still to be done, so the exact phrasing may differ from reader
+to reader. Tell us what you find (see <a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a>).</p>
+<h3 id="high-contrast">High contrast</h3>
+<p>With <strong>Theme › Follow system</strong>, AniCraft switches to high contrast within a few seconds when you
+turn on:</p>
+<ul>
+<li><strong>Windows</strong>: a contrast theme (Settings › Accessibility › Contrast themes).</li>
+<li><strong>macOS</strong>: Increase Contrast (System Settings › Accessibility › Display).</li>
+<li><strong>Linux</strong>: your desktop's high contrast setting.</li>
+<li><strong>In a browser</strong>: the browser's "more contrast" preference.</li>
+</ul>
+<p>The <strong>High contrast</strong> theme is white text on black, with yellow for focus, selection and the
+active tool, and an outline on every button and field. Text reaches at least 7:1 contrast. Your
+artwork on the stage keeps its own colours. Choose <strong>Dark (Graphite)</strong>, <strong>Light</strong> or <strong>High
+contrast</strong> by hand to keep that look whatever the system says.</p>
+<h3 id="larger-interface">Larger interface</h3>
+<p>Set <strong>Preferences › Appearance › Interface scale</strong> up to 200 %. The stage refits, the tools column
+scrolls, and the timeline header scrolls sideways (<strong>Shift</strong> and the mouse wheel). To try a look
+for one session without saving it, start AniCraft from a terminal with
+<code>anicraft --theme high-contrast --scale 200</code> (or <code>--theme light</code>, <code>--theme dark</code>).</p>
+<h3 id="not-there-yet">Not there yet</h3>
+<ul>
+<li>The Motion Editor's graph needs a pointer. Its values and eases can be edited in the property
+list beside it.</li>
+<li>Adding a point in Edit Envelope takes a click; existing points can be edited from the keyboard.</li>
+<li>Shapes are named by their outline ("Rectangle", "Oval"); a brush stroke is just a "Shape".</li>
+</ul>
+<h2 id="interface-languages">Interface languages</h2>
+<p>Choose a language in <strong>Preferences › Appearance › Language</strong>. It is the first setting in the
+window, so you can find it even when you can't read the current language, and each language is
+listed in its own name. <strong>System language</strong> (the default) follows your computer, or your browser
+in the web version. A change shows at once.</p>
+<p>What is translated: menus, panels, the timeline, Properties, tool options, dialogs, tooltips,
+status messages and the names screen readers announce.</p>
+<p>What stays as it is: your documents (layer, symbol and scene names), the file format, and the
+command line and assistant tools described in <a href="working-headless.html">Working headless</a>, so scripts
+behave the same everywhere. Error messages, import reports and the text of confirmations are
+still in English for now.</p>
+<p>Today AniCraft's interface is in English only. Translations come from the Craft family's shared
+translation catalogues, which don't have an AniCraft catalogue yet; Preferences says so when your
+build has no other languages. If you would like to translate AniCraft, open an issue on
+<a href="https://github.com/storytold/AniCraft/issues">GitHub</a>.</p>
+<p>To start in a language for one run, without saving it, use <code>anicraft --lang &lt;code&gt;</code> (for example
+<code>--lang de</code>), or <code>--lang auto</code> for the system language.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="opening-animate-files.html">Previous: Opening Animate files</a><a rel="next" href="plugins.html">Next: Plug-ins</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

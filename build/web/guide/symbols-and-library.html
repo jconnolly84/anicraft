@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbols and the Library · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html" aria-current="page">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="symbols-and-the-library">Symbols and the Library</h1>
+<p>Symbols are reusable pieces of artwork with timelines of their own. You draw something once,
+keep it in the Library and place it as many times as you like. Change the symbol and every
+copy changes with it. This chapter covers the three kinds of symbol, editing them, setting up
+their instances, and organising the Library.</p>
+<p>Shortcuts are written the Windows and Linux way. On macOS, use ⌘ (Command) for Ctrl and ⌥
+(Option) for Alt: <strong>Ctrl+E</strong> is <strong>⌘E</strong>.</p>
+<h2 id="symbols-and-instances">Symbols and instances</h2>
+<p>A <strong>symbol</strong> lives in the Library. Each copy of it on the stage is an <strong>instance</strong>. Instances
+share the symbol's artwork, but each one has its own position, size, rotation, colour effect
+and, for movie clips and buttons, its own name, filters and blend mode.</p>
+<p>Symbols are also what you animate with classic and motion tweens, and what you join with the
+Bone tool.</p>
+<h3 id="the-three-kinds">The three kinds</h3>
+<table><thead><tr><th>Kind</th><th>How it plays</th><th>Good for</th></tr></thead><tbody>
+<tr><td><strong>Graphic</strong></td><td>Its timeline keeps step with the timeline it's placed on. Frame 5 of the scene shows frame 5 of the graphic.</td><td>Animation you want to scrub and time exactly: walk cycles, lip sync, background loops.</td></tr>
+<tr><td><strong>Movie clip</strong></td><td>Plays its own timeline on a loop from the moment it appears, whatever the parent timeline does.</td><td>Independent animation, and anything with filters, blend modes or an instance name for scripts.</td></tr>
+<tr><td><strong>Button</strong></td><td>Shows its <strong>Up</strong> frame, and its <strong>Over</strong>, <strong>Down</strong> and <strong>Hit</strong> frames as the pointer moves over and presses it in Test Movie and HTML export.</td><td>Clickable buttons.</td></tr>
+</tbody></table>
+<p>You can change a symbol's kind at any time: select an instance and change <strong>Type</strong> in
+Properties, or change <strong>Type</strong> in the Library's item properties.</p>
+<h2 id="making-a-symbol">Making a symbol</h2>
+<p>To turn artwork into a symbol:</p>
+<ol>
+<li>Select the artwork. It can be on several layers.</li>
+<li>Choose <strong>Modify › Convert to Symbol…</strong> (<strong>F8</strong>), or click <strong>Convert to Symbol</strong> at the
+bottom of Properties.</li>
+<li>Type a <strong>Name</strong>, choose a <strong>Type</strong> (Movie clip, Button or Graphic), and choose the Library
+<strong>Folder</strong> it goes into. The first time, the type is Movie clip, as in Animate; after that
+the dialog offers the type and folder you chose last.</li>
+<li>Press <strong>OK</strong>.</li>
+</ol>
+<p>The artwork is replaced by an instance of the new symbol. If you selected artwork on several
+layers, the symbol keeps those layers inside it, and the instance goes on the topmost one.
+Names are unique within a folder: if the name is taken, the dialog shows the name the symbol
+will get instead. The next time, the dialog offers the type and folder you used last.</p>
+<p>You can also make symbols by importing (see <a href="#importing-into-the-library">Importing into the Library</a>).</p>
+<h2 id="editing-a-symbol-in-place">Editing a symbol in place</h2>
+<p>To edit a symbol, open it in place:</p>
+<ul>
+<li><strong>double-click</strong> an instance on the stage,</li>
+<li>select an instance and choose <strong>Edit › Edit Symbols</strong> (<strong>Ctrl+E</strong>), or</li>
+<li>double-click the symbol in the Library, or right-click it and choose <strong>Edit Symbol</strong>.</li>
+</ul>
+<p>The rest of the stage dims, and the timeline shows the symbol's own layers and frames. The
+edit bar above the stage shows where you are, for example <code>Scene 1 › Ball</code>. Every tool works
+inside the symbol just as it does on the stage, including merge drawing, onion skin and Edit
+Multiple Frames.</p>
+<p>To go back, click the scene name in the edit bar, press <strong>Ctrl+E</strong> again, double-click an
+empty part of the stage, or choose <strong>Edit › Edit Document</strong>. If you've opened a symbol inside
+another symbol, click any name in the edit bar to go back to that level.</p>
+<p>Undo takes you back to the symbol where a change was made. A rotated instance opens upright
+for editing.</p>
+<h3 id="buttons">Buttons</h3>
+<p>When you edit a button, the timeline names its first four frames <strong>Up</strong>, <strong>Over</strong>, <strong>Down</strong>
+and <strong>Hit</strong>. To make a working button:</p>
+<ol>
+<li>Convert your artwork to a symbol with the <strong>Button</strong> type.</li>
+<li>Double-click the instance to edit it.</li>
+<li>Add a keyframe (<strong>F6</strong>) on the Over, Down and Hit frames, and change the artwork on each.
+The Hit frame is never seen. It's the area that answers the pointer, and the stage draws
+it translucent over the other frames while you edit.</li>
+<li>Go back to the scene and choose <strong>Control › Test Movie</strong> (<strong>Ctrl+Enter</strong>) to try it.
+Test Movie's <strong>Show hit areas</strong> checkbox shows where each button answers.</li>
+</ol>
+<p>To make the button do something when clicked, see <a href="interactivity.html">Interactivity</a>.</p>
+<h2 id="instance-properties">Instance properties</h2>
+<p>Select an instance and Properties shows its settings. The title says what it is, such as
+"Graphic: Ball", with its instance name if it has one.</p>
+<ul>
+<li><strong>Instance</strong> (movie clips and buttons): the name scripts and actions use to reach it.
+Use letters, digits and <code>_</code>. <strong>Actions…</strong> next to <strong>Events</strong> edits what it does when
+clicked (see <a href="interactivity.html">Interactivity</a>).</li>
+<li><strong>Position</strong>, <strong>Scale</strong> and <strong>Rotation</strong>.</li>
+<li><strong>Colour effect</strong>: None, Brightness, Tint, Advanced or Alpha (see
+<a href="drawing.html#colour-effects">Drawing</a>).</li>
+<li><strong>Filters</strong> and <strong>Blending</strong> (movie clips and buttons; see
+<a href="drawing.html#filters-and-blend-modes">Drawing</a>).</li>
+<li><strong>Type</strong>: Graphic, Movie clip or Button. This changes the symbol itself, so every instance
+of it changes too.</li>
+<li><strong>Symbol</strong>: which symbol it shows. <strong>Swap…</strong> picks another symbol for this instance (see
+below).</li>
+<li><strong>Scaling</strong>: the symbol's 9-slice guides (see <a href="#9-slice-scaling">9-slice scaling</a>).</li>
+<li><strong>Looping</strong> and <strong>First frame</strong> (graphics only): <strong>Loop</strong>, <strong>Play once</strong> or <strong>Single
+frame</strong>, and which of the symbol's frames to start on. Use Single frame to hold one pose,
+such as one mouth shape from a lip-sync chart.</li>
+</ul>
+<p>With several instances selected, any row where they differ says <strong>mixed</strong>. Changing it sets
+all of them.</p>
+<h3 id="swapping-a-symbol">Swapping a symbol</h3>
+<p>To show a different symbol in an instance's place, select the instance and click <strong>Swap…</strong>
+next to <strong>Symbol</strong> in Properties, then pick the new symbol. The instance keeps its position,
+transform, colour effect, blending, filters, looping and instance name. Swap several selected
+instances at once the same way.</p>
+<p>For a placed bitmap, <strong>Swap…</strong> next to <strong>Bitmap</strong> does the same: the bitmap keeps its position
+and transform and takes on the new image's size. A shape filled with a bitmap keeps its
+outline.</p>
+<h2 id="the-library-panel">The Library panel</h2>
+<p>The Library lists everything your document can reuse: symbols, bitmaps (imported images)
+and sounds. It shares its space in the right-hand dock with the Movie Explorer. Choose
+<strong>Window › Library</strong> to bring it to the front.</p>
+<p><img src="images/library.png" alt="The Library panel with folders of symbols, bitmaps and sounds, and a preview of the selected item" /></p>
+<p>Each row shows the item's name, what it is (a symbol's kind and length, a bitmap's size, a
+sound's length) and a <strong>Uses</strong> count: how many places in the movie use it.</p>
+<p>Select an item to see a <strong>preview</strong> under the list: a symbol's first frame, the bitmap, or a
+sound's waveform with a play button. Below the preview are the item's properties:</p>
+<ul>
+<li>for a <strong>symbol</strong>: its <strong>Type</strong>, the <strong>Enable guides for 9-slice scaling</strong> setting, and, in
+documents that use scripts, its linkage <strong>Class</strong>;</li>
+<li>for a <strong>bitmap</strong>: <strong>Allow smoothing</strong>. Turn it off to keep hard pixel edges when the image
+is scaled or turned, for pixel art;</li>
+<li>for a <strong>sound</strong>: whether it's mono or stereo.</li>
+</ul>
+<h3 id="placing-items">Placing items</h3>
+<ul>
+<li><strong>Drag</strong> items from the Library onto the stage. Symbols and bitmaps land where you drop
+them, on the active layer at the playhead. A sound goes onto that layer's keyframe. You can
+drag several items at once, and it's one undo step.</li>
+<li>Or select an item and press <strong>Enter</strong>, click <strong>Place on stage</strong>, or right-click it and
+choose <strong>Place on Stage</strong>. It goes in the centre of the view, on the active layer. For a
+sound, the button is <strong>Place on timeline</strong>.</li>
+</ul>
+<p>Both work inside a symbol you're editing too.</p>
+<h3 id="folders">Folders</h3>
+<ul>
+<li>To make a folder, click the folder icon under the list, or right-click and choose <strong>New
+Folder</strong>. Folders can go inside folders.</li>
+<li>To move items into a folder, drag them onto it. Drag them onto another item to join that
+item's folder, or below the list to put them at the top level. Right-click › <strong>Move to</strong>
+does the same.</li>
+<li><strong>Expand All Folders</strong> and <strong>Collapse All Folders</strong> are in the <strong>More</strong> menu.</li>
+</ul>
+<p>Deleting a folder that holds items asks first, and its items go with it.</p>
+<h3 id="renaming-duplicating-and-deleting">Renaming, duplicating and deleting</h3>
+<ul>
+<li><strong>Rename</strong>: press <strong>F2</strong>, double-click the name, or right-click › <strong>Rename</strong>. <strong>Enter</strong>
+keeps the new name and <strong>Esc</strong> cancels. Names must be unique within a folder (capitals
+aside).</li>
+<li><strong>Duplicate Symbol</strong> (right-click): makes a copy called, for example, "Ball copy" in the
+same folder, ready to rename and change.</li>
+<li><strong>Delete</strong> (right-click, the delete button, or <strong>Delete</strong>): removes the selected items and
+folders. If the movie uses an item, AniCraft asks first, and its instances go with it.
+Undo brings everything back.</li>
+</ul>
+<h3 id="sorting-and-searching">Sorting and searching</h3>
+<p>Use <strong>Sort</strong> to order the list by name, type, use count or date added. Click it again to
+switch between ascending and descending. Type in <strong>Search</strong> to find items by name; folders
+that hold a match open to show it.</p>
+<h3 id="cleaning-up-unused-items">Cleaning up unused items</h3>
+<p>An item is unused when nothing in any scene reaches it, directly or through other symbols.
+Symbols with a linkage class count as used. In the <strong>More</strong> menu:</p>
+<ul>
+<li><strong>Select Unused Items</strong> selects them all, so you can check them.</li>
+<li><strong>Delete Unused Items…</strong> removes them in one go, after asking. One pass clears a whole
+unused branch, such as a symbol and the symbols only it used.</li>
+</ul>
+<h2 id="copying-between-documents">Copying between documents</h2>
+<p>To use a symbol in another document, copy an instance of it and paste it there:</p>
+<ol>
+<li>Select the artwork on the stage and choose <strong>Edit › Copy</strong> (<strong>Ctrl+C</strong>).</li>
+<li>Click the other document's tab (see <a href="workspace.html#document-tabs">Document tabs</a>).</li>
+<li>Choose <strong>Edit › Paste</strong> (<strong>Ctrl+V</strong>).</li>
+</ol>
+<p>Everything the artwork uses comes along into the other document's Library: its symbols, the
+symbols inside them, images that fill its shapes, and sounds on the symbols' frames. Copied
+frames (<strong>Copy Frames</strong> and <strong>Paste Frames</strong>) bring their Library items in the same way.</p>
+<ul>
+<li>If the other Library already has an item with the same name, the one that comes is renamed:
+"Ball" becomes "Ball 2". Your own "Ball" is left as it is.</li>
+<li>Paste the same symbol again and AniCraft uses the item it already brought, as long as
+neither copy has been changed since.</li>
+<li>An image or sound the other document already has, with the same name and contents, isn't
+added twice.</li>
+<li><strong>Undo</strong> takes away the pasted artwork and the Library items that came with it.</li>
+</ul>
+<h2 id="importing-into-the-library">Importing into the Library</h2>
+<p>To add files to the Library without putting them on the stage:</p>
+<ul>
+<li>choose <strong>File › Import › Import to Library…</strong>, or</li>
+<li>drag files from your desktop onto the Library. They go into the folder under the pointer.</li>
+</ul>
+<p>The Library takes:</p>
+<ul>
+<li><strong>images</strong>: PNG and JPEG;</li>
+<li><strong>sounds</strong>: WAV, Ogg Vorbis and MP3;</li>
+<li><strong>SVG drawings</strong>, which become one graphic symbol named after the file.</li>
+</ul>
+<p><strong>File › Import › Import to Stage…</strong> (<strong>Ctrl+R</strong>) adds the file to the Library and places it
+on the stage as well. Images and sounds are stored inside your <code>.anicraft</code> file, so the
+document stays complete if you move it. See <a href="images-and-sound.html">Images and sound</a> for more.</p>
+<h2 id="sounds-in-symbols">Sounds in symbols</h2>
+<p>Symbols can hold sounds on their own keyframes, just as the main timeline does:</p>
+<ul>
+<li>A <strong>graphic</strong>'s sounds play as the parent timeline shows those frames, following its
+looping and first frame.</li>
+<li>A <strong>movie clip</strong>'s sounds play on a loop from when the clip appears.</li>
+<li>A <strong>button</strong>'s sounds play on its states: a sound on the <strong>Over</strong> frame plays when the
+pointer goes over the button, and one on the <strong>Down</strong> frame when it's pressed.</li>
+</ul>
+<p>Volumes multiply down through nested symbols. Sounds inside symbols play in playback, in Test
+Movie and in exports, but button sounds stay out of the soundtrack in audio and video exports.
+See <a href="images-and-sound.html">Images and sound</a> for sync, looping and effects.</p>
+<h2 id="9-slice-scaling">9-slice scaling</h2>
+<p>9-slice scaling lets you resize a button or a panel without stretching its rounded corners.
+Four guides divide the symbol into nine parts. When an instance is scaled, the corners stay
+as drawn, the edges stretch in one direction, and the centre stretches both ways. Strokes keep
+their width.</p>
+<p>To set it up:</p>
+<ol>
+<li>Select the symbol in the Library, or an instance of it on the stage.</li>
+<li>Tick <strong>Enable guides for 9-slice scaling</strong> in the Library's item properties, or under
+<strong>Scaling</strong> in Properties.</li>
+<li>Open the symbol for editing (double-click an instance). The four guides show as dashed
+lines across the stage. Drag them with the Selection tool, or type their positions in
+Properties (<strong>Guides x</strong> and <strong>Guides y</strong>).</li>
+</ol>
+<p>Rotation and skew are applied after the 9-slice scaling. Symbols, text and bitmaps nested
+inside scale normally, as in Animate. If an instance is too small for its corners, they
+shrink together in proportion. If you turn the guides off, AniCraft remembers where they were.</p>
+<p>The HTML canvas export doesn't do 9-slice scaling yet. It scales such instances as a whole,
+and its report says so.</p>
+<h2 id="data-tables">Data tables</h2>
+<p>The Library also keeps <strong>data tables</strong>: numbers imported from a CSV, TSV or JSON file that can
+drive an instance's position, size, rotation, opacity or the frame it shows. See
+<a href="data-driven-animation.html">Data-driven animation</a>.</p>
+<h2 id="not-there-yet">Not there yet</h2>
+<ul>
+<li>Shared libraries, and dragging items out of another open document's Library (copy and paste
+an instance instead: see <a href="#copying-between-documents">Copying between documents</a>).</li>
+<li>A choice to replace your item instead of renaming the one that comes, when names clash.</li>
+<li>Linkage on bitmaps and sounds, and bitmap compression settings.</li>
+<li>Swapping a bitmap everywhere it's used, from the Library.</li>
+<li>A picture of the item while you drag it from the Library.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="drawing.html">Previous: Drawing</a><a rel="next" href="timeline.html">Next: The timeline</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

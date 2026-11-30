@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data-driven animation · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html" aria-current="page">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="data-driven-animation">Data-driven animation</h1>
+<p>Numbers can animate for you. Keep a table of them in your document, let a column drive a
+property of an instance, and the animation follows the data: a bar chart that grows month by
+month, a marker that moves with a measured level, an outline that changes with a record. When
+the numbers are revised, import the file again and every frame follows, with no keyframes to
+redo.</p>
+<p><img src="images/data-chart.png" alt="A bar chart: each bar&#39;s height follows a column of a table, with the binding in Properties" /></p>
+<h2 id="importing-a-table">Importing a table</h2>
+<p><strong>File › Import › Import Data Table…</strong> reads a table of numbers into the Library from:</p>
+<ul>
+<li><strong>CSV</strong> or <strong>TSV</strong> text (comma, semicolon or tab separated), as spreadsheets export it. The
+first line names the columns. In semicolon and tab files a decimal comma is read (<code>3,5</code>).</li>
+<li><strong>JSON</strong>: a list of records (<code>[{"age": 100, "pinus": 12}, …]</code>), a list of rows with the names
+first (<code>[["age", "pinus"], [100, 12], …]</code>), or columns by name (<code>{"age": [100, …], "pinus": [12, …]}</code>).</li>
+</ul>
+<p>A table keeps numbers. A cell that isn't a number (an empty cell, <code>n/a</code>) becomes a <strong>gap</strong>, and
+a column with no numbers at all, such as sample names, is left out; the status bar tells you
+which. A table holds up to 100,000 rows, 256 columns and a million cells, and a file up to
+32 MB is read.</p>
+<p>The table appears in the <strong>Library</strong> with a small grid icon, like a symbol or a sound. The
+Library shows its first rows; <strong>View Table</strong> (or a double-click) opens every row and column.</p>
+<p><img src="images/data-table.png" alt="The table viewer: every row and column of a table, with its key column and Import Again" /></p>
+<h3 id="a-row-per-frame-or-a-row-per-time">A row per frame, or a row per time</h3>
+<p>How rows are looked up is the table's <strong>Key</strong>:</p>
+<ul>
+<li><strong>Row number</strong> (the default): rows are counted from the top. Bind a column over as many
+frames as the table has rows and each frame shows one row.</li>
+<li><strong>A column</strong>, such as an age, a depth or a time in seconds: rows are looked up by that
+column's value, and the table sorts itself by it. Choose this when your rows aren't evenly
+spaced.</li>
+</ul>
+<p>Set it in the Library, under the table's preview, or in the viewer.</p>
+<h3 id="when-the-data-changes">When the data changes</h3>
+<p>Select the table and choose <strong>Import Again…</strong>, then pick the file (the same one, revised, or
+another). The table's values are replaced and everything bound to it follows at once. Bindings
+find their columns by name, so the columns may come in another order. If a column a binding
+reads is gone, that binding rests (its instance stays as you placed it) and the status bar names
+the column.</p>
+<h2 id="binding-a-column-to-an-instance">Binding a column to an instance</h2>
+<p>Data drives <strong>symbol instances</strong>. To bind one:</p>
+<ol>
+<li>Select the instance on the stage (convert artwork with <strong>Modify › Convert to Symbol</strong> first).</li>
+<li>Choose <strong>Modify › Data › Bind to Data…</strong>, or <strong>Bind to Data</strong> in the <strong>Data</strong> section of
+Properties, and pick the property there.</li>
+<li>In Properties, under <strong>Data</strong>, choose the <strong>Table</strong> and the <strong>Column</strong>.</li>
+</ol>
+<p>The stage shows the result as you change it. You can bind each of these once per instance:</p>
+<table><thead><tr><th>Property</th><th>The column's number is</th></tr></thead><tbody>
+<tr><td><strong>X</strong>, <strong>Y</strong></td><td>the position in pixels</td></tr>
+<tr><td><strong>Scale X</strong>, <strong>Scale Y</strong></td><td>the size in percent (100 is the size you drew)</td></tr>
+<tr><td><strong>Rotation</strong></td><td>degrees, clockwise</td></tr>
+<tr><td><strong>Alpha</strong></td><td>opacity in percent</td></tr>
+<tr><td><strong>Frame shown</strong></td><td>which frame of a graphic symbol shows, counted from 0</td></tr>
+</tbody></table>
+<p>Under each binding:</p>
+<ul>
+<li><strong>Frames</strong>: the first frame of the span the table plays over, and how many frames it lasts.
+Before the span the instance shows the first frame's value and after it the last's, so a
+chart holds its last value when the data ends.</li>
+<li><strong>Rows</strong> (or <strong>Keys</strong>, for a table with a key column): what the first and the last frame of
+the span show. They start as the whole table; <strong>All</strong> goes back to that. Set the second
+before the first to play the table backwards, for ages that run from old to young.</li>
+<li><strong>Value</strong>: the column's number <strong>×</strong> a scale <strong>+</strong> an offset. Use them to turn your units into
+pixels or percent: a rainfall of 0 to 300 mm with × 0.5 is a bar 0 to 150 % tall.</li>
+<li><strong>Between</strong>: <strong>Linear</strong> moves straight from one row's value to the next; <strong>Step</strong> holds each
+row's value until the next row.</li>
+</ul>
+<p>The number beside the binding's name is what it gives at the playhead. A binding replaces the
+property; the rest still animates as usual, so an instance whose X is tweened and whose Y is
+bound moves along both.</p>
+<blockquote>
+<p><strong>A bar that grows from its foot.</strong> Scale and rotation turn about the instance's
+transformation point. With the Free Transform tool, drag the small circle to the bar's foot
+(or set <strong>Pivot</strong> in Properties), and a bound <strong>Scale Y</strong> grows the bar upwards.</p>
+</blockquote>
+<h3 id="a-shape-that-changes-with-the-data">A shape that changes with the data</h3>
+<p>Draw the states in a <strong>graphic</strong> symbol, one per frame, or a shape tween from one outline to
+another. Bind the instance's <strong>Frame shown</strong> to a column: the data picks which frame of the
+symbol shows. 0 is the symbol's first frame; use <strong>Value</strong> to turn your numbers into frames. With
+<strong>Step</strong> the outline holds through each regime; with <strong>Linear</strong> it changes smoothly.</p>
+<h2 id="baking-to-keyframes">Baking to keyframes</h2>
+<p><strong>Bake to Keyframes</strong> (in the Data section, or <strong>Modify › Data › Bake Data to Keyframes</strong>)
+writes what the bindings show as ordinary keyframes and removes the bindings. Every frame looks
+as it did. Bake when you want to adjust keys by hand, or before <strong>Lottie</strong> export, which writes
+keys rather than pictures. The other exports (PNG, GIF, video, HTML canvas, sprite sheets) show
+bindings as they are.</p>
+<p>Baking can't cut a motion tween (remove the tween first) or work on an armature layer or a
+locked layer; it tells you, and changes nothing.</p>
+<p><strong>Modify › Data › Remove Data Bindings</strong> takes the bindings off the selected instances without
+writing keys: each property is the instance's own again.</p>
+<h2 id="managing-tables">Managing tables</h2>
+<p>A table is a Library item: rename it, put it in a folder, or delete it there. Deleting a table
+also removes the bindings that read it; <strong>Edit › Undo</strong> brings both back. The <strong>Uses</strong> column
+counts the bindings that read each table, and <strong>Select Unused Items</strong> finds tables nothing
+reads.</p>
+<p>The numbers are saved inside your <code>.anicraft</code> file, so the document carries its data with it.
+The table remembers the name of the file it came from, never its folder.</p>
+<h2 id="from-scripts-and-ai-assistants">From scripts and AI assistants</h2>
+<p>Every step is a command, so a pipeline can build a chart without the window (see
+<a href="working-headless.html">Working headless</a>): <code>data.import_table</code> or <code>data.set_table</code> for the
+numbers, <code>data.bind</code> for each instance, <code>data.bake</code> for plain keys, and <code>data.list</code>, <code>data.get</code>
+and <code>data.bindings</code> to read them back. The <a href="reference/commands.html">command reference</a> lists
+their parameters. Plug-ins can use all of them except reading a file.</p>
+<h2 id="not-yet">Not yet</h2>
+<ul>
+<li>Copying, pasting or duplicating a bound instance doesn't copy its bindings.</li>
+<li>Cells can't be edited in the viewer yet (<code>data.set_cell</code> changes one from a script).</li>
+<li>Only symbol instances are bound, and only the properties above; captions driven by text
+columns are planned.</li>
+<li>Baking inside a motion tween.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="tweens.html">Tweens</a>: animate the properties data doesn't drive.</li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a>: graphic symbols and the transformation point.</li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a>: share the result.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="interactivity.html">Previous: Interactivity</a><a rel="next" href="exporting-and-publish.html">Next: Exporting and Publish</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

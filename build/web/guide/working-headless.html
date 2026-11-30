@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working headless · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html" aria-current="page">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="working-headless">Working headless</h1>
+<p>Everything you do in AniCraft is a named command, and the same commands run without a window.
+This chapter is for technical artists and pipeline TDs: rendering from the command line, batch
+jobs, scripting edits as JSON, and connecting AI assistants.</p>
+<p>On macOS, press ⌘ where this guide says Ctrl, and ⌥ where it says Alt.</p>
+<h2 id="the-command-line-tool">The command-line tool</h2>
+<p><code>anicraft-cli</code> comes with AniCraft:</p>
+<ul>
+<li><strong>Windows</strong>: <code>anicraft-cli.exe</code> sits next to <code>anicraft.exe</code> in the install folder. It isn't
+added to your <code>PATH</code>, so call it by its full path or add the folder yourself.</li>
+<li><strong>macOS</strong>: it is inside the app at <code>AniCraft.app/Contents/MacOS/anicraft-cli</code>, and also a
+separate download, <code>anicraft-cli-&lt;version&gt;-macos-universal.zip</code>, on the
+<a href="https://github.com/storytold/AniCraft/releases">releases page</a>.</li>
+<li><strong>Linux</strong>: the deb and rpm packages install it as <code>/usr/bin/anicraft-cli</code>; the tarball has it
+next to <code>anicraft</code>.</li>
+</ul>
+<p>Run it with <code>--help</code> to see every subcommand, and <code>&lt;subcommand&gt; --help</code> for one. <code>anicraft-cli --version</code> (or <code>-V</code>) prints the version, and so does <code>-V</code> after any subcommand. The Linux
+packages install a man page for each subcommand (<code>man anicraft-cli-render</code>) and completions for
+bash, zsh and fish.</p>
+<p>These rules hold everywhere:</p>
+<ul>
+<li>Subcommands that open a document accept a <code>.anicraft</code> file, an Animate <code>.fla</code> or <code>.xfl</code>
+file, an XFL folder, or <code>--sample</code> for the built-in sample animation. See
+<a href="#converting-animate-files">Converting Animate files</a> to save an import as <code>.anicraft</code>.</li>
+<li><strong>Frame flags on the command line are 1-based</strong>, as on the timeline: <code>--frame 1</code> is the first
+frame. Frame numbers inside JSON params are 0-based, as everywhere in the engine.</li>
+<li><strong>The exit code says what went wrong</strong>: 0 for success, 1 when a command ran and failed, 2 for
+a command line that is wrong, and 128 plus the signal number for a process ended by a signal
+(130 for Ctrl+C), as in the shell. Results go to standard output and <code>error: …</code> messages to
+standard error.</li>
+<li><strong>A command line that is wrong is an error before anything is opened or written</strong>, with exit
+code 2 and the subcommand's usage: a flag the subcommand doesn't take, a flag given twice, a
+value that isn't a number where one is needed, JSON that doesn't parse, or flags that
+conflict. A mistyped <code>--frmae 12</code> never renders frame 1 as if you had asked for it. A value
+that starts with <code>-</code> is written <code>--out=-image.png</code>.</li>
+<li><strong>Nothing is replaced by accident.</strong> An output that would replace the document it was made
+from is refused, and <code>run</code> and <code>exec</code> save onto the document they opened only with
+<code>--in-place</code>. See <a href="#replacing-files">Replacing files</a>.</li>
+<li><strong><code>--plugins &lt;folder&gt;</code></strong>, also read from the <code>ANICRAFT_PLUGINS</code> environment variable when the
+flag is not given (a blank variable counts as unset), loads WebAssembly plug-ins first. No
+other environment variable sets an option, and none can turn on a flag that overwrites.</li>
+</ul>
+<h3 id="rfc-0018">RFC-0018</h3>
+<p>The command-line tool follows
+<a href="https://github.com/storytold/craft-contrib/blob/main/rfcs/0018-cli-conventions.md">RFC-0018, command-line conventions</a>.
+Its help is the reference for every flag, as the rule asks; this page is the guide. What it
+does not meet yet:</p>
+<ul>
+<li><code>serve</code>, <code>mcp</code> and the control channel report an error to the assistant as text inside their
+protocol, not as a typed error.</li>
+<li>The ast-grep rules and the <code>AGENTS.md</code> line that asks agents to run them wait for the shared
+workflow in craft-common-actions.</li>
+<li>macOS and Windows have no man pages or completions (the RFC leaves them out).</li>
+</ul>
+<h2 id="rendering">Rendering</h2>
+<table><thead><tr><th>Subcommand</th><th>What it writes</th></tr></thead><tbody>
+<tr><td><code>info &lt;file&gt;</code></td><td>A JSON description of the document: stage, scenes, layers, keyframes, library.</td></tr>
+<tr><td><code>render &lt;file&gt; --out frame.png [--frame N] [--scale S]</code></td><td>One frame as a PNG.</td></tr>
+<tr><td><code>render-seq &lt;file&gt; --out-dir dir [--from A] [--to B] [--scale S]</code></td><td>A numbered PNG sequence.</td></tr>
+<tr><td><code>gif &lt;file&gt; --out anim.gif [--from A] [--to B] [--scale S] [--overwrite]</code></td><td>An animated GIF.</td></tr>
+<tr><td><code>apng &lt;file&gt; --out anim.png [...]</code></td><td>An animated PNG, full colour with real transparency.</td></tr>
+<tr><td><code>webp &lt;file&gt; --out anim.webp [...]</code></td><td>A lossless animated WebP.</td></tr>
+<tr><td><code>formats</code></td><td>A JSON list of available export formats and their IDs.</td></tr>
+<tr><td><code>export &lt;file&gt; --format ID --out PATH</code></td><td>A built-in or plug-in export, selected by format ID.</td></tr>
+<tr><td><code>new --out file.anicraft [--width W] [--height H] [--fps F]</code></td><td>A new, empty document.</td></tr>
+</tbody></table>
+<p><code>apng</code> and <code>webp</code> take the same range and scale flags as <code>gif</code>, plus <code>--loop forever</code> (the
+default) or <code>--loop N</code> for how many times it plays, and <code>--background</code> to draw the stage
+colour instead of transparency.</p>
+<p>Use the <code>id</code> from <code>formats</code> with <code>export --format</code>. To use an exporter plug-in, pass the
+same <code>--plugins &lt;folder&gt;</code> to both commands. For PNG and SVG, <code>export --frame N</code> selects a
+frame using the same 1-based numbering as <code>render</code>.</p>
+<p>Every frame is drawn by the same renderer the app uses for its exports, so what you render here
+matches File › Export exactly.</p>
+<pre><code class="language-sh">anicraft-cli render shot010.anicraft --frame 24 --out shot010_f24.png
+anicraft-cli render-seq shot010.anicraft --out-dir frames/shot010 --scale 0.5
+anicraft-cli gif --sample --out preview.gif --scale 0.5
+anicraft-cli webp shot010.anicraft --out loop.webp --loop 3
+anicraft-cli export --sample --format svg --frame 1 --out preview.svg
+</code></pre>
+<h3 id="replacing-files">Replacing files</h3>
+<p>Exports never overwrite a file silently. If the output already exists, the command fails and
+says so ("Replace existing file? f.png already exists…"). Pass <code>--overwrite</code> (<code>--overwrite yes</code>
+works too) to <code>gif</code>, <code>apng</code>, <code>webp</code> or <code>export</code> when you want to replace it. To replace a PNG,
+use <code>export</code> with the <code>png</code> format:</p>
+<pre><code class="language-sh">anicraft-cli export shot010.anicraft --format png --frame 24 --out f24.png --overwrite
+</code></pre>
+<p>An export never replaces the document it renders, and <code>--overwrite</code> doesn't change that.
+<code>run</code> and <code>exec</code> write a document with <code>--save</code>; saving onto the document they opened replaces
+it, so that needs <code>--in-place</code>:</p>
+<pre><code class="language-sh">anicraft-cli run shot010.anicraft title.json --save shot010.anicraft --in-place
+</code></pre>
+<h2 id="running-any-command">Running any command</h2>
+<p>Every menu item is a command with an id, and every command can be run from the command line.</p>
+<p><code>anicraft-cli commands</code> prints the whole registry as JSON: each command's <code>id</code>, <code>label</code>, <code>menu</code>,
+default <code>shortcut</code>, a short <code>params</code> description, and whether it changes the document. The same
+list, readable, is in <a href="reference/commands.html">the command reference</a>.</p>
+<p>The <code>menu</code> field tells you where the command lives in the app. <code>"File/Export"</code> is
+<strong>File › Export</strong>, <code>"Modify/Transform"</code> is <strong>Modify › Transform</strong>, and an empty menu means the
+command has no menu item (it is used by panels, tools or scripts). For example,
+<code>timeline.insert_keyframe</code> is <strong>Insert › Timeline › Keyframe</strong> (<strong>F6</strong>), and <code>file.export_html</code>
+is <strong>File › Export › Export HTML Canvas…</strong>.</p>
+<h3 id="one-command-exec">One command: exec</h3>
+<pre><code class="language-sh">anicraft-cli exec &lt;file|--sample&gt; &lt;command.id&gt; ['&lt;json-params&gt;'] [--save out.anicraft]
+</code></pre>
+<p>The result prints as JSON. Add <code>--save</code> to write the changed document.</p>
+<pre><code class="language-sh">anicraft-cli exec --sample draw.rect '{"x":10,"y":10,"w":80,"h":40}' --save box.anicraft
+anicraft-cli exec shot010.anicraft file.export_html '{"path":"web/shot010.html"}'
+anicraft-cli exec shot010.anicraft file.export_video '{"path":"shot010.mp4"}'
+</code></pre>
+<p>Video export streams frames to your own copy of ffmpeg. AniCraft looks for it in the <code>ffmpeg</code>
+param, then the <code>ANICRAFT_FFMPEG</code> environment variable, then your <code>PATH</code>.</p>
+<p>On Windows PowerShell, quoting JSON on the command line is awkward. Put the steps in a script
+file instead (next section).</p>
+<h3 id="several-commands-run">Several commands: run</h3>
+<p>A script is a JSON array of steps, each with a <code>cmd</code> and optional <code>params</code>:</p>
+<pre><code class="language-json">[
+  {"cmd": "layer.new", "params": {"name": "Title"}},
+  {"cmd": "draw.rect", "params": {"x": 40, "y": 40, "w": 400, "h": 120, "fill": "#dac604"}},
+  {"cmd": "timeline.insert_keyframe", "params": {"frame": 23}},
+  {"cmd": "file.export_gif", "params": {"path": "title.gif"}}
+]
+</code></pre>
+<pre><code class="language-sh">anicraft-cli run shot010.anicraft title.json --save shot010_titled.anicraft
+</code></pre>
+<p>Steps run in order. The first one that fails stops the run, and the error names the step. The
+results of all the steps print as a JSON array.</p>
+<h3 id="a-chart-from-numbers">A chart from numbers</h3>
+<p>Tables of numbers can drive instances (see <a href="data-driven-animation.html">Data-driven animation</a>).
+This script gives a document a table and lets one of its columns set the height of the selected
+bar, frame by frame:</p>
+<pre><code class="language-json">[
+  {"cmd": "data.set_table", "params": {"name": "Rainfall", "columns": [{"name": "Jan", "values": [40, 85, 120, 96]}]}},
+  {"cmd": "data.bind", "params": {"property": "scale_y", "table": "Rainfall", "column": "Jan", "frames": 24}}
+]
+</code></pre>
+<p><code>data.import_table</code> reads the numbers from a CSV, TSV or JSON file instead, and importing a
+table that is already there replaces its values and keeps what is bound to it.</p>
+<h3 id="publishing-a-document">Publishing a document</h3>
+<p>If a document has <strong>File › Publish Settings</strong> set up, one command writes every format it has
+switched on, to the output names saved in the document (relative to the document's folder):</p>
+<pre><code class="language-sh">anicraft-cli exec shot010.anicraft file.publish '{"confirm": true}'
+</code></pre>
+<p><code>confirm</code> lets it replace files left by an earlier publish. The result is the same report the
+app shows: what each format wrote, skipped or why it failed.</p>
+<h2 id="batch-jobs-for-pipelines">Batch jobs for pipelines</h2>
+<p>Because each call is a plain process with JSON in and out, AniCraft fits into any build system,
+render farm or shell loop. Exit status is 0 on success and 1 on any error, with the message on
+standard error, so a failed step stops your pipeline.</p>
+<p>Render every document in a folder to a half-size GIF:</p>
+<pre><code class="language-sh">for f in shots/*.anicraft; do
+  anicraft-cli gif "$f" --out "out/$(basename "$f" .anicraft).gif" --scale 0.5 --overwrite yes
+done
+</code></pre>
+<p>The same in PowerShell:</p>
+<pre><code class="language-powershell">Get-ChildItem shots\*.anicraft | ForEach-Object {
+  &amp; anicraft-cli gif $_.FullName --out "out\$($_.BaseName).gif" --scale 0.5 --overwrite yes
+}
+</code></pre>
+<p>Renders are deterministic: the same document and flags give the same pixels on every machine.</p>
+<h3 id="converting-animate-files">Converting Animate files</h3>
+<p>Pass a <code>.fla</code>, <code>.xfl</code> file or XFL folder directly to any subcommand that opens a document:</p>
+<pre><code class="language-sh">anicraft-cli info intro.fla
+</code></pre>
+<p>To save an import as <code>.anicraft</code> and print its import report, use <code>file.open</code> and <code>--save</code>:</p>
+<pre><code class="language-sh">anicraft-cli exec --sample file.open '{"path":"intro.fla"}' --save intro.anicraft
+</code></pre>
+<p>The result includes what was imported, kept or left out, as the app's import report does. See
+<a href="opening-animate-files.html">Opening Animate files</a> for what comes across.</p>
+<h3 id="plug-ins-on-the-command-line">Plug-ins on the command line</h3>
+<p>Headless runs load no plug-ins unless you ask, so a script gives the same result on every
+machine. Add <code>--plugins &lt;folder&gt;</code> to any subcommand (or set <code>ANICRAFT_PLUGINS</code>) to load the
+<code>.wasm</code> files in that folder first, then run them with <code>plugin.run</code>:</p>
+<pre><code class="language-sh">anicraft-cli exec --sample plugin.run '{"id":"org.anicraft.star-field","params":{"count":200}}' \
+    --plugins my-plugins --save stars.anicraft
+</code></pre>
+<p>See <a href="plugins.html">Plug-ins</a>.</p>
+<h2 id="a-live-session-serve">A live session: serve</h2>
+<p><code>anicraft-cli serve [file|--sample]</code> keeps one document open and reads one JSON request per
+line on standard input, answering one line each on standard output. Tools that drive AniCraft
+interactively (a game engine exporter, a custom panel in another app) use it.</p>
+<pre><code class="language-text">{"id": 1, "cmd": "timeline.insert_keyframe", "params": {"frame": 10}}
+{"id": 1, "ok": true, "result": {}, "revision": 7, "frame": 0}
+</code></pre>
+<p>The first line out is <code>{"ready": true, ...}</code>. A request with <code>"cmd": "commands"</code> returns the
+registry, a failed command answers <code>"ok": false</code> with an <code>error</code>, and <code>{"cmd": "quit"}</code> ends the
+session. Undo and redo are commands too (<code>edit.undo</code>, <code>edit.redo</code>).</p>
+<h2 id="destructive-commands-need-confirm">Destructive commands need "confirm"</h2>
+<p>In the app, actions that would lose work for good ask first: discarding unsaved changes,
+replacing a file, deleting an autosaved copy or an installed plug-in. Headless, there is nobody
+to ask, so those commands refuse until their params include <code>"confirm": true</code>:</p>
+<pre><code class="language-text">error: step 2: file.new: Discard unsaved changes? “Untitled” has changes that are not saved.
+They will be lost, and its undo history is cleared. (pass "confirm": true to proceed)
+</code></pre>
+<p>Add <code>"confirm": true</code> only when you mean it. Ordinary edits, such as deleting a layer, never need
+it: they can be undone with <code>edit.undo</code> in the same session.</p>
+<h2 id="ai-assistants-mcp">AI assistants (MCP)</h2>
+<p><code>anicraft-cli mcp</code> is a Model Context Protocol server. An AI assistant that supports MCP can
+then open a document, draw, animate, look at frames and export, through the same commands the
+app uses.</p>
+<p>You say which folders the assistant may use. <code>mcp</code> does not start without both:</p>
+<ul>
+<li><code>--automation-read-root &lt;folder&gt;</code>: its commands may read files inside this folder (open,
+import). Give it again for more folders.</li>
+<li><code>--automation-write-root &lt;folder&gt;</code>: its commands may save and export inside this folder.</li>
+</ul>
+<p>They can be the same folder, and each must already exist.</p>
+<pre><code class="language-sh">ROOTS="--automation-read-root /work/project --automation-write-root /work/project"
+anicraft-cli mcp $ROOTS                   # a new, empty document
+anicraft-cli mcp scene.anicraft $ROOTS    # open a document
+anicraft-cli mcp --sample $ROOTS          # the sample animation
+</code></pre>
+<p>To register it with Claude Code:</p>
+<pre><code class="language-sh">claude mcp add anicraft -- /path/to/anicraft-cli mcp \
+  --automation-read-root /work/project --automation-write-root /work/project
+</code></pre>
+<p>Most other clients take an entry like this (use the full path to <code>anicraft-cli</code>):</p>
+<pre><code class="language-json">{
+  "mcpServers": {
+    "anicraft": {
+      "command": "/path/to/anicraft-cli",
+      "args": ["mcp", "/work/project/scene.anicraft",
+               "--automation-read-root", "/work/project",
+               "--automation-write-root", "/work/project"]
+    }
+  }
+}
+</code></pre>
+<p>The assistant gets five tools:</p>
+<table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>anicraft_commands</code></td><td>Lists commands, optionally filtered by words such as <code>tween</code> or <code>export</code>.</td></tr>
+<tr><td><code>anicraft_run</code></td><td>Runs one command with its params.</td></tr>
+<tr><td><code>anicraft_run_script</code></td><td>Runs several commands in order, stopping at the first error.</td></tr>
+<tr><td><code>anicraft_document</code></td><td>Describes the document: stage, scenes, layers, keyframes, library, selection.</td></tr>
+<tr><td><code>anicraft_render</code></td><td>Returns a frame as a PNG picture, exactly as exported.</td></tr>
+</tbody></table>
+<p>Things to know:</p>
+<ul>
+<li>Every edit is checked and can be undone, as in the app.</li>
+<li>Commands that would lose work or replace a file still need <code>"confirm": true</code>. The server tells
+the assistant to check with you before confirming.</li>
+<li>The assistant's commands read files only inside the read root and write only inside the write
+root. Anything else is refused before a file is touched, with a message that names the root.
+The path is checked as the file it really is: <code>..</code>, shortcuts to other folders (symbolic
+links, junctions) and, on Windows, capital letters make no difference. Inside the roots the
+assistant has your permissions, so give it a project folder, not your home folder.</li>
+<li>The document you name when starting the server opens wherever it is. If it is outside the
+write root, the assistant can't save over it: it saves a copy inside the write root
+(<code>file.save_as</code>).</li>
+<li>The server works on its own copy of the document, not on the window you have open. Save from
+the assistant, then open the file in AniCraft. To have the assistant work in the window
+instead, see the next section.</li>
+</ul>
+<h3 id="an-assistant-in-the-window-you-have-open">An assistant in the window you have open</h3>
+<p>Start AniCraft with <code>anicraft --control 9878</code>, and give the assistant
+<code>anicraft-cli mcp --bridge 9878</code> (with the same two <code>--automation-…-root</code> flags) as its server
+instead. The same five
+tools then act on the document in front of you: each edit shows at once and undoes with
+<strong>Ctrl+Z</strong> like your own. While this is on, the status bar says <strong>Remote control on (port
+9878)</strong>.</p>
+<ul>
+<li>Only programs on this computer, running as you, can connect: the port is not open to the
+network, and each run has its own secret token, kept in the settings folder until AniCraft
+closes.</li>
+<li>An edit from the assistant waits while you are in the middle of a drag, so your undo steps
+and its own never mix.</li>
+<li>Commands that would lose work still need <code>"confirm": true</code>, as above.</li>
+<li>The two folders apply here too, to the assistant's commands only: your own work in the window
+is not limited.</li>
+<li>Without <code>--control</code> nothing listens: remote control is off unless you start AniCraft this way.</li>
+</ul>
+<p>The full details are in
+<a href="https://github.com/storytold/AniCraft/blob/main/docs/mcp.md">the MCP notes on GitHub</a>.</p>
+<h2 id="this-guide-as-a-web-page">This guide as a web page</h2>
+<p><code>anicraft-cli guide --out &lt;folder&gt;</code> writes this user guide as HTML pages into a folder, with its
+pictures, so you can read it offline or host it next to your studio's own documentation:</p>
+<pre><code class="language-sh">anicraft-cli guide --out docs/anicraft-guide
+</code></pre>
+<p><code>anicraft-cli guide search &lt;words&gt;</code> searches it from the terminal, with the same results, in the
+same order, as the search field in the guide's pages:</p>
+<pre><code class="language-sh">anicraft-cli guide search onion skin
+anicraft-cli guide search export gif --limit 3 --json
+</code></pre>
+<p>Each result gives the section's heading, its chapter, the page to open and a passage around the
+first match. See <a href="using-this-guide.html">Using this guide</a>.</p>
+<h2 id="performance-check">Performance check</h2>
+<p><code>anicraft-cli bench</code> builds a large generated document and times editing, undo, rendering,
+saving and autosave on your machine. Run it on a release build; <code>bench --check yes</code> compares the
+default scenario with AniCraft's published budgets and fails if one is missed.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="saved-commands.html">Previous: Saved commands</a><a rel="next" href="using-this-guide.html">Next: Using this guide</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

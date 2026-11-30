@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Animate files · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html" aria-current="page">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="opening-animate-files">Opening Animate files</h1>
+<p>AniCraft opens documents made in Adobe Animate, both <code>.fla</code> files and XFL folders, and brings
+across as much as it can as artwork you can keep editing. Anything it can't bring across yet is
+listed for you, never silently dropped.</p>
+<p>AniCraft is not made by or affiliated with Adobe; it reads these files from their public
+structure and from observation. On a Mac, read <strong>⌘</strong> wherever this chapter says <strong>Ctrl</strong> (so
+<strong>Ctrl+O</strong> is <strong>⌘O</strong>), and <strong>⌥</strong> for <strong>Alt</strong>.</p>
+<h2 id="opening-a-file">Opening a file</h2>
+<ol>
+<li>Choose <strong>File › Open…</strong> (<strong>Ctrl+O</strong>, <strong>⌘O</strong> on macOS).</li>
+<li>Pick a <code>.fla</code> file, or the <code>.xfl</code> file inside an XFL folder.</li>
+<li>AniCraft opens it as a new document named after the file, and the status bar says what came
+across and what didn't.</li>
+</ol>
+<p>Other ways in:</p>
+<ul>
+<li><strong>Drop</strong> a <code>.fla</code>, an <code>.xfl</code> file or an XFL folder onto AniCraft's window.</li>
+<li><strong>File › Open Recent</strong> reopens Animate files you opened before.</li>
+<li>On <strong>macOS</strong>, double-click a <code>.fla</code> or <code>.xfl</code> in Finder, drop it on AniCraft's Dock icon, or
+use Open With › AniCraft.</li>
+<li>On <strong>Windows</strong> and <strong>Linux</strong>, the installers list AniCraft under "Open with" for FLA and XFL
+files, without changing your default app.</li>
+</ul>
+<p>If the document you have open has unsaved changes, AniCraft asks first.</p>
+<p>In the web version, open the <code>.fla</code>: a browser can hand over files but not folders, so an XFL
+folder can't be opened there.</p>
+<h2 id="saving-your-animate-file-is-never-touched">Saving: your Animate file is never touched</h2>
+<p>An opened Animate file keeps its name on its tab and in the window title, marked
+<strong>Imported</strong>, but it has no AniCraft file yet. When you save, AniCraft asks for a new name,
+suggesting one beside the original (<code>walk.fla</code> suggests <code>walk.anicraft</code> in the same folder),
+and writes an <code>.anicraft</code> document, so the original <code>.fla</code> or XFL is never overwritten. The
+status bar reminds you: "Save to keep it as an AniCraft document." Once saved, the tab shows
+the <code>.anicraft</code> name. Hover over an imported tab to see which file it came from.</p>
+<p>AniCraft doesn't save back to <code>.fla</code> or XFL.</p>
+<h2 id="what-comes-across">What comes across</h2>
+<table><thead><tr><th>Area</th><th>What you get</th></tr></thead><tbody>
+<tr><td>Document</td><td>Stage size, frame rate and colour; every scene, in order</td></tr>
+<tr><td>Layers</td><td>Names, colours, visibility, lock, outline, height; guide, mask and folder layers, masks inside folders and symbols too</td></tr>
+<tr><td>Frames</td><td>Keyframes and their lengths, frame labels</td></tr>
+<tr><td>Tweens</td><td>Classic tweens with their ease (custom eases of any number of points exactly, and eases set per property: position, rotation, scale, colour, filters), shape tweens with shape hints, motion guides and Orient to path</td></tr>
+<tr><td>Drawing</td><td>Shapes as merged drawings, drawing objects and groups, rectangle and oval primitives, solid and gradient fills, strokes with caps, joins, miter limit, dashed and dotted styles</td></tr>
+<tr><td>Symbols</td><td>Graphics, movie clips and buttons with their own timelines, nested to any depth; Library folders; loop mode and first frame; 9-slice guides</td></tr>
+<tr><td>Instances</td><td>Position and transform, instance names, colour effects in every style (Brightness, Tint, Advanced, Alpha), blend modes, all seven filters</td></tr>
+<tr><td>Bitmaps</td><td>Library bitmaps, placed bitmaps and bitmap fills, with Allow Smoothing, when the image is stored as PNG or JPEG</td></tr>
+<tr><td>Sounds</td><td>Sounds stored as WAV, Ogg Vorbis or MP3, in their Library folders, with waveforms on the timeline; on the keyframes that use them (button states included) with their sync (Event, Start, Stop, Stream), repeat or loop, and effect: Left or Right Channel, the fades, or a custom envelope</td></tr>
+<tr><td>Videos</td><td>A video in the Screen Video format comes in as a still of its first frame, placed where the video was and sized to it; every other video is named in the report with its format and length (AniCraft doesn't play video)</td></tr>
+<tr><td>Text</td><td>Static text as editable text with its font, size, colour, bold and italic, alignment, spacing, width and wrapping; dynamic and input text as fields, with their names, boxes, borders and line types</td></tr>
+<tr><td>Scripts</td><td>Frame scripts in scenes and symbols, kept exactly as written, with symbol linkage classes and the document class</td></tr>
+</tbody></table>
+<p>Raw shapes open as raw shapes, joined into one drawing per keyframe as they were in Animate, so
+the Selection tool, Subselection and the Paint Bucket work on them straight away. Drawing
+objects and groups stay objects.</p>
+<h2 id="scripts">Scripts</h2>
+<p>Every frame script comes across as it was written, in the language the file's publish settings
+name (usually ActionScript 3.0). Open them in the Actions panel's Script view (<strong>F9</strong>).</p>
+<ul>
+<li>Scripts in the ActionScript 3.0 subset AniCraft runs (timeline control, buttons, variables,
+<code>if</code> and loops, functions, keyboard and enter-frame listeners, text fields) <strong>play in Test
+Movie</strong> and the HTML canvas export.</li>
+<li>The rest are <strong>kept, not run</strong>: they stay with your document, unchanged, and the Script view
+shows what keeps each one from running.</li>
+<li>Scripts attached to instances in older documents (<code>on (release) { … }</code>) are left out and
+reported.</li>
+</ul>
+<p>The status bar's report says how many scripts run and how many are only kept. See
+<a href="interactivity.html#frame-scripts-in-actionscript-30">Interactivity</a> for what the subset covers.</p>
+<h2 id="the-import-report">The import report</h2>
+<p>After opening, the status bar sums up the import: "Imported everything in the file", or
+"Imported." followed by what runs, what is kept, what isn't supported yet (with a count for
+each) and any fonts that are missing. Point at the status bar to read the whole report.</p>
+<p>Sounds and videos that don't come across are <strong>named</strong>, with the reason, for example
+"2 sounds in formats AniCraft can't decode (theme.aif: AIFF; voice.wav: WAV in IMA ADPCM)" or
+"1 videos AniCraft can't play (intro.flv: FLV, On2 VP6, 4.5 s)". The first few are shown, then
+how many more.</p>
+<h3 id="drawn-the-nearest-way-anicraft-can">Drawn the nearest way AniCraft can</h3>
+<p>These come across, but look a little different from Animate, and the report counts them:</p>
+<ul>
+<li>gradient and bitmap strokes (drawn in one colour);</li>
+<li>ragged, stipple and hatched strokes (drawn solid);</li>
+<li>strokes of a kind AniCraft doesn't know (drawn solid, with their weight and colour): a newer
+version's brush or line style comes across as a plain line, not as nothing;</li>
+<li>fills with a gap in their outline (closed straight across). If an area looks filled in that
+wasn't, this line says which import to look at;</li>
+<li>reverse loop modes (played forward) and extra spins on classic tweens (turned the shortest
+way);</li>
+<li>in text: justified text (drawn left-aligned), first-line indents, superscript and subscript,
+vertical text, text rendered as HTML, and lines that mix styles (drawn in their main style).
+A field whose lines use different styles becomes one text block per style, stacked as in
+Animate.</li>
+</ul>
+<h3 id="left-out-for-now">Left out, for now</h3>
+<ul>
+<li><strong>Motion tweens</strong> come across as keyframes, without their property curves or motion path.</li>
+<li><strong>Rare forms of Animate's own media storage.</strong> Animate often keeps a library image or sound
+only in its own data format. Lossless bitmaps and uncompressed 16-bit sounds in that format
+come across, like media kept as PNG, JPEG, WAV, Ogg or MP3. Forms not yet seen in real files
+(other pixel formats, uncompressed or JPEG-backed bitmaps, compressed or 8-bit sounds) are
+listed by name, with why, instead of guessed at. AniCraft opens up to 256 million pixels of
+images from one file, whatever their format; bitmaps beyond it are named in the report.</li>
+<li>Sounds in formats AniCraft doesn't decode (AIFF, compressed WAV such as ADPCM, FLAC, AAC);
+convert them to WAV, Ogg or MP3 and import them again (<strong>File › Import › Import to
+Library</strong>).</li>
+<li>Sound in and out points (the sounds play whole), and sound effect names AniCraft doesn't know
+(played without an effect).</li>
+<li><strong>Video playback.</strong> Videos other than Screen Video (Sorenson H.263, On2 VP6, H.264, linked
+MPEG-4 files) are named in the report, not shown; their instances are left out.</li>
+<li>Frame comments, and linkage classes on bitmaps and sounds.</li>
+<li><strong>Parts of a drawing AniCraft can't read</strong>: "outline parts AniCraft couldn't read" (the rest
+of that outline is drawn), fills of a kind AniCraft doesn't know, and lines or fills in a
+style their shape doesn't have. If lines are missing after opening a file, these counts say
+why; please include the report when you tell us.</li>
+<li>Camera layers and bone armatures don't come across as a camera or an armature.</li>
+<li><strong>Layer parenting</strong> doesn't come across: parented layers open as plain layers. Parent them
+again in the timeline's <a href="timeline.html#layer-parenting">parenting view</a>.</li>
+<li>Anything AniCraft doesn't recognise at all is counted as "other elements".</li>
+</ul>
+<h2 id="fonts">Fonts</h2>
+<p>Text is laid out with the fonts on your computer. If a font the document uses isn't there,
+AniCraft draws that text in a fallback font and names the missing fonts in the report, for
+example "Fonts not on this computer, drawn in Arial: Futura." Install the font and open the file
+again to see the text as designed.</p>
+<p>Once you save, the <code>.anicraft</code> document keeps the letter shapes, so it looks the same on
+computers without the font.</p>
+<h2 id="flash-8-to-cs4-files">Flash 8 to CS4 files</h2>
+<p>A <code>.fla</code> saved by <strong>Flash 8, CS3 or CS4</strong> uses an older, binary format. AniCraft opens it like
+any other Animate file, untitled, so saving asks for a new <code>.anicraft</code> name.</p>
+<ul>
+<li><strong>What comes across</strong>: scenes, layers and layer folders, keyframes and their timing, shapes
+with their curves, gradients and strokes (dashed and dotted ones with their pattern), groups,
+symbol instances (transform, loop mode, first frame, colour effect), classic and shape tweens
+with their eases and shape hints, static and dynamic text, bitmaps, sounds on frames, button
+names, Library folders, and the stage size and frame rate.</li>
+<li><strong>Frame scripts</strong> are kept exactly as written, but don't run in Test Movie.</li>
+<li><strong>Not yet</strong>: filters, movie clip component settings and bitmap fills are left out, and
+ragged, stipple and hatched strokes are drawn solid. An instance with filters also loses its blend mode and is
+drawn as Normal. The report names each of them.</li>
+</ul>
+<h2 id="old-damaged-and-unusual-files">Old, damaged and unusual files</h2>
+<ul>
+<li>A <code>.fla</code> saved by <strong>Flash MX 2004 or earlier</strong>, or by a version AniCraft doesn't read, can't
+be opened yet. AniCraft says so: open it in Animate (or Flash 8 to CS4) and save it again,
+then open that copy.</li>
+<li>A renamed <code>.fla</code> still opens; AniCraft recognises it by what is inside.</li>
+<li>Flash and Animate write most <code>.fla</code> files with a small slip in the archive's closing record
+(it overstates the size of the file list). AniCraft opens them as Animate does.</li>
+<li>Archives made by different zip tools open, large ones included: a zipped XFL folder (the
+document inside one top folder, with or without the <code>__MACOSX</code> folder macOS adds), and a
+self-extracting archive renamed to <code>.fla</code>. A zip holding several documents in their own
+folders says which ones it holds: unzip it and open the one you want.</li>
+<li>A <strong>damaged or suspicious</strong> file fails with one sentence that names the problem, and never
+crashes AniCraft. Nothing from it is ever unpacked onto your disk.</li>
+<li>When only <strong>part</strong> of a file is damaged (one bitmap, one sound or one library symbol), the rest
+opens and the report counts what was left out, such as "1 bitmaps whose files couldn't be
+read".</li>
+<li>A document that opens without a stage colour gets Animate's default, white.</li>
+<li>A document you double-click, or open with <strong>Open With</strong>, that can't be opened says why in the
+status bar.</li>
+</ul>
+<h2 id="tips">Tips</h2>
+<ul>
+<li><strong>Save straight away</strong> as an <code>.anicraft</code> document, then read the report while the original is
+still beside you to compare.</li>
+<li><strong>Install the fonts</strong> the document uses before opening it, so text lays out as designed.</li>
+<li><strong>Re-save in Animate as XFL</strong> when you can: an XFL folder keeps the original image and sound
+files, so more of them come across.</li>
+<li><strong>Try Test Movie</strong> (<strong>Ctrl+Enter</strong>) to see which scripts play; Output lists the ones that
+don't and why.</li>
+<li>Check motion tweens: they arrive as keyframes, so you may want to tween them again in
+AniCraft. See <a href="tweens.html">Tweens</a>.</li>
+<li>Coming from Animate in general? <a href="coming-from-animate.html">Coming from Animate</a> maps panels,
+tools and shortcuts.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="exporting-and-publish.html">Previous: Exporting and Publish</a><a rel="next" href="preferences-shortcuts-accessibility.html">Next: Preferences, shortcuts, accessibility and languages</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

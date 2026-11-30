@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images and sound · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html" aria-current="page">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="images-and-sound">Images and sound</h1>
+<p>This chapter covers bringing pictures, SVG drawings and sounds into AniCraft, and putting sound
+to work on the timeline: sync, loops, fades, volume and sounds inside symbols and buttons.</p>
+<p>On a Mac, read <strong>⌘</strong> wherever this chapter says <strong>Ctrl</strong>, and <strong>⌥</strong> for <strong>Alt</strong>.</p>
+<h2 id="what-anicraft-can-bring-in">What AniCraft can bring in</h2>
+<table><thead><tr><th>Kind</th><th>Files</th><th>Comes in as</th></tr></thead><tbody>
+<tr><td>Images</td><td>PNG, JPEG</td><td>A bitmap in the Library, placed on the stage as a bitmap</td></tr>
+<tr><td>Drawings</td><td>SVG</td><td>Editable shapes, groups, gradients, masks and text</td></tr>
+<tr><td>Sounds</td><td>WAV, Ogg Vorbis, MP3</td><td>A sound in the Library, played from a keyframe</td></tr>
+<tr><td>Video</td><td>MP4, MOV, WebM, MKV, AVI and whatever else your ffmpeg reads</td><td>Frames on a layer, or a reference layer to trace over</td></tr>
+</tbody></table>
+<p>Anything else is turned away with one line in the status bar that says what AniCraft takes.</p>
+<h2 id="importing-images">Importing images</h2>
+<h3 id="onto-the-stage">Onto the stage</h3>
+<ol>
+<li>Click the frame where the image should appear.</li>
+<li>Choose <strong>File › Import › Import to Stage…</strong> (<strong>Ctrl+R</strong>, <strong>⌘R</strong> on macOS) and pick a PNG
+or JPEG.</li>
+<li>The image arrives on a new layer named after the file, centred on the stage and selected.</li>
+</ol>
+<p>It goes into the Library at the same time. From here it is ordinary artwork: move, scale,
+rotate, fade, tween and mask it like anything else. It stays smooth at every size, on the stage
+and in every export.</p>
+<p>Images are stored inside your <code>.anicraft</code> document, so you can move the document to another
+computer without the original files. JPEGs are converted to PNG without losing quality, which
+can make the document larger than the JPEG was.</p>
+<h3 id="into-the-library-only">Into the Library only</h3>
+<p>Choose <strong>File › Import › Import to Library…</strong> to add an image without placing it. Then, in the
+Library:</p>
+<ul>
+<li>drag it onto the stage, where it lands under the pointer on the active layer at the playhead;</li>
+<li>or select it and press <strong>Place on Stage</strong> (or <strong>Enter</strong>, or right-click › Place on Stage) to
+put it at the centre of the view;</li>
+<li>or double-click it to add another copy centred on the stage.</li>
+</ul>
+<p>Every copy shares the one image, so placing it many times costs nothing extra.</p>
+<h3 id="smoothing">Smoothing</h3>
+<p>Select a bitmap in the Library to see its properties. Turn off <strong>Allow Smoothing</strong> for pixel
+art: the bitmap then keeps hard pixel edges on the stage, in renders, in SVG and in the HTML
+page.</p>
+<h3 id="swap-bitmap">Swap Bitmap</h3>
+<p>To show a different image in the same place, select the placed bitmap and use <strong>Swap…</strong> on the
+<strong>Bitmap</strong> row of <strong>Properties</strong>. Pick another bitmap from the list. A placed bitmap keeps its
+position and transform and takes the new image's size; a shape painted with a bitmap fill keeps
+its outline and shows the new image inside it. With several bitmaps selected, they all change.</p>
+<h3 id="trace-bitmap">Trace Bitmap</h3>
+<p>To turn a picture into shapes you can edit, select the placed bitmap and choose <strong>Modify ›
+Bitmap › Trace Bitmap…</strong>. Each area of colour becomes a filled shape in its place, as one undo
+step, and the shapes are selected. Pixels under half opacity stay empty.</p>
+<ul>
+<li><strong>Colour threshold</strong> (1 to 500, default 100): neighbouring pixels whose colours differ by less
+than this are one colour. Raise it for fewer, larger shapes.</li>
+<li><strong>Minimum area</strong> (1 to 1000 pixels, default 8): smaller areas join the neighbour they share the
+most edge with, which clears specks.</li>
+<li><strong>Curve fit</strong>: how closely the outlines follow the pixels, from <strong>Pixels</strong> (exactly along the
+pixel edges) through <strong>Very Tight</strong>, <strong>Tight</strong>, <strong>Normal</strong> and <strong>Smooth</strong> to <strong>Very Smooth</strong>.</li>
+<li><strong>Corner threshold</strong>: <strong>Many corners</strong> keeps more sharp turns, <strong>Few corners</strong> smooths more of
+them.</li>
+</ul>
+<p>The shapes are raw shapes made of lines and quadratic curves, and they fit together without gaps.
+Where raw shapes on the same layer touch them, they merge as any drawing does. A large photo at a
+low threshold makes a great many shapes; the trace stops at 20,000 and asks for a higher
+threshold or minimum area. A picture that is nearly all speckle (more than two million separate
+areas of colour) is refused the same way. A bitmap of up to 4096 × 4096 pixels can be traced; a
+large one can take a few seconds.</p>
+<h3 id="convert-to-bitmap">Convert to Bitmap</h3>
+<p><strong>Modify › Convert to Bitmap</strong> draws the selection, as it looks at the playhead, into a new
+bitmap in the Library (named <strong>Bitmap 1</strong>, <strong>Bitmap 2</strong>, …) and puts that bitmap where the
+selection was, on the topmost of its layers. The bitmap covers the selection's bounds on whole
+pixels, at one pixel per stage unit, up to 4096 × 4096 pixels. Undo brings the artwork back.</p>
+<h2 id="importing-svg-drawings">Importing SVG drawings</h2>
+<p>SVG files from illustration tools come in as artwork you can keep editing, not as a flat picture.</p>
+<ol>
+<li>Click the frame where the drawing should start.</li>
+<li>Choose <strong>File › Import › Import to Stage…</strong> (<strong>Ctrl+R</strong>) and pick the <code>.svg</code> file.</li>
+<li>The drawing arrives on a new layer named after the file, centred and selected, as one undo
+step.</li>
+</ol>
+<h3 id="what-comes-across">What comes across</h3>
+<ul>
+<li>Paths and basic shapes, with their fills and strokes, including stroke caps, joins, miter
+limits and dashes.</li>
+<li>Groups, reused parts (<code>use</code> and symbols), transforms and the drawing's view box.</li>
+<li>Inline and attribute styles, and opacity.</li>
+<li>Linear and radial gradients, with their spread (reflect, repeat), linear-RGB blending, focal
+point and transform.</li>
+<li><strong>Clip paths and masks.</strong> A drawing with clipping comes in as a layer folder named after the
+file. Each clipped group sits on a masked layer under a mask layer that holds the clip's shape,
+so you can move or reshape the mask afterwards. Clips that cut nothing, like the frame clip
+many design tools add, are dropped. Solid masks become ordinary (Shape) masks; faded, grey or
+gradient masks become <strong>soft masks</strong> (mask type Luminance, or Alpha when the SVG says so).</li>
+<li><strong>Text</strong> comes in as text you can edit, one block per positioned line, with its font, size,
+weight, italic, colour, letter spacing and alignment. Text on a path comes in as text on a
+path. Characters the SVG places one by one (moved, shifted or turned) come in as small blocks
+of their own where they are. Fonts that aren't on your computer fall
+back to the default, and the status bar names them.</li>
+</ul>
+<h3 id="what-doesnt-come-across-yet">What doesn't come across yet</h3>
+<p>AniCraft lists these in the status bar after the import, instead of guessing:</p>
+<ul>
+<li>images embedded in the SVG, filters, style sheets (inline styles are read) and pattern fills;</li>
+<li>gradient strokes (drawn in one colour).</li>
+</ul>
+<h3 id="an-svg-as-a-symbol">An SVG as a symbol</h3>
+<p><strong>File › Import › Import to Library…</strong> with an SVG makes one <strong>graphic symbol</strong>, named after
+the file, that holds the drawing's layers. Place it as often as you like; edit the symbol and
+every copy changes. See <a href="symbols-and-library.html">Symbols and the Library</a>.</p>
+<h2 id="dropping-files-from-your-desktop">Dropping files from your desktop</h2>
+<p>You can drag files straight from your file manager onto AniCraft's window. Each drop is one
+undo step, however many files it brings, and a highlight shows where they will land.</p>
+<table><thead><tr><th>Drop it on</th><th>What happens</th></tr></thead><tbody>
+<tr><td>The <strong>stage</strong></td><td>Drawings and images go onto the active layer at the playhead, centred where you let go. A sound goes onto the active layer's keyframe.</td></tr>
+<tr><td>A layer's <strong>frame</strong> in the timeline</td><td>A sound goes onto that keyframe. An image or drawing goes onto that layer at that frame, in a new keyframe if there isn't one.</td></tr>
+<tr><td>The <strong>Library</strong></td><td>The files go into the Library folder under the pointer. An SVG becomes a graphic symbol.</td></tr>
+</tbody></table>
+<p>A drawing whose clipping needs several layers can't sit on one layer, so dropped on the stage
+it arrives as a graphic symbol instead. Locked layers, folders and the camera layer say why
+they won't take a drop.</p>
+<p>On the desktop, AniCraft learns exactly where you dropped once you move the pointer again; if
+you don't, the drop lands in the middle of the view. Dropping <code>.anicraft</code>, <code>.fla</code> or <code>.xfl</code>
+files opens them instead (see <a href="opening-animate-files.html">Opening Animate files</a>).</p>
+<h2 id="importing-sounds">Importing sounds</h2>
+<p>AniCraft reads WAV, Ogg Vorbis and MP3 files.</p>
+<ul>
+<li><strong>File › Import › Import to Stage…</strong> (<strong>Ctrl+R</strong>) with a sound puts it on a new layer, named
+after the file, starting at the playhead. The layer's frames run as long as the sound, so you
+see its whole waveform.</li>
+<li><strong>File › Import › Import to Library…</strong> only adds it to the Library.</li>
+</ul>
+<p>Sounds are saved inside the document exactly as imported.</p>
+<p>In the Library, select a sound to see its waveform with a play button. Drag it onto the stage to
+put it on the active layer's keyframe, or use <strong>Place on Timeline</strong>. Deleting a sound that
+keyframes use asks first, and you can undo it.</p>
+<h2 id="importing-video">Importing video</h2>
+<p>Use video as reference: trace over film (rotoscoping), or keep footage under your drawing to
+match its timing.</p>
+<p>AniCraft reads video with <strong>ffmpeg</strong>, a free program you install yourself. AniCraft has no video
+decoder of its own, so nothing happens to your files that ffmpeg doesn't do. It is the same
+ffmpeg that <strong>Export Video</strong> uses. If it isn't installed, the Import Video window says so: get it
+from ffmpeg.org or your system's package manager so it is on your <code>PATH</code>, or set the environment
+variable <code>ANICRAFT_FFMPEG</code> to the full path of the <code>ffmpeg</code> program.</p>
+<ol>
+<li>Move the playhead to the frame where the video should start.</li>
+<li>Choose <strong>File › Import › Import Video…</strong> and pick the file.</li>
+<li>The window shows the video's size, length and frame rate. Choose how to bring it in:</li>
+</ol>
+<table><thead><tr><th>Import as</th><th>What you get</th><th>Use it when</th></tr></thead><tbody>
+<tr><td><strong>Frames in the document</strong></td><td>The frames become bitmaps on a new layer, one keyframe each, with the sound on a layer below</td><td>The clip is short and should be part of the movie</td></tr>
+<tr><td><strong>Reference layer for tracing</strong></td><td>A locked guide layer, right under the layer you are on, that shows the video beneath what you draw</td><td>You trace or time against footage that should not be exported</td></tr>
+</tbody></table>
+<ol start="4">
+<li>Press <strong>Import</strong> (or <strong>Add Reference Layer</strong>).</li>
+</ol>
+<p>For a long or large video the window starts on <strong>Reference layer</strong>, which costs nothing in the
+document.</p>
+<h3 id="frames-in-the-document">Frames in the document</h3>
+<p>Each frame of the video lands on its own keyframe at the document's frame rate. A 2-second clip
+in a 24 fps document gives 48 keyframes, whatever the video's own frame rate was.</p>
+<table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Start at</strong></td><td>Seconds into the video to begin at</td></tr>
+<tr><td><strong>Length</strong></td><td>Seconds of video to take; 0 takes it to the end</td></tr>
+<tr><td><strong>Frame step</strong></td><td>One picture every this many frames. <strong>2</strong> animates on twos: half the pictures, each held for two frames</td></tr>
+<tr><td><strong>Largest size</strong></td><td>The pictures' longest edge in pixels. A smaller video is never enlarged</td></tr>
+<tr><td><strong>Import the sound track</strong></td><td>The video's sound goes on a layer of its own as a stream sound, so it keeps time with the frames</td></tr>
+</tbody></table>
+<p>Under the options the window says what will come in, for example
+<code>48 pictures of 1280 × 720 from frame 1, about 169 MB in memory while you edit</code>. One import takes
+at most 2000 pictures or 1 GB of pictures. If the video is longer, the window tells you before
+you start that the rest will be left out. Raise the frame step, lower the size or shorten the
+length to fit more of it, or use a reference layer.</p>
+<p>While ffmpeg reads the frames a progress window shows how far it is. <strong>Cancel</strong> stops it and
+leaves the document exactly as it was. The whole import is one undo step.</p>
+<p>The pictures are kept in a Library folder named after the video. They are ordinary bitmaps: you
+can delete keyframes you don't need, swap a bitmap, or trace one into shapes on a layer above.</p>
+<h3 id="a-reference-layer-for-tracing">A reference layer for tracing</h3>
+<p>The video shows on the stage under your artwork and follows the playhead as you scrub and play.
+The layer goes right under the layer you are on (under its folder, if it is in one), so what you
+draw sits on the video and artwork further down, such as a background, stays behind it. Drag
+the layer up or down like any other. It is a <strong>guide layer</strong>, so it is never in the movie, in Test Movie or in any export. It is
+locked, so you can't draw on it by mistake. Draw on the layers above it.</p>
+<ul>
+<li><strong>Fade it</strong>: double-click the layer's icon to open <strong>Layer Properties</strong> and lower <strong>Opacity</strong>.</li>
+<li><strong>Hide it</strong>: click the layer's eye, as for any layer.</li>
+<li><strong>The file moved</strong>: the stage shows an outline where the video was and the status bar says
+the file is missing. Open <strong>Layer Properties</strong> and choose <strong>Relink…</strong> to pick it again.</li>
+<li><strong>Remove it</strong>: <strong>Remove Video</strong> in Layer Properties, or delete the layer.</li>
+</ul>
+<p>The video stays a file on your computer. The document remembers only where it is, so keep the
+file where it was, or relink it. Frames are read as you go and kept within 256 MB of memory;
+the first time you jump to a new place the picture arrives a moment later.</p>
+<h3 id="what-video-import-doesnt-do-yet">What video import doesn't do yet</h3>
+<ul>
+<li>Hearing the video's sound with a reference layer. Import the frames with sound, or import the
+sound file to its own layer.</li>
+<li>Moving, scaling or cropping the reference on the stage. It is centred at the video's own
+size, or fitted to the stage if it is larger.</li>
+<li>Transparent video. Frames come in opaque.</li>
+<li>Importing video in the web version, which can't run ffmpeg. Import the frames as PNG images
+instead.</li>
+</ul>
+<h2 id="sounds-on-keyframes">Sounds on keyframes</h2>
+<p>As in Animate, a sound belongs to a keyframe. Select the keyframe and open the <strong>Sound</strong> rows
+in <strong>Properties</strong>.</p>
+<ol>
+<li><strong>Sound</strong>: pick one from the Library, or <strong>None</strong> to take it off.</li>
+<li><strong>Sync</strong>: how it plays (see below).</li>
+<li><strong>Repeat</strong>: play it a set number of times in a row (<strong>Repeat</strong> with a count), or choose
+<strong>Loop</strong> to play it again and again.</li>
+<li><strong>Effect</strong>: a fade or pan (see below).</li>
+</ol>
+<p>Below the rows you see the sound's length, sample rate, channels and format.</p>
+<h3 id="sync">Sync</h3>
+<table><thead><tr><th>Sync</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Event</strong></td><td>Plays in full from this keyframe, independent of the timeline. Good for clicks and hits.</td></tr>
+<tr><td><strong>Start</strong></td><td>Like Event, but doesn't start again if the sound is already playing.</td></tr>
+<tr><td><strong>Stop</strong></td><td>Stops this sound.</td></tr>
+<tr><td><strong>Stream</strong></td><td>Tied to the frames: plays over this span and follows the playhead. Use it for dialogue and lip sync.</td></tr>
+</tbody></table>
+<p>A looping Event sound plays to the end of the movie; a looping Stream sound to the end of its
+span.</p>
+<h3 id="waveforms-on-the-timeline">Waveforms on the timeline</h3>
+<p>The timeline draws each sound's waveform over its frames, so you can line up keys with beats
+and syllables. The waveform follows the sound's effect, so a fade-out shows as a shrinking
+wave.</p>
+<h3 id="effects-and-the-envelope">Effects and the envelope</h3>
+<p>The <strong>Effect</strong> menu has Animate's presets: <strong>None</strong>, <strong>Left channel</strong>, <strong>Right channel</strong>,
+<strong>Fade left to right</strong>, <strong>Fade right to left</strong>, <strong>Fade in</strong> and <strong>Fade out</strong>. Each is shaped
+over the time the sound is actually heard.</p>
+<p>For your own volume curve, press <strong>Edit…</strong> next to Effect (or choose <strong>Custom</strong>). The <strong>Edit
+Envelope</strong> window shows each channel's waveform with its volume line:</p>
+<ol>
+<li>Click a channel to add a volume point (up to 16).</li>
+<li>Drag a point to move it, or right-click it to delete it.</li>
+<li>Or select a point and type its time and its left and right levels.</li>
+<li>Press <strong>Play</strong> to hear the sound with its envelope.</li>
+</ol>
+<p>Times can read in frames or seconds, and you can zoom in, out or fit the whole sound. Editing a
+preset turns it into <strong>Custom</strong>.</p>
+<h3 id="layer-volume-and-mute">Layer volume and mute</h3>
+<p>A layer that holds sounds has a <strong>Volume</strong> (0–100 %) and <strong>Mute</strong> in <strong>Properties</strong>, and a
+speaker toggle in its timeline row. Volume applies to the layer's sounds and to sounds inside
+the symbols on it. A muted layer is silent while you work and in every export, which is handy
+while you time other tracks.</p>
+<h2 id="convert-audio-to-keyframes">Convert Audio to Keyframes</h2>
+<p>A sound can animate for you. <strong>Convert Audio to Keyframes</strong> measures how loud the sound is on
+each frame and writes that onto a property of an object: a speaker that pulses with the beat, a
+logo that brightens on every hit, a jaw that drops when a character talks.</p>
+<p><img src="images/audio-to-keyframes.png" alt="Convert Audio to Keyframes: the star&#39;s scale follows a beat, previewed on the timeline" /></p>
+<ol>
+<li>
+<p>Put the sound on a layer and the object on another layer. <strong>Stream</strong> sync is best: the
+sound then stays on its frames. With Event or Start sync the dialog still works, and a line
+under <strong>Frames</strong> reminds you that the keys can drift from what is heard after a jump on the
+timeline.</p>
+</li>
+<li>
+<p>Choose <strong>Modify › Timeline › Convert Audio to Keyframes…</strong>, or select the sound's keyframe
+and press <strong>To Keyframes…</strong> in <strong>Properties</strong>.</p>
+</li>
+<li>
+<p>Pick the <strong>Layer</strong> that gets the keys (and the <strong>Object</strong>, when the layer holds several).</p>
+</li>
+<li>
+<p>Pick the <strong>Property</strong>, and its value <strong>In silence</strong> and <strong>At the loudest</strong>:</p>
+<table><thead><tr><th>Property</th><th>The values are</th></tr></thead><tbody>
+<tr><td><strong>Scale</strong>, <strong>Scale X</strong>, <strong>Scale Y</strong></td><td>percent of the object's own size (100 % is as it is)</td></tr>
+<tr><td><strong>Alpha</strong></td><td>opacity in percent</td></tr>
+<tr><td><strong>X offset</strong>, <strong>Y offset</strong></td><td>pixels from where the object is (negative Y is up)</td></tr>
+<tr><td><strong>Rotation</strong></td><td>degrees from how the object is turned</td></tr>
+<tr><td><strong>First frame</strong></td><td>a frame of a graphic symbol: louder shows a later frame, held as a single frame</td></tr>
+</tbody></table>
+</li>
+<li>
+<p>Shape the movement:</p>
+<ul>
+<li><strong>Threshold</strong> ignores everything quieter than this share of the loudest frame. Raise it
+so background noise doesn't make the object tremble, or so only the loud beats count.</li>
+<li><strong>Smoothing</strong> averages each frame with the frames either side. 0 follows every flick;
+higher values are calmer. The beat stays on its frame.</li>
+<li><strong>Channel</strong> (stereo sounds) measures the left side, the right side or both.</li>
+<li><strong>Key every</strong> 2 frames animates on twos, and so on.</li>
+</ul>
+</li>
+<li>
+<p>Choose what to <strong>Write</strong>: <strong>Keyframes</strong> on the layer, as if you had set each by hand, or a
+<strong>Motion tween curve</strong>, which keeps the span whole and shows in the Motion Editor (a motion
+tween is made for an object alone on its layer).</p>
+</li>
+<li>
+<p>Press <strong>OK</strong>. It is one undo step.</p>
+</li>
+</ol>
+<p>Everything is previewed while you change it. The graph shows the sound's loudness frame by
+frame, the threshold, the value the keys will follow (the white line) and a tick where each
+key lands; the stage and the timeline show the keys themselves. Click or drag in the graph to
+see another frame on the stage. Clear <strong>Preview</strong> to compare with the document as it was.</p>
+<p>Scale and rotation turn about the object's transformation point (the middle of a shape that
+has none). Keyframes that were already on the layer keep their place and take the value. After
+the sound ends, the layer carries on as it was. A layer shorter than the sound grows to its
+length.</p>
+<h2 id="auto-lip-sync">Auto lip-sync</h2>
+<p><strong>Auto Lip-Sync</strong> listens to speech and picks a mouth for every frame, as Animate's Lip Syncing
+does. It is a first pass: expect to fix some mouths by hand afterwards.</p>
+<p><img src="images/lip-sync.png" alt="A mouth lip-synced to speech: a keyframe on the Mouth layer wherever the mouth changes" /></p>
+<ol>
+<li>
+<p>Draw the mouths as the frames of a <strong>graphic symbol</strong>, one frame per mouth, and put an
+instance on its own layer. <strong>File › New from Template › Lip-sync mouth chart</strong> gives you a
+Mouth symbol with ten labelled frames to redraw.</p>
+</li>
+<li>
+<p>Put the dialogue on another layer, with <strong>Stream</strong> sync.</p>
+</li>
+<li>
+<p>Select the mouth and press <strong>Lip Sync…</strong> in <strong>Properties</strong> (beside Looping), or choose
+<strong>Modify › Timeline › Auto Lip-Sync…</strong>.</p>
+</li>
+<li>
+<p>Check the <strong>Mouths</strong>. AniCraft tells five mouth shapes apart and needs a frame of your
+symbol for each:</p>
+<table><thead><tr><th>Mouth</th><th>Sounds</th><th>Frame label it looks for</th></tr></thead><tbody>
+<tr><td><strong>Rest</strong></td><td>silence</td><td>Rest</td></tr>
+<tr><td><strong>Open</strong></td><td>ah, as in <em>father</em> and <em>cat</em></td><td>AI</td></tr>
+<tr><td><strong>Wide</strong></td><td>ee and e, and the hiss of s and t</td><td>E</td></tr>
+<tr><td><strong>Round</strong></td><td>oh, oo and w</td><td>O</td></tr>
+<tr><td><strong>Closed</strong></td><td>m, b, p and the short stops between syllables</td><td>MBP</td></tr>
+</tbody></table>
+<p>Frames are found by their labels (other common names such as <em>open</em>, <em>wide</em>, <em>round</em> and
+<em>closed</em> work too). Choose another frame for any mouth from its menu.</p>
+</li>
+<li>
+<p><strong>Silence below</strong> sets how quiet counts as silence. <strong>Hold each mouth</strong> is the fewest frames
+a mouth stays, so it doesn't flicker; closed lips are kept however short.</p>
+</li>
+<li>
+<p>Press <strong>OK</strong>. The Mouth layer gets a keyframe wherever the mouth changes, each showing one
+frame of the symbol (<strong>Single frame</strong>). It is one undo step.</p>
+</li>
+</ol>
+<p>The preview shows a row for each mouth with the frames it gets, under the sound's loudness.</p>
+<p>How it listens: no speech recognition and nothing sent anywhere. Each frame's sound is sorted
+by where its energy lies (low for <em>oo</em>, in the middle for <em>ah</em>, high for <em>ee</em> and <em>s</em>), which is
+what tells vowels apart. It cannot tell <em>f</em> from <em>s</em> or <em>l</em> from <em>d</em>, so the chart's other mouths
+(FV, L, WQ, U and the consonants) are yours to place. The same sound always gives the same
+keys.</p>
+<p>To fix a mouth afterwards, select its keyframe and change <strong>First frame</strong> in Properties, or
+move the keyframe on the timeline.</p>
+<h2 id="sounds-inside-symbols-and-buttons">Sounds inside symbols and buttons</h2>
+<p>Sounds placed on a symbol's own timeline play too:</p>
+<ul>
+<li>in a <strong>graphic</strong>, they play on the symbol's frames as the parent timeline shows them; looping
+and the first frame setting apply, and a stream reached part-way through is heard from there;</li>
+<li>in a <strong>movie clip</strong>, they play on the clip's own loop from when it appears;</li>
+<li>volumes multiply down through nested symbols.</li>
+</ul>
+<p><strong>Buttons</strong> can have sounds on their state frames. A sound on the <strong>Over</strong> frame plays when the
+pointer goes over the button, and one on <strong>Down</strong> when it is pressed. As in published Animate
+movies, the <strong>Up</strong> frame's sound plays when the pointer leaves, and the <strong>Hit</strong> frame's when you
+let go over it. Button sounds play in Test Movie and the HTML canvas page, and stay out of the
+soundtrack: audio and video exports don't include them. See
+<a href="interactivity.html#buttons">Interactivity</a>.</p>
+<h2 id="hearing-it-playback-and-scrubbing">Hearing it: playback and scrubbing</h2>
+<ul>
+<li>Press <strong>Enter</strong> (<strong>Control › Play</strong>) to play the movie with its sound. The playhead follows the
+sound being heard, so picture and sound stay together: if your computer can't draw every
+frame in time, frames are skipped rather than the picture falling behind.</li>
+<li><strong>Stream</strong> sounds pick up wherever the playhead jumps.</li>
+<li><strong>Event</strong> sounds play to their end: when Loop Playback goes round to frame 1, or the playhead
+stops on the last frame, they carry on. Press <strong>Enter</strong> again to stop all sound.</li>
+<li><strong>Drag the playhead</strong> to scrub: you hear a short slice of the stream sounds under it, which
+helps with lip sync. Turn it off with <strong>Control › Audio Scrubbing</strong>.</li>
+<li><strong>Test Movie</strong> (<strong>Ctrl+Enter</strong>) plays the sounds too, including those in movie clips, graphics
+and buttons.</li>
+</ul>
+<h3 id="volume-and-mute-while-you-work">Volume and mute while you work</h3>
+<p>The speaker and slider in the timeline's header set how loud you hear the movie; click the
+speaker (or choose <strong>Control › Mute Sounds</strong>) to silence it. They are yours, not the document's:
+they're kept in your preferences (<strong>Preferences › Sound</strong>) and never change an export. To make a
+layer quieter in the movie itself, use its volume in Properties.</p>
+<p>If there is no sound device, or it is unplugged while playing, playback carries on silently and
+the status bar says so; plug one in and press <strong>Enter</strong> again. A new default device (headphones
+plugged in) is followed on its own where the system allows.</p>
+<p>The web version plays sound through the browser (Web Audio); the browser lets it start on your
+first play.</p>
+<h2 id="getting-sound-out">Getting sound out</h2>
+<ul>
+<li><strong>File › Export › Export Audio…</strong> writes the soundtrack as a WAV file.</li>
+<li><strong>Export Video…</strong> includes the soundtrack.</li>
+<li>The HTML canvas page plays the sounds, with their envelopes and volumes.</li>
+</ul>
+<p>Lottie animations carry no sound. See <a href="exporting-and-publish.html">Exporting and Publish</a>.</p>
+<h2 id="not-yet">Not yet</h2>
+<ul>
+<li>Picking a colour from a bitmap's pixels with the Eyedropper.</li>
+<li>Panning beyond what the envelope does.</li>
+<li>Convert Audio to Keyframes on the camera or an armature layer, a filter's values, or with a
+classic tween between the keys; the sound's own effect (a fade) isn't counted in its
+loudness.</li>
+<li>Lip-sync that tells more mouths apart (F and V, L, the chart's other consonants), or reads a
+script; lip-syncing several sounds in one go.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="text.html">Previous: Text</a><a rel="next" href="interactivity.html">Next: Interactivity</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

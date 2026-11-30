@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html" aria-current="page">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="troubleshooting-and-faq">Troubleshooting and FAQ</h1>
+<p>When something doesn't work the way you expect, start here. The first half covers practical
+problems and their fixes; the second half answers the questions people ask most.</p>
+<p>On macOS, press ⌘ where this guide says Ctrl, and ⌥ where it says Alt.</p>
+<h2 id="the-window-wont-open-or-stays-blank">The window won't open, or stays blank</h2>
+<p>AniCraft draws its window with your graphics card through a modern graphics interface (Vulkan,
+Metal or DirectX 12). If that fails to start, which happens on some older cards, laptops with two
+graphics chips, virtual machines and Linux setups, AniCraft tries the next way by itself: on
+Windows, DirectX 12 on the built-in graphics chip, and then OpenGL everywhere. If a graphics
+driver crashes or hangs while AniCraft starts, start AniCraft again: it tries that way last,
+for the next five starts, then gives it one more chance (a driver update may have fixed it) and
+holds it back for longer if it fails again.</p>
+<p>If no way works, AniCraft says so in a message and names its <strong>start-up log</strong>, a text file that
+records each way it tried and why it failed. Please attach it to your bug report. It is
+<code>anicraft.log</code> in the <code>Logs</code> folder of the <a href="#where-settings-live">settings folder</a>, with the
+previous run's beside it as <code>anicraft.previous.log</code>.</p>
+<p>If the window opens but flickers, goes black for a moment or looks garbled, choose another way
+in <strong>Preferences › Stage › Window graphics</strong> (for example <strong>DirectX 12</strong> or <strong>OpenGL</strong> on
+Windows) and restart AniCraft. From a terminal, the same choice is:</p>
+<pre><code class="language-sh">anicraft --renderer gl        # or dx12, vulkan, metal
+</code></pre>
+<p>To make it stick without Preferences, set the environment variable <code>ANICRAFT_RENDERER</code> for your
+account. <code>--renderer wgpu</code> (or <code>ANICRAFT_RENDERER=wgpu</code>) goes back to the automatic choice.</p>
+<h2 id="the-stage-is-slow-flickers-or-looks-wrong">The stage is slow, flickers or looks wrong</h2>
+<p>The stage is drawn on the graphics card by default, and on the CPU whenever there is no card
+that can, or a frame needs something the card can't draw. The picture is meant to be identical
+either way.</p>
+<ol>
+<li>Open <strong>Preferences › Stage</strong> (<strong>Ctrl+U</strong>). The note under <strong>Renderer</strong> says which card is
+drawing, or why the CPU took over.</li>
+<li>Choose <strong>CPU (reference)</strong> to rule the graphics card out. If the problem goes away, please
+report it with the name of your card (see <a href="#reporting-a-bug">Reporting a bug</a>).</li>
+<li>If dragging feels heavy on a big scene, try <strong>Rendering › Background</strong>, which never makes the
+window wait. <strong>Auto</strong> is the best balance for most work.</li>
+</ol>
+<p>The same choices are in <strong>View › Stage Rendering</strong>. If the note says <code>ANICRAFT_STAGE_RENDERER</code>
+is set, that environment variable overrides Preferences; remove it to choose again.</p>
+<p>Exports always use the CPU renderer, so a stage problem never ends up in your files.</p>
+<h2 id="the-graphics-card-stopped-in-the-middle-of-my-work">The graphics card stopped in the middle of my work</h2>
+<p>Under heavy load (a game or a render running beside AniCraft, a very large scene) a graphics
+driver can stop answering or reset itself. AniCraft keeps going:</p>
+<ul>
+<li><strong>The stage</strong> switches to the CPU at once and the status bar says so. The picture is the same,
+only slower on big scenes. AniCraft tries the graphics card again after a few seconds, then
+after longer pauses (and sooner when you resize the window); the status bar says when it is
+back. After several failures in a row the CPU keeps the stage for the rest of the session.</li>
+<li><strong>A driver error</strong> the window survives is written to the log, your unsaved work is autosaved
+straight away, and the status bar says AniCraft carried on.</li>
+<li><strong>If the window itself loses the graphics card</strong>, AniCraft saves your work, closes the window
+and opens it again a safer way (on Windows, DirectX 12 on the built-in graphics chip, then
+OpenGL). The <strong>Recover unsaved work</strong> window offers your work back. The next three starts try
+that safer way first too, then the fastest way gets its chance again.</li>
+</ul>
+<p>If it keeps happening, update the graphics driver, or choose another way in <strong>Preferences ›
+Stage › Window graphics</strong>. The log (<code>anicraft.log</code>, in the <code>Logs</code> folder of the
+<a href="#where-settings-live">settings folder</a>) says what the driver reported; please attach it to a
+bug report.</p>
+<h2 id="fonts-look-different-or-are-missing">Fonts look different or are missing</h2>
+<ul>
+<li><strong>The interface font.</strong> AniCraft's builds normally include the Inter and JetBrains Mono
+typefaces. A build made without them uses simpler built-in fonts instead. Either way you can
+pick any installed font in <strong>Preferences › Appearance › Interface font</strong> and <strong>Data font</strong>.</li>
+<li><strong>Text in your animation.</strong> The Text tool offers the fonts installed on your computer, plus a
+built-in face. Text is stored in the document as outlines, so it looks the same on a computer
+that doesn't have the font; to change the wording or style there, install the font.</li>
+<li><strong>Animate files.</strong> When a document uses a font you don't have, AniCraft uses a close
+substitute and names the missing family in the import report. Install the font and open the
+file again. See <a href="opening-animate-files.html">Opening Animate files</a>.</li>
+<li><strong>In the web version</strong>, a page can't see your computer's fonts, so text uses the built-in
+faces.</li>
+</ul>
+<h2 id="no-sound-on-linux">No sound on Linux</h2>
+<p>AniCraft plays sound through ALSA, which PipeWire and PulseAudio reach through their ALSA
+plug-ins. If playback is silent or the status bar says "no sound output device":</p>
+<ol>
+<li>Make sure the ALSA library is installed (<code>libasound2</code>, called <code>alsa-lib</code> on Fedora and Arch).
+The deb and rpm packages ask for it.</li>
+<li>On PipeWire, install <code>pipewire-alsa</code>; on PulseAudio, its ALSA plug-in (often in
+<code>pulseaudio</code> or <code>alsa-plugins-pulseaudio</code>).</li>
+<li>Check that another program can play sound, then restart AniCraft.</li>
+</ol>
+<p>Sounds still import, show on the timeline and go into Export Audio and Export Video even when
+playback is silent. A message that "this build of AniCraft has no sound output" means it was
+built without sound playback; use a release build.</p>
+<h2 id="video-export-doesnt-work">Video export doesn't work</h2>
+<p><strong>File › Export › Export Video…</strong> hands the frames to ffmpeg, which you install yourself (AniCraft
+doesn't bundle a video encoder). Install ffmpeg so it is on your <code>PATH</code>, or set the environment
+variable <code>ANICRAFT_FFMPEG</code> to the full path of the <code>ffmpeg</code> program. The web version can't run
+ffmpeg at all: export an animated GIF, animated PNG or WebP, a PNG sequence or an HTML page
+instead. See <a href="exporting-and-publish.html">Exporting and publishing</a>.</p>
+<h2 id="importing-a-video-doesnt-work">Importing a video doesn't work</h2>
+<p><strong>File › Import › Import Video…</strong> reads video with ffmpeg, which you install yourself (AniCraft
+has no video decoder of its own). If the window says ffmpeg could not be started, install ffmpeg
+so it is on your <code>PATH</code>, or set the environment variable <code>ANICRAFT_FFMPEG</code> to the full path of
+the <code>ffmpeg</code> program, then import again. If it says the file has no video ffmpeg can read, the
+file is damaged or in a format your ffmpeg wasn't built with.</p>
+<p>A reference layer that shows only an outline has lost its file: open <strong>Layer Properties</strong> and
+choose <strong>Relink…</strong>. See <a href="images-and-sound.html#importing-video">Importing video</a>.</p>
+<h2 id="anicraft-closed-unexpectedly">AniCraft closed unexpectedly</h2>
+<p>Your unsaved work is probably safe. AniCraft keeps a recovery copy in the background (every
+minute or every 25 changes by default, see <strong>Preferences › Files › Autosave</strong>).</p>
+<ol>
+<li>Start AniCraft again. The <strong>Recover unsaved work</strong> window lists what was left behind.</li>
+<li><strong>Restore</strong> opens a copy as unsaved work. Save puts it back where it was (if the file was saved
+after the copy, AniCraft asks for a new name instead, so nothing is overwritten).</li>
+<li><strong>Discard…</strong> deletes a copy for good, after a second click.</li>
+<li><strong>Later</strong> keeps the copies. <strong>File › Recover Autosaved Documents…</strong> brings the window back.</li>
+</ol>
+<p>Recovery copies never replace your own files, and they go away when you save or close normally.
+If the status bar ever says "Autosave failed", save your work by hand; AniCraft keeps trying.</p>
+<h2 id="where-settings-live">Where settings live</h2>
+<p>Preferences, shortcuts, recent files, recovery copies, your templates and your plug-ins all live
+in one settings folder. Its path is shown at the bottom of the Preferences window.</p>
+<p>A <a href="getting-started.html#portable-copies">portable copy</a> keeps its settings in a <code>data</code> folder beside
+AniCraft. If that folder can't be written to, AniCraft uses the standard settings folder below.</p>
+<table><thead><tr><th>System</th><th>Settings folder</th></tr></thead><tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\AniCraft</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/AniCraft</code></td></tr>
+<tr><td>Linux and FreeBSD</td><td><code>~/.config/anicraft</code> (or <code>$XDG_CONFIG_HOME/anicraft</code>)</td></tr>
+<tr><td>Web version</td><td>the browser's storage for the site</td></tr>
+</tbody></table>
+<p>Inside it: <code>prefs.json</code> (preferences and shortcuts), <code>Recovery</code> (autosaved copies), <code>Templates</code>
+(your templates), <code>plugins</code> (installed plug-ins), <code>Thumbnails</code> (start screen pictures) and <code>Logs</code>
+(the start-up log).</p>
+<p>To start over with default preferences, quit AniCraft and rename or delete <code>prefs.json</code>. A
+damaged preferences file never stops AniCraft from starting: it falls back to the defaults.</p>
+<h2 id="opening-files-from-the-desktop">Opening files from the desktop</h2>
+<ul>
+<li><strong>Windows and Linux</strong>: double-click a <code>.anicraft</code> file. <code>.fla</code> and <code>.xfl</code> files are offered under
+<strong>Open with</strong>. You can also drop any of them on the AniCraft window.</li>
+<li><strong>macOS</strong>: double-click a <code>.anicraft</code>, <code>.fla</code> or <code>.xfl</code> in Finder, drop it on AniCraft's Dock
+icon, or use <strong>Open With › AniCraft</strong>, whether AniCraft is running or not. If you have unsaved
+changes, AniCraft asks first. This is new and still being checked on real Macs; if it doesn't
+work for you, use <strong>File › Open…</strong> and please report it.</li>
+<li><strong>An old <code>.fla</code></strong>: files saved by Flash 8, CS3 or CS4 open, with a few things left out (see
+<a href="opening-animate-files.html#flash-8-to-cs4-files">Flash 8 to CS4 files</a>). Files from Flash MX
+2004 or earlier can't be opened yet. AniCraft says so; open the file in Animate, save it
+again, then open that copy.</li>
+<li><strong>A damaged <code>.fla</code></strong>: AniCraft refuses it with a sentence that says what is wrong, and never
+writes anything from it to your disk. Version 0.2.1 said "the central directory is outside the
+archive" about most files saved by Flash and Animate, which were not damaged: that is fixed.</li>
+</ul>
+<h2 id="other-desktop-quirks">Other desktop quirks</h2>
+<ul>
+<li><strong>Linux: the open and save dialogs don't appear.</strong> Your desktop may have no XDG desktop portal.
+Turn off <strong>Preferences › Files › Use the system's open and save dialogs</strong>, and AniCraft asks for
+a path instead.</li>
+<li><strong>Wayland: Test Movie opens in a different place each time.</strong> On Wayland the desktop decides
+where windows go. To keep the movie inside the editor, turn off <strong>Preferences › Test Movie ›
+Play Test Movie in a window of its own</strong>.</li>
+<li><strong>A shortcut doesn't do anything.</strong> Check what the key is bound to in <strong>Help › Keyboard
+Shortcuts</strong> (<strong>Ctrl+Alt+Shift+K</strong>): type the key in the filter. See
+<a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a>.</li>
+</ul>
+<h2 id="the-web-version">The web version</h2>
+<p>The web version is the same program running in a browser, with some limits:</p>
+<table><thead><tr><th>Not in the web version yet</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Video export</td><td>Export a GIF, animated PNG or WebP, a PNG sequence or an HTML page.</td></tr>
+<tr><td>Installing plug-ins and saving your own templates</td><td>Use the desktop app (the built-in templates work).</td></tr>
+<tr><td>Fonts on your computer</td><td>Text uses the built-in faces.</td></tr>
+<tr><td>XFL folders</td><td>Open the <code>.fla</code> instead.</td></tr>
+<tr><td>Large autosaves</td><td>The browser keeps only a few MB per site: save often.</td></tr>
+<tr><td>The stage on the graphics card, and parallel rendering</td><td>Large scenes and exports are slower.</td></tr>
+</tbody></table>
+<p>Saving and exporting download the file, usually to your Downloads folder. A PNG sequence
+downloads frame by frame, and your browser may ask once to allow several downloads.</p>
+<h2 id="reporting-a-bug">Reporting a bug</h2>
+<p>Please report problems on <a href="https://github.com/storytold/AniCraft/issues">GitHub issues</a>. A good
+report has:</p>
+<ul>
+<li>the version (<strong>Help › About AniCraft</strong>, or <code>anicraft-cli --version</code>) and your system;</li>
+<li>what you did, step by step, what you expected and what happened instead;</li>
+<li>a screenshot, and the document if you can share it (for Animate files, the import report too).</li>
+</ul>
+<p>Search the existing issues first: someone may have found a workaround. On the desktop, <strong>Help ›
+Check for Updates…</strong> tells you whether a newer version is out.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-anicraft-free">Is AniCraft free?</h3>
+<p>Yes. AniCraft is free and open source, for any use, including commercial work. Downloads are on
+the <a href="https://github.com/storytold/AniCraft/releases">releases page</a>.</p>
+<h3 id="what-is-the-licence">What is the licence?</h3>
+<p>AniCraft is dual-licensed under the MIT licence or the Apache License 2.0, at your choice. The
+licences cover AniCraft itself; the animations you make with it are yours. <strong>Help › Licenses &amp;
+Notices</strong> shows the full texts, including those of the fonts and icons AniCraft ships.</p>
+<h3 id="is-anicraft-made-by-adobe-or-affiliated-with-adobe">Is AniCraft made by Adobe, or affiliated with Adobe?</h3>
+<p>No. AniCraft is an independent, open-source project. It is not affiliated with, sponsored by or
+endorsed by Adobe. It works the way people who know Adobe Animate expect, and it opens Animate
+documents, but none of Adobe's code or assets are in it.</p>
+<h3 id="can-it-open-my-fla-files">Can it open my <code>.fla</code> files?</h3>
+<p>Yes: <code>.fla</code>, <code>.xfl</code> and XFL folders, with layers, keyframes, classic and shape tweens, symbols,
+bitmaps, text, sounds, masks, filters and more. Anything that doesn't come across yet is listed in
+a report after opening. Motion tweens from Animate files are not imported yet. See
+<a href="opening-animate-files.html">Opening Animate files</a>.</p>
+<h3 id="can-it-save-back-to-fla">Can it save back to <code>.fla</code>?</h3>
+<p>No. AniCraft saves its own <code>.anicraft</code> format. An opened Animate file keeps its name, marked
+as imported, but saving always asks for a new <code>.anicraft</code> name, so it never overwrites the
+original.</p>
+<h3 id="can-it-export-swf">Can it export SWF?</h3>
+<p>No. AniCraft doesn't export SWF, and browsers no longer play it anyway. For the web, use <strong>File › Export › Export HTML Canvas…</strong>, which plays your movie, buttons and
+scripts in any browser. AniCraft also exports video (with ffmpeg), animated GIF, animated PNG and
+WebP, Lottie, sprite sheets, SVG and PNG frames and sequences, and audio as WAV.</p>
+<h3 id="does-actionscript-work">Does ActionScript work?</h3>
+<p>Partly. Frame scripts in ActionScript 3.0 that control the timeline (stop, play, go to a frame or
+label), respond to mouse and keyboard events, and use simple logic run in Test Movie and the HTML
+canvas export. Scripts that use more than that are kept with the document but don't run, and the
+Actions panel says why. See <a href="interactivity.html">Interactivity</a>.</p>
+<h3 id="which-systems-does-it-run-on">Which systems does it run on?</h3>
+<p>Windows, macOS, Linux and FreeBSD, and a web version that runs in a browser. It has been tested
+most on Windows so far.</p>
+<h3 id="is-it-ready-for-production-work">Is it ready for production work?</h3>
+<p>Not yet. AniCraft is an early alpha: much works, but expect rough edges, and save often. The
+honest, detailed status is in the project's roadmap on GitHub.</p>
+<h3 id="can-i-open-several-documents-at-once">Can I open several documents at once?</h3>
+<p>Yes. Each open document has a tab below the menu bar, and you can copy artwork from one and
+paste it into another. See <a href="workspace.html#document-tabs">Document tabs</a>.</p>
+<h3 id="is-the-interface-available-in-my-language">Is the interface available in my language?</h3>
+<p>Not yet. The interface is ready for translation, but it is in English only today. See
+<a href="preferences-shortcuts-accessibility.html">Interface languages</a>.</p>
+<h3 id="can-an-ai-assistant-use-anicraft">Can an AI assistant use AniCraft?</h3>
+<p>Yes, if you want it to. <code>anicraft-cli mcp</code> lets an assistant that supports the Model Context
+Protocol draw, animate and export through AniCraft's commands. It is never on unless you set it
+up, and it reads and writes files only in the folders you name when you do. See <a href="working-headless.html">Working headless</a>.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="using-this-guide.html">Previous: Using this guide</a><a rel="next" href="coming-from-animate.html">Next: Coming from Animate</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

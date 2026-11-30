@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plug-ins · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html" aria-current="page">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="plug-ins">Plug-ins</h1>
+<p>Plug-ins add to AniCraft: generators that draw for you, effects that change the selection,
+scripts that steer a movie while it plays, export formats and eases. This chapter shows how to
+install, run and manage them, and what a plug-in is and isn't allowed to do.</p>
+<p>On macOS, press ⌘ where this guide says Ctrl, and ⌥ where it says Alt.</p>
+<h2 id="what-a-plug-in-is">What a plug-in is</h2>
+<p>A plug-in is a single <code>.wasm</code> file (a WebAssembly module). The same file works on Windows, macOS
+and Linux. There are four kinds:</p>
+<ul>
+<li><strong>Command plug-ins</strong> appear in <strong>Commands › Plug-ins</strong>. A generator, such as a star field
+scattered over the stage, works on its own. A selection effect, such as one that jitters the
+selected shapes, needs something selected first.</li>
+<li><strong>Frame-script plug-ins</strong> don't appear in the Commands menu. You pick one for a keyframe in the
+Actions panel, and it runs while the movie plays in Test Movie. See
+<a href="interactivity.html">Interactivity</a> for keyframe actions.</li>
+<li><strong>Export-format plug-ins</strong> appear in <strong>File › Export</strong>, below the built-in formats. See
+<a href="#exporting-with-a-plug-in">Exporting with a plug-in</a>.</li>
+<li><strong>Ease plug-ins</strong> add eases to every ease menu, under <strong>Plug-in eases</strong>. See
+<a href="#plug-in-eases">Plug-in eases</a>.</li>
+</ul>
+<p>A plug-in changes your document only through AniCraft's own commands, the same ones the menus
+use. So everything it does is checked like any other edit, and the whole run is a single step
+you can undo.</p>
+<p>Plug-ins belong to AniCraft on your computer, not to a document. They stay installed when you
+open or create documents, and a document never contains a plug-in.</p>
+<h2 id="installing-a-plug-in">Installing a plug-in</h2>
+<ol>
+<li>Choose <strong>Commands › Install Plug-in…</strong>.</li>
+<li>Pick the <code>.wasm</code> file.</li>
+<li>AniCraft checks the file and copies it into its plug-ins folder. The status bar says
+"Installed Star Field 1.0.0 — find it in Commands › Plug-ins" (with the plug-in's own name and
+version).</li>
+</ol>
+<p>If a plug-in with the same id is already installed, installing replaces it, and AniCraft asks
+first because the old file is overwritten. The status bar then says "Updated".</p>
+<p>You can also copy <code>.wasm</code> files into the plug-ins folder yourself and choose <strong>Commands › Reload
+Plug-ins</strong>. Every <code>.wasm</code> in the folder loads when AniCraft starts. The folder is called
+<code>plugins</code> and sits in AniCraft's settings folder:</p>
+<table><thead><tr><th>System</th><th>Plug-ins folder</th></tr></thead><tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\AniCraft\plugins</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/AniCraft/plugins</code></td></tr>
+<tr><td>Linux</td><td><code>~/.config/anicraft/plugins</code> (or <code>$XDG_CONFIG_HOME/anicraft/plugins</code>)</td></tr>
+</tbody></table>
+<p>If a file can't be loaded, AniCraft starts anyway, skips it and names it in the status bar.</p>
+<p>Only install plug-ins from people you trust, as you would with any download. The sandbox below
+keeps them away from your files, but a plug-in can still change the open document in ways you
+didn't expect. Undo puts it back.</p>
+<h2 id="running-a-plug-in">Running a plug-in</h2>
+<ol>
+<li>If the plug-in works on a selection, select some artwork first. Until you do, its menu item
+is greyed out, and the tooltip says "Select some artwork first".</li>
+<li>Choose it in <strong>Commands › Plug-ins</strong>, or press <strong>Ctrl+K</strong> and type its name: the command
+palette finds plug-ins too.</li>
+<li>A plug-in without settings runs straight away. One with settings (its name ends in "…") opens
+a dialog first.</li>
+</ol>
+<h3 id="the-settings-dialog">The settings dialog</h3>
+<p>The dialog is built from the plug-in's own settings: sliders for numbers, checkboxes, menus for
+choices and colour swatches.</p>
+<ul>
+<li><strong>Preview on the stage</strong> is on, so every change you make shows on the stage at once.</li>
+<li><strong>OK</strong> (or <strong>Enter</strong>) keeps the result.</li>
+<li><strong>Cancel</strong> (or <strong>Esc</strong>) leaves the document exactly as it was.</li>
+</ul>
+<p>Whatever you tried in the preview, OK records one undo step named after the plug-in. The status
+bar says how to undo it, for example "Star Field — Ctrl+Z to undo".</p>
+<p>Most plug-ins give the same result every time for the same settings. Plug-ins that scatter or
+jitter usually have a <strong>seed</strong> setting: change it for a different arrangement.</p>
+<h2 id="managing-plug-ins">Managing plug-ins</h2>
+<p>Choose <strong>Commands › Manage Plug-ins…</strong> to open the Plug-ins window. It lists every installed
+plug-in with its name, version, author, id and size, and its description.</p>
+<ul>
+<li><strong>Run</strong> (or <strong>Run…</strong> for plug-ins with settings) runs it, as the menu does.</li>
+<li><strong>Remove…</strong> uninstalls it. Because this deletes the plug-in's file from the plug-ins folder,
+AniCraft asks first, and it can't be undone. Keep a copy of the <code>.wasm</code> if you might want it
+again.</li>
+<li><strong>Folder</strong> shows where the plug-ins folder is. <strong>Show Folder</strong> opens it on your computer.</li>
+<li><strong>Install Plug-in…</strong> and <strong>Reload</strong> do the same as the Commands menu items.</li>
+</ul>
+<p>When nothing is installed yet, the window says so: "No plug-ins installed yet".</p>
+<h2 id="exporting-with-a-plug-in">Exporting with a plug-in</h2>
+<ol>
+<li>Choose <strong>File › Export</strong> and the plug-in's format, for example <strong>Plain Text Frames…</strong>. Its
+name is the plug-in's own; hover over it for its description.</li>
+<li>The <strong>Export</strong> window shows the plug-in's options (as a settings dialog does), the
+<strong>Frames</strong> to export (<strong>All</strong> sets the whole movie), and the <strong>File</strong>. <strong>Browse…</strong> picks the
+file with your system's dialog.</li>
+<li>Choose <strong>Export</strong> (or press <strong>Enter</strong>). A progress bar counts the frames while the plug-in
+works, and you can keep editing. <strong>Cancel</strong> stops it, and nothing is written.</li>
+</ol>
+<p>If the file is already there, the window asks before replacing it ("A file with this name is
+already there. Replace it? This can't be undone."), and the button becomes <strong>Replace</strong>. When the
+export is done, the window closes and the status bar says where the file went and how big it
+is.</p>
+<p>An export-format plug-in never sees your document. AniCraft hands it each frame as the stage
+draws it (shapes, positions, colours) and writes the file it makes. In the Plug-ins window, such
+a plug-in has an <strong>Export…</strong> button instead of Run.</p>
+<h2 id="plug-in-eases">Plug-in eases</h2>
+<p>An ease plug-in adds its eases to the ease menu of the timeline, of <strong>Properties › Frame</strong> and of
+the Motion Editor, under <strong>Plug-in eases</strong>, as small curves under the plug-in's name. Click one to
+ease the tween with it; the menu then shows its name, for example <strong>Stepped 4</strong>.</p>
+<p>The tween keeps the curve itself, not a link to the plug-in. So your document plays the same on
+a computer without the plug-in, and installing a newer version of the plug-in doesn't change
+tweens you already eased (choose the ease again to take the new curve). In <strong>Edit Ease…</strong> a
+plug-in's ease shows as its curve; adding or moving a point turns it into a custom ease drawn
+like it.</p>
+<h2 id="the-sandbox-what-plug-ins-may-do">The sandbox: what plug-ins may do</h2>
+<p>Plug-ins run sandboxed. In the words of the Plug-ins window: they can change the open document
+through AniCraft's commands, never your files.</p>
+<p>A plug-in <strong>can</strong>:</p>
+<ul>
+<li>read the stage size, frame rate, scenes, layers and the current selection;</li>
+<li>read the elements on the active layer at the playhead;</li>
+<li>run AniCraft's editing commands: draw shapes, add layers, move, transform and recolour artwork,
+add keyframes and so on, with the same checks as the menus;</li>
+<li>write lines to its own log, which AniCraft shows when the run fails.</li>
+</ul>
+<p>A plug-in <strong>cannot</strong>:</p>
+<ul>
+<li>open, save, import or export files, or touch anything else on your disk;</li>
+<li>reach the network, the clock or other programs;</li>
+<li>install, run or remove plug-ins;</li>
+<li>undo or redo (the whole run is one undo step);</li>
+<li>cut, copy or paste: your clipboard stays yours;</li>
+<li>run anything that would need a "this cannot be undone" confirmation.</li>
+</ul>
+<p>Each run starts fresh, so nothing a plug-in did last time carries over. A run also has limits on
+how long it may take (5 seconds), how much memory it may use and how much it may add to the
+document. If a plug-in goes over a limit, fails or crashes, the run stops, the document goes back
+to how it was before the run, and the status bar says why.</p>
+<p>While a command plug-in runs, AniCraft waits for it, at most for its time limit. Frame-script
+plug-ins have much tighter limits per frame, and if one runs out the movie keeps playing. An
+export runs in the background with more time (up to 10 minutes) and a limit on the size of
+the file (64 MB). An ease plug-in's eases are worked out once, when it loads; one that gives
+something that isn't a number, or doesn't start at 0 and end at 1, doesn't load, and the status
+bar says which ease and why.</p>
+<h2 id="frame-script-plug-ins">Frame-script plug-ins</h2>
+<p>A frame-script plug-in reads where the movie is (frame, scene, pointer, which movie clips are
+playing) and sends timeline actions back: stop, play, go to a frame or label, next or previous
+frame or scene, trace a message, or set an instance's position, alpha, visibility, rotation or
+scale. It never changes the document, so the stage and every export stay as you made them.</p>
+<p>To use one:</p>
+<ol>
+<li>Install it as above.</li>
+<li>Select a keyframe and open the Actions panel (<strong>Window › Actions</strong>, <strong>F9</strong>).</li>
+<li>Set <strong>Type</strong> to <strong>Plug-in</strong>, choose the plug-in, and pick its <strong>Entry</strong> point if it has
+several.</li>
+<li>Test the movie with <strong>Control › Test Movie</strong> (<strong>Ctrl+Enter</strong>). Messages from the script appear
+in the Output panel.</li>
+</ol>
+<p>The keyframe remembers which plug-in it runs, but the plug-in itself stays on your computer. If
+you send the document to someone who doesn't have it installed, the Actions panel says so, and
+Test Movie notes it and plays on without it.</p>
+<h2 id="plug-ins-in-other-places">Plug-ins in other places</h2>
+<ul>
+<li><strong>The web version</strong> can't install, remove or reload plug-ins, because they live in a folder on
+your computer. Use the desktop app.</li>
+<li><strong>On the command line</strong>, plug-ins load only when you ask, so scripted runs are repeatable. See
+<a href="working-headless.html">Working headless</a>. <code>anicraft-cli export --format &lt;id&gt;</code> exports with a
+plug-in's format (or a built-in one), and <code>anicraft-cli formats</code> lists them.</li>
+</ul>
+<h2 id="what-isnt-there-yet">What isn't there yet</h2>
+<ul>
+<li>Plug-ins that add panels or other parts of the interface.</li>
+<li>Plug-in formats in <strong>File › Publish Settings</strong>, and ease plug-ins with settings.</li>
+<li>Running a long command plug-in in the background with a progress bar and Cancel (exports
+already do).</li>
+<li>A plug-in catalogue, signed plug-ins and per-plug-in permissions beyond the fixed rules above.</li>
+</ul>
+<h2 id="for-plug-in-authors">For plug-in authors</h2>
+<p>Plug-ins can be written in any language that compiles to WebAssembly. The AniCraft repository
+has a small Rust kit and four complete sample plug-ins: Star Field (a generator), Jitter
+Selection (a selection effect), Plain Text Frames (an export format) and Stepped Eases (eases). The plug-in interface, the manifest that describes a plug-in's
+settings, the exact limits and the frame-script requests are documented in
+<a href="https://github.com/storytold/AniCraft/blob/main/docs/plugins.md">the plug-in API on GitHub</a>.</p>
+<p>You can test a plug-in without installing it: point AniCraft at a folder of <code>.wasm</code> files with
+the <code>ANICRAFT_PLUGINS</code> environment variable, then use <strong>Commands › Reload Plug-ins</strong> after each
+build. Every command a plug-in can run is listed in <a href="reference/commands.html">the command reference</a>.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="preferences-shortcuts-accessibility.html">Previous: Preferences, shortcuts, accessibility and languages</a><a rel="next" href="saved-commands.html">Next: Saved commands</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

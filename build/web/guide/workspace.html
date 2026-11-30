@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The workspace · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html" aria-current="page">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="the-workspace">The workspace</h1>
+<p>This chapter is a tour of the AniCraft window: what each panel is for, how to find any
+command, how to move around the stage, and how to work with scenes. If you know Animate,
+most of it will be where you expect.</p>
+<p>Shortcuts are written the Windows and Linux way. On macOS, use ⌘ (Command) for Ctrl and ⌥
+(Option) for Alt: <strong>Ctrl+K</strong> is <strong>⌘K</strong>.</p>
+<p><img src="images/workspace.png" alt="The AniCraft window with the sample animation open" /></p>
+<h2 id="the-window-layout">The window layout</h2>
+<p>AniCraft opens with the <strong>Essentials</strong> workspace: the panels docked as below. You can move
+every panel (see <a href="#arranging-panels-and-workspaces">Arranging panels and workspaces</a>).</p>
+<table><thead><tr><th>Area</th><th>Where</th><th>What it's for</th></tr></thead><tbody>
+<tr><td>Menu bar</td><td>top</td><td>Every command, grouped as in Animate: File, Edit, View, Insert, Modify, Commands, Control, Window, Help. On macOS there's also the AniCraft menu, with About, Settings… and Quit.</td></tr>
+<tr><td>Document tabs</td><td>below the menu bar</td><td>One tab for each open document. See <a href="#document-tabs">Document tabs</a>.</td></tr>
+<tr><td>Edit bar</td><td>above the stage</td><td>The scene menu, the path to the symbol you're editing, the active layer, the stage size, an <strong>Onion skin</strong> switch, the <strong>Clip content outside the stage</strong> button and the zoom menu.</td></tr>
+<tr><td>Tools</td><td>left</td><td>The drawing and editing tools, the <strong>Snap to Objects</strong> magnet, and the current fill and stroke colours. Drag the dotted grip at the top to move them.</td></tr>
+<tr><td>Stage</td><td>middle</td><td>Your artwork. The stage rectangle is what the movie shows. You can draw on the grey area around it too.</td></tr>
+<tr><td>Timeline and Motion Editor</td><td>bottom</td><td>Layers, frames and playback. The <strong>Motion Editor</strong> tab beside it shows a motion tween's property curves.</td></tr>
+<tr><td>Properties</td><td>right, top</td><td>Settings for the current tool, then for what's selected, the document and the current frame.</td></tr>
+<tr><td>Align</td><td>right</td><td>Align and distribute buttons.</td></tr>
+<tr><td>Library and Movie Explorer</td><td>right, below Align</td><td>Two tabs sharing one space: your symbols, images and sounds, and a tree of everything in the movie.</td></tr>
+<tr><td>History</td><td>right, bottom</td><td>Every undo step. Click one to go back to it.</td></tr>
+<tr><td>Status bar</td><td>bottom edge</td><td>Hints and messages, the pointer's position, autosave time and how much undo history is kept.</td></tr>
+</tbody></table>
+<p>Click the arrow at the left of a panel group's header to fold the group away and give the
+others room. Drag the edge between the stage and a dock, or the line between two panel groups,
+to resize them.</p>
+<p>Some things open in windows of their own, which stay open while you work:</p>
+<ul>
+<li><strong>Edit › Find and Replace</strong> (<strong>Ctrl+F</strong>).</li>
+<li><strong>File › Publish Settings…</strong> (<strong>Ctrl+Shift+F12</strong>).</li>
+<li><strong>Control › Test Movie</strong> (<strong>Ctrl+Enter</strong>) plays your movie in its own window.</li>
+</ul>
+<p><strong>Window › Actions</strong> (<strong>F9</strong>) opens the Actions panel floating in a window of its own (see
+<a href="interactivity.html">Interactivity</a>); you can dock it like any other panel.</p>
+<h2 id="arranging-panels-and-workspaces">Arranging panels and workspaces</h2>
+<p>Every panel can go anywhere: Tools, Properties, Align, Colour, Swatches, Library, Movie
+Explorer, History, Layer Depth, Timeline, Motion Editor, Actions and Output.</p>
+<ul>
+<li>
+<p><strong>Move a panel</strong> by dragging its tab. While you drag, a blue area shows where it will go:</p>
+<ul>
+<li>onto another group's header, or onto a floating window: it joins that group or window as
+a tab;</li>
+<li>onto the top or bottom half of a group (left or right half below and above the stage): a
+group of its own just there;</li>
+<li>near an edge of the stage: a dock on that side. This is how you put the <strong>timeline above
+the stage</strong>: drag its tab to the top of the stage;</li>
+<li>anywhere else: it floats in a window of its own.</li>
+</ul>
+<p>Press <strong>Esc</strong> while dragging to leave everything as it was.</p>
+</li>
+<li>
+<p><strong>Use the panel menu</strong> (the ☰ button at the right of each group's header, or right-click a
+tab) to do the same without dragging: dock a panel on any side, float it, <strong>Stack With</strong>
+another group or floating window, fold its group, collapse its dock to icons, close it or
+close the whole tab group. The menu works from the keyboard too: <strong>Tab</strong> to the ☰ button and
+press <strong>Enter</strong>.</p>
+</li>
+<li>
+<p><strong>Move the tools</strong> by dragging the dotted grip at the top of the tools bar (or click it for
+its menu). Near an edge of the stage they become a slim bar on that side, above or below
+the stage as a row; dropped on a group they become a tab there, laid out in as many columns
+as fit; anywhere else they float.</p>
+</li>
+<li>
+<p><strong>Floating windows</strong> have their own window on the desktop, which you can put on another
+screen. They can hold <strong>several panels as tabs</strong>: drag a tab onto a floating window, or use
+<strong>Stack With</strong>. Drag a tab out of the window to move just that panel; drag the window's
+dotted grip (or, inside the AniCraft window, its title bar) to move <strong>the whole window back
+into a dock</strong>, with the same blue drop areas. <strong>Dock</strong> puts its panels back where they came
+from. Your shortcuts with Ctrl or Alt (Undo, Save, Test Movie…) still work there. Where a
+system can't open another window (the web version), a floating window floats inside the
+AniCraft window instead.</p>
+</li>
+<li>
+<p><strong>Collapse a dock to icons</strong> with the » button on its first group's header (or <strong>Collapse
+the Dock to Icons</strong> in the panel menu). The dock shrinks to a strip of panel icons, so the
+stage gets the room; hold the pointer over an icon for the panel's name. Click an icon to
+open its panel over the stage; <strong>Esc</strong> or a click anywhere else closes it again. The button
+at the top of the strip expands the dock as it was. <strong>Window</strong> opens a collapsed panel the
+same way.</p>
+</li>
+<li>
+<p><strong>Close a panel</strong> from its menu, or from its floating window. <strong>Window</strong> lists every panel,
+ticked while it's on screen; choose one to bring it forward (it reopens where it was), or
+choose a ticked one to close it.</p>
+</li>
+</ul>
+<p>Panels work at any width. When a dock is narrow, a setting whose value doesn't fit beside its
+name goes under it, and lists and fields get narrower, so nothing is cut off at the edge.</p>
+<p><strong>Ctrl+F6</strong> moves the keyboard from panel to panel in the order they are docked (the stage,
+the docks above, below and to the right and left of it, floating panels inside the window,
+then the tools). In a dock collapsed to icons it lands on the first icon, or on the panel open
+over the stage. Panels in a window of their own have their own keyboard.</p>
+<h3 id="workspaces">Workspaces</h3>
+<p>A workspace is a named arrangement of the panels. <strong>Window › Workspace</strong> has three:</p>
+<table><thead><tr><th>Workspace</th><th>What it's for</th></tr></thead><tbody>
+<tr><td><strong>Essentials</strong></td><td>The layout above.</td></tr>
+<tr><td><strong>Animator</strong></td><td>A tall timeline, with the Output and History beside it, and a slim right dock.</td></tr>
+<tr><td><strong>Designer</strong></td><td>A wide Properties panel with Colour and Align under it, and a short timeline.</td></tr>
+</tbody></table>
+<p>Each workspace remembers how you changed it, until you choose <strong>Window › Workspace › Reset</strong>.
+<strong>Save Workspace…</strong> keeps the current arrangement under a name of your own; it's listed with
+the others, and Reset brings it back as you saved it. <strong>Manage Workspaces…</strong> lists them all:
+rename or delete your own (delete asks with a second click, as it can't be undone), and reset
+any that changed. The built-in ones can be reset but not renamed or deleted. Your workspaces
+and where every panel is are kept in your preferences, so AniCraft opens the way you left it.</p>
+<h3 id="properties">Properties</h3>
+<p>Properties changes with what you're doing, from top to bottom:</p>
+<ul>
+<li><strong>The tool's options</strong> while a drawing tool is in your hand, such as the Rectangle's fill,
+stroke and corner radius, or the Brush's size and shape.</li>
+<li><strong>The selection</strong>: position, scale, rotation, colour effect and more. With several things
+selected, the title says how many ("6 elements on 4 layers"). A row whose value differs
+between them says <strong>mixed</strong>, and changing it sets them all.</li>
+<li><strong>Document</strong>, when nothing is selected: the stage size, the frame rate and the stage
+colour. <strong>Modify › Document Settings</strong> changes them too.</li>
+<li><strong>Frame</strong>: the keyframe at the playhead, its label, its tween and its sound.</li>
+</ul>
+<p>Changes show on the stage as you drag a value, and each drag is a single undo step.</p>
+<h3 id="colour-and-output">Colour and Output</h3>
+<p><strong>Colour</strong> sets the stroke and fill colours new shapes and text use; with something selected,
+a change also recolours the selection (one undo step). <strong>Swap</strong> exchanges the two, and <strong>Black
+and White</strong> sets a black stroke and a white fill. <strong>Output</strong> shows what the running Test Movie
+writes (its <code>trace</code> actions, frame-script logs and anything that couldn't run), and keeps the
+last run's lines after Test Movie closes.</p>
+<h3 id="the-window-menu">The Window menu</h3>
+<p>The <strong>Window</strong> menu has the workspaces, every panel, the <strong>Brush Library</strong> and <strong>Onion Skin</strong>.
+Each panel opens and closes from the keyboard too, with Animate's keys: <strong>Timeline</strong>
+<strong>Ctrl+Alt+T</strong>, <strong>Tools</strong> <strong>Ctrl+F2</strong>, <strong>Properties</strong> <strong>Ctrl+F3</strong>, <strong>Library</strong> <strong>Ctrl+L</strong>,
+<strong>Actions</strong> <strong>F9</strong>, <strong>Output</strong> <strong>F2</strong>, <strong>Colour</strong> <strong>Ctrl+Shift+F9</strong>, <strong>Swatches</strong> <strong>Ctrl+F9</strong>,
+<strong>History</strong> <strong>Ctrl+F10</strong> and <strong>Movie Explorer</strong> <strong>Alt+F3</strong>; the menu shows each key. <strong>Align</strong>
+has none (Animate's Ctrl+K is the command palette here): give it, <strong>Layer Depth</strong> or the
+<strong>Motion Editor</strong> one in the shortcut editor. <strong>Hide Panels</strong> (<strong>F4</strong>) closes every panel so
+the stage has the whole window, and the same key brings them back exactly where they were.</p>
+<p>With one menu open, moving the pointer over another menu's title opens that menu. Where a
+panel or a list holds more than fits, its scroll bar is always shown beside it. At the bottom are <strong>Next Document</strong>,
+<strong>Previous Document</strong> and the open documents, with a tick by the one you're looking at.</p>
+<h2 id="document-tabs">Document tabs</h2>
+<p>You can have several documents open at once. Each one has a tab below the menu bar, as in
+Animate.</p>
+<p><img src="images/document-tabs.png" alt="Three documents open in tabs, the third with unsaved changes" /></p>
+<ul>
+<li><strong>Click</strong> a tab to show its document. Every panel then shows that document.</li>
+<li>A <strong>dot</strong> before the name means the document has changes you haven't saved.</li>
+<li>Click the <strong>×</strong> on a tab to close it, or <strong>middle-click</strong> the tab.</li>
+<li><strong>Drag</strong> a tab left or right to put the tabs in another order.</li>
+<li><strong>Right-click</strong> a tab for <strong>Close</strong>, <strong>Close Others</strong>, <strong>Close All</strong>, and a command that
+shows the file in your system's file manager.</li>
+<li>Hold the pointer over a tab to see where its file is.</li>
+</ul>
+<table><thead><tr><th>To</th><th>Press</th></tr></thead><tbody>
+<tr><td>Show the next document</td><td><strong>Ctrl+Tab</strong> or <strong>Ctrl+PageDown</strong></td></tr>
+<tr><td>Show the previous document</td><td><strong>Ctrl+Shift+Tab</strong> or <strong>Ctrl+PageUp</strong></td></tr>
+<tr><td>Close the document</td><td><strong>Ctrl+W</strong> (<strong>File › Close</strong>)</td></tr>
+<tr><td>Close every document</td><td><strong>Ctrl+Alt+W</strong> (<strong>File › Close All</strong>)</td></tr>
+</tbody></table>
+<p>On a Mac, the tab keys use the Control key, because ⌘+Tab switches apps.</p>
+<p>Each document keeps its own undo history, selection, playhead, zoom and scroll position, so
+you find it as you left it. Your tools, colours and panel layout stay the same from one
+document to the next.</p>
+<p><strong>File › New</strong>, <strong>File › Open</strong>, a recent file and a file dropped on the window each open in
+a new tab. If the file is already open, AniCraft shows its tab instead. The sample animation
+that AniCraft starts with makes way for the first document you open, as long as you haven't
+changed it.</p>
+<p>To move artwork between documents, copy it in one (<strong>Ctrl+C</strong>), show the other and paste
+(<strong>Ctrl+V</strong>). Symbols, images and sounds the artwork uses come along into the other
+document's Library. See <a href="symbols-and-library.html#copying-between-documents">Symbols and the Library</a>.</p>
+<p>When you close a tab that has unsaved changes, AniCraft asks whether to save them. When you
+quit, it asks once and lists every document with unsaved changes. Closing the last document
+leaves an empty one and shows the start screen.</p>
+<p>You can have up to 32 documents open.</p>
+<h2 id="the-command-palette">The command palette</h2>
+<p>Press <strong>Ctrl+K</strong> (or <strong>Ctrl+Shift+P</strong>) to open the command palette, or choose <strong>Help ›
+Command Palette…</strong>. Type part of a name, such as "key" or "symbol", and the palette lists the
+matching commands, tools and settings with their shortcuts. Use the arrow keys to pick one
+and <strong>Enter</strong> to run it. Installed plug-ins show up here too.</p>
+<p>It's the fastest way to reach anything when you don't remember which menu it lives in.</p>
+<p>For a list of every shortcut, choose <strong>Help › Keyboard Shortcuts</strong> (<strong>Ctrl+Alt+Shift+K</strong>). That sheet also
+lets you change them (see <a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts and accessibility</a>).</p>
+<h2 id="moving-around-the-stage">Moving around the stage</h2>
+<h3 id="panning">Panning</h3>
+<ul>
+<li>Hold <strong>Space</strong> and drag, with any tool.</li>
+<li>Or pick the <strong>Hand</strong> tool (<strong>H</strong>) and drag.</li>
+<li>Or scroll with the mouse wheel or trackpad: up and down, and sideways with a trackpad.</li>
+</ul>
+<h3 id="zooming">Zooming</h3>
+<table><thead><tr><th>To</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Zoom in or out around the pointer</td><td><strong>Ctrl</strong> + mouse wheel, or pinch on a trackpad</td></tr>
+<tr><td>Zoom in</td><td><strong>View › Zoom In</strong> (<strong>Ctrl+=</strong>), or click with the <strong>Zoom</strong> tool (<strong>Z</strong>)</td></tr>
+<tr><td>Zoom out</td><td><strong>View › Zoom Out</strong> (<strong>Ctrl+-</strong>), or <strong>Alt</strong>-click with the Zoom tool</td></tr>
+<tr><td>Fit the whole stage in the window</td><td><strong>View › Fit in Window</strong> (<strong>Ctrl+0</strong>, or <strong>Ctrl+2</strong>)</td></tr>
+<tr><td>Fit the stage with the mouse</td><td>Double-click the <strong>Hand</strong> tool</td></tr>
+<tr><td>See the stage at actual size</td><td><strong>View › 100%</strong> (<strong>Ctrl+1</strong>)</td></tr>
+<tr><td>Jump to a set zoom</td><td>the arrow beside the zoom field at the right of the edit bar: Fit in window, 25 % to 800 %</td></tr>
+<tr><td>Type a zoom</td><td>click the zoom field, type a percentage (5 to 6400) and press <strong>Enter</strong></td></tr>
+</tbody></table>
+<h3 id="the-pasteboard">The pasteboard</h3>
+<p>The grey area around the stage is the <strong>pasteboard</strong>. You can draw, paste and park artwork
+there, as in Animate: notes for yourself, spare drawings, or a background wider than the stage
+that a tween slides across. Only what is on the stage shows in Test Movie and in exports.</p>
+<p>To hide everything outside the stage while you work, click <strong>Clip content outside the stage</strong>
+(the frame with crop marks, left of the zoom menu), or choose <strong>View › Clip Content Outside the
+Stage</strong>. The artwork is still there; click again to see it.</p>
+<h3 id="rulers-grids-and-guides">Rulers, grids and guides</h3>
+<p><strong>View › Rulers</strong> (<strong>Ctrl+Alt+Shift+R</strong>) puts rulers along the top and left of the stage, in
+pixels from its top-left corner. Drag from a ruler to make a guide. <strong>View › Grid</strong> shows a
+grid and <strong>View › Guides</strong> shows, locks and edits guides; all of them snap. See
+<a href="drawing.html#rulers-grid-and-guides">Drawing</a>.</p>
+<ul>
+<li>The status bar shows the pointer's position on the stage (<strong>x</strong> and <strong>y</strong>, in pixels).</li>
+<li><strong>Properties</strong> shows and sets the exact position and size of what's selected.</li>
+<li>The <strong>Align</strong> panel lines things up with each other or with the stage.</li>
+<li>Templates put their layout guides on a guide layer, which you can draw on yourself:
+anything on a guide layer shows while you work but never exports (see
+<a href="timeline.html">Timeline</a>).</li>
+</ul>
+<h3 id="snapping">Snapping</h3>
+<p><strong>Snap to Objects</strong> is on by default. When you drag points or a selection, or draw with the
+Line, Rectangle, Oval, PolyStar or Pen tools, points snap to nearby corners, ends, lines and
+fill edges within 10 screen pixels, at any zoom. A small ring shows where the point will
+snap. To turn it on or off:</p>
+<ul>
+<li>click the magnet below the tools,</li>
+<li>choose <strong>View › Snapping › Snap to Objects</strong>, or</li>
+<li>press <strong>Ctrl+Shift+/</strong>.</li>
+</ul>
+<p>Arrow keys nudge the selection by one screen pixel, or ten with <strong>Shift</strong>.</p>
+<h2 id="how-the-stage-is-drawn">How the stage is drawn</h2>
+<h3 id="stage-rendering-modes">Stage rendering modes</h3>
+<p><strong>View › Stage Rendering</strong> sets when edits appear on the stage. The same setting is in
+<strong>Preferences › Stage › Rendering</strong>.</p>
+<ul>
+<li><strong>Auto</strong> (the default): edits show immediately. On very heavy scenes, the stage draws in
+the background and shows an outline of what you're dragging until it catches up.</li>
+<li><strong>Immediate</strong>: every edit is drawn before the next frame. It reacts fastest, but very heavy
+scenes may stutter.</li>
+<li><strong>Background</strong>: the stage always draws in the background. The window never waits, but the
+picture can trail a frame behind.</li>
+</ul>
+<h3 id="graphics-card-or-cpu">Graphics card or CPU</h3>
+<p>AniCraft draws the stage on your graphics card by default, which is much faster on big stages
+and busy scenes. The same menu, and <strong>Preferences › Stage › Renderer</strong>, offers:</p>
+<ul>
+<li><strong>Graphics card (GPU)</strong>: the default.</li>
+<li><strong>CPU (reference)</strong>: AniCraft's reference renderer. It's slower on large stages.</li>
+</ul>
+<p>The picture is the same either way. If there's no graphics card that can do the job, or a
+frame needs something the card can't draw, the CPU takes over for that moment. The status bar
+says which one drew the stage (for example "render 3.1 ms · GPU"). Exports always use the CPU
+renderer, so they're exactly the same on every computer. The web version always draws on the
+CPU for now.</p>
+<h3 id="previewing-through-the-camera">Previewing through the camera</h3>
+<p>If your scene has a camera, choose <strong>View › Preview Through Camera</strong> to see the stage
+exactly as the movie will frame it. While the preview is on you can't edit artwork. See
+<a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a>.</p>
+<h2 id="scenes">Scenes</h2>
+<p>A movie can be split into scenes that play one after another. Each scene has its own
+timeline. Use the scene menu at the left of the edit bar to switch scenes and to manage them:</p>
+<ul>
+<li><strong>Insert › New Scene</strong> adds a new scene.</li>
+<li><strong>Modify › Scene</strong> has <strong>Duplicate Scene</strong>, <strong>Rename Scene</strong>, <strong>Delete Scene</strong>, <strong>Move
+Scene Earlier</strong> and <strong>Move Scene Later</strong>.</li>
+<li><strong>Control › Previous Scene</strong> (<strong>Shift+Page Up</strong>) and <strong>Control › Next Scene</strong>
+(<strong>Shift+Page Down</strong>) step between them.</li>
+</ul>
+<p>Deleting a scene with artwork in it asks first, and undo brings it back. Animated GIFs, video
+and PNG sequences export the whole movie, every scene in order. Single-frame exports use the
+scene you're in.</p>
+<h2 id="finding-things">Finding things</h2>
+<h3 id="find-and-replace">Find and Replace</h3>
+<p><strong>Edit › Find and Replace</strong> (<strong>Ctrl+F</strong>) opens a window that stays open while you work. It
+searches as you type. You can search for:</p>
+<ul>
+<li><strong>text</strong>: in text fields, frame labels, layer names, instance names and frame scripts, with
+match case, whole word and regular expressions;</li>
+<li><strong>fonts</strong>, <strong>colours</strong> (in fills, gradient stops, strokes and text);</li>
+<li><strong>symbols</strong>, <strong>sounds</strong> and <strong>bitmaps</strong>.</li>
+</ul>
+<p>Choose whether to search this scene and the symbols in it, or the whole document. Click a
+result, or press <strong>Find Next</strong> (<strong>F3</strong>) or <strong>Find Previous</strong> (<strong>Shift+F3</strong>), to go there:
+AniCraft switches to the scene and frame, opens the symbol if needed, and selects the item.</p>
+<p><strong>Replace</strong> replaces the current result and moves on to the next one. <strong>Replace All</strong> is a
+single undo step, and asks first if it would change more than 100 places.</p>
+<h3 id="the-movie-explorer">The Movie Explorer</h3>
+<p><strong>Window › Movie Explorer</strong> (<strong>Alt+F3</strong>) is a tab next to the Library. It shows your movie as
+a tree: scenes, then layers, keyframes, and what's on them (instances, text, sounds, bitmaps
+and scripts). Each instance opens to show what's inside its symbol. It can also list every
+symbol in the Library.</p>
+<p>Use the <strong>Show</strong> menu to choose what it lists, and the search box to keep only matching rows.
+Double-click a row to go to it. Both Find and the Movie Explorer stay quick even on very large
+movies.</p>
+<h2 id="the-status-bar">The status bar</h2>
+<p>The status bar along the bottom is worth a glance now and then:</p>
+<ul>
+<li>On the left, when nothing has just happened, it explains the tool in your hand ("Drag to
+draw a rectangle. Shift draws a square.").</li>
+<li>After an action, it says what happened, and often how to undo it ("Removed the script — Ctrl+Z
+to undo"). Problems show in red.</li>
+<li>On the right are the pointer's stage position, when autosave last ran, how long the stage
+took to draw and on what, and how many undo steps are kept.</li>
+</ul>
+<h2 id="undo-and-history">Undo and History</h2>
+<p><strong>Edit › Undo</strong> (<strong>Ctrl+Z</strong>) and <strong>Edit › Redo</strong> (<strong>Ctrl+Y</strong>) work for everything that
+changes your document, including Properties edits, timeline changes and Library changes. A
+drag is always a single step. The <strong>History</strong> panel at the bottom of the dock lists the steps
+by name. Click any step to jump back to it, and click a later (dimmed) one to go forward
+again.</p>
+<p>To keep steps you repeat, <strong>Ctrl+click</strong> them in the History panel and choose <strong>Save As
+Command…</strong>: they come back at the end of the Commands menu, to run on any selection as one step.
+See <a href="saved-commands.html">Saved commands</a>.</p>
+<p>Undo history is kept in memory while the document is open. It isn't saved with the file.</p>
+<h2 id="right-click-menus">Right-click menus</h2>
+<p>Almost everything has a right-click menu: the stage and its artwork, timeline frames and
+layers, Library items, motion paths and more. They offer the commands that make sense for
+what you clicked, with the same names and shortcuts as the menu bar.</p>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="getting-started.html">Previous: Getting started</a><a rel="next" href="drawing.html">Next: Drawing</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

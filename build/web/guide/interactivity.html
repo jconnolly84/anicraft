@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactivity · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html" aria-current="page">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="interactivity">Interactivity</h1>
+<p>Make a movie that stops, waits for a click and carries on: menus, quizzes, e-learning screens
+and small games. You can do it without writing code, with the Actions panel, or with frame
+scripts in a subset of ActionScript 3.0, and try it at once in Test Movie.</p>
+<p>On a Mac, read <strong>⌘</strong> wherever this chapter says <strong>Ctrl</strong> (so <strong>Ctrl+Enter</strong> is <strong>⌘↩</strong>), and
+<strong>⌥</strong> for <strong>Alt</strong>.</p>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<ul>
+<li><strong>Frame actions</strong> run when the playhead enters a keyframe: stop here, go to a label, and so on.</li>
+<li><strong>Events</strong> on a button or movie clip instance run when the viewer clicks it or points at it.</li>
+<li><strong>Instance names</strong> let actions and scripts talk to a particular button, movie clip or text
+field.</li>
+<li><strong>Test Movie</strong> plays it all live, in its own window.</li>
+</ul>
+<p>Interactivity runs in Test Movie and in the HTML canvas export. Every other export (video, GIF,
+PNG and so on) shows the timeline as you authored it, playing straight through.</p>
+<h2 id="naming-instances">Naming instances</h2>
+<p>Actions and scripts find things by name, so name what you want to control.</p>
+<ol>
+<li>Select a movie clip or button instance on the stage.</li>
+<li>In <strong>Properties › Instance</strong>, type a name such as <code>play_btn</code> or <code>hero_mc</code>.</li>
+</ol>
+<p>Names use letters, digits and <code>_</code>, and don't start with a digit. A button's own events work
+without a name. Dynamic and input text fields take an instance name too (see
+<a href="text.html">Text</a>). To reach something inside a clip, join the names with dots: <code>hero.arm</code>.</p>
+<h2 id="the-actions-panel">The Actions panel</h2>
+<p>Open it with <strong>Window › Actions</strong> (<strong>F9</strong>). It floats beside your work and edits live: every
+change is one undo step. Keyframes with actions or a script show a small "a" on the timeline.</p>
+<p>It has two tabs: <strong>Frame</strong>, for what a keyframe does, and the instance tab, for what the
+selected button or movie clip does on events.</p>
+<h3 id="actions-on-a-keyframe">Actions on a keyframe</h3>
+<ol>
+<li>Click the frame on the timeline. It needs a keyframe: press <strong>F7</strong> for a blank keyframe or
+<strong>F6</strong> for a keyframe if there isn't one. Many people keep actions on a layer of their own
+called "Actions".</li>
+<li>Open the <strong>Frame</strong> tab. The <strong>Timeline</strong> menu says whose frames you are editing: the scene's
+main timeline, or any movie clip in the Library.</li>
+<li>Leave <strong>Type</strong> on <strong>Actions</strong> and press <strong>Add action</strong>.</li>
+<li>Pick the action and fill in its settings. Targets, frames, labels and scenes come from menus
+built from your document, so you rarely type anything.</li>
+</ol>
+<table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Stop</strong></td><td>Holds the playhead on this frame.</td></tr>
+<tr><td><strong>Play</strong></td><td>Carries on playing.</td></tr>
+<tr><td><strong>Go to and play</strong> / <strong>Go to and stop</strong></td><td>Jumps to a frame number or a label, in this scene or another.</td></tr>
+<tr><td><strong>Next frame</strong> / <strong>Previous frame</strong></td><td>Steps one frame.</td></tr>
+<tr><td><strong>Next scene</strong> / <strong>Previous scene</strong></td><td>Jumps to the start of the next or previous scene.</td></tr>
+<tr><td><strong>Trace</strong></td><td>Writes a message to Test Movie's Output, handy for checking what ran.</td></tr>
+<tr><td><strong>Set property</strong></td><td>Sets x, y, alpha, shown (visible), rotation or scale on an instance.</td></tr>
+</tbody></table>
+<p>Each action has a <strong>Target</strong>: this timeline, or a named instance. Use <strong>Move up</strong> and <strong>Move
+down</strong> to change the order, and <strong>Remove</strong> to drop one.</p>
+<p>Tip: go to <strong>labels</strong> rather than frame numbers. Name a keyframe in <strong>Properties › Label</strong>;
+labels keep working when you add or move frames.</p>
+<p>Graphic and button timelines, guide layers and layer folders don't run frame actions, and the
+panel says so.</p>
+<h3 id="events-on-a-button-or-movie-clip">Events on a button or movie clip</h3>
+<ol>
+<li>Select one button or movie clip instance on the stage. (A graphic can't have events; change
+its symbol's <strong>Type</strong> in Properties first.)</li>
+<li>Open the instance tab in the Actions panel, or press <strong>Actions…</strong> in Properties.</li>
+<li>Press <strong>Add event</strong> and choose one:</li>
+</ol>
+<table><thead><tr><th>Event</th><th>When it fires</th></tr></thead><tbody>
+<tr><td><strong>Click</strong></td><td>Pressed and released on it</td></tr>
+<tr><td><strong>Press</strong></td><td>The pointer goes down on it</td></tr>
+<tr><td><strong>Release</strong></td><td>The pointer comes up over it</td></tr>
+<tr><td><strong>Pointer over</strong></td><td>The pointer moves onto it</td></tr>
+<tr><td><strong>Pointer out</strong></td><td>The pointer leaves it</td></tr>
+</tbody></table>
+<p>A new event starts with <strong>Play</strong>, the action people want most. Add, reorder and remove actions
+as on a keyframe. An event's actions run on the timeline the instance sits on, so "this" is the
+main timeline.</p>
+<p>The classic pattern is a <strong>Stop</strong> on a frame, and a button whose <strong>Click</strong> goes to the next part.</p>
+<h2 id="buttons">Buttons</h2>
+<p>A button is a symbol with four special frames.</p>
+<ol>
+<li>Draw the button, select it and choose <strong>Modify › Convert to Symbol…</strong> (<strong>F8</strong>). Set <strong>Type</strong>
+to <strong>Button</strong>.</li>
+<li>Double-click the instance to edit it in place. The timeline names its frames <strong>Up</strong>, <strong>Over</strong>,
+<strong>Down</strong> and <strong>Hit</strong>.</li>
+<li>Add keyframes (<strong>F6</strong>) on Over and Down and change the artwork for each state.</li>
+<li>On <strong>Hit</strong>, draw the area that should answer the pointer. It is never seen in the movie;
+while you edit the button, the stage draws it translucent over the other states.</li>
+</ol>
+<p>If the button has no Hit frame, it answers where its Up artwork is. Put a sound on the Over or
+Down frame to hear it as the pointer goes over or presses (see
+<a href="images-and-sound.html#sounds-inside-symbols-and-buttons">Images and sound</a>).</p>
+<h2 id="test-movie">Test Movie</h2>
+<p>Choose <strong>Control › Test Movie</strong> (<strong>Ctrl+Enter</strong>, <strong>⌘↩</strong> on macOS). The movie plays from the
+first frame at its frame rate, with buttons, actions, scripts and sound, in a window of its own
+sized to the stage.</p>
+<p><img src="images/test-movie.png" alt="Test Movie playing an interactive menu, with the Output panel below" /></p>
+<ul>
+<li>At the top: <strong>Restart</strong> (or <strong>Ctrl+Enter</strong> again), <strong>Pause</strong> and <strong>Play</strong>, and <strong>Step one
+frame</strong> while paused. Next to them, the scene, the frame number and whether the movie is
+playing or stopped.</li>
+<li><strong>Show hit areas</strong> draws where every button answers the pointer.</li>
+<li><strong>Output</strong>, below the movie, shows Trace messages and anything that couldn't run. Its first
+lines say which scripts run and which don't, and why.</li>
+<li>The keyboard goes to the movie when the window opens or when you click the movie, and the bar
+says so when the movie listens for keys. Shortcuts with <strong>Ctrl</strong> or <strong>Alt</strong> still reach the
+editor.</li>
+<li><strong>Esc</strong> or <strong>Ctrl+W</strong> closes the window.</li>
+</ul>
+<p>Test Movie plays a copy of your document made when it opened. Your stage, playhead and undo
+history stay as they were, and <strong>Restart</strong> picks up your latest changes. The window opens where
+you left it last time (on Wayland, the desktop decides where it goes).</p>
+<p>To keep Test Movie inside the editor instead, turn off <strong>Preferences › Test Movie › Play Test
+Movie in a window of its own</strong>. In the web version, and wherever the system can't open another
+window, it floats inside the editor and says why.</p>
+<h2 id="frame-scripts-in-actionscript-30">Frame scripts in ActionScript 3.0</h2>
+<p>Animate documents often carry ActionScript on their frames, and you can write your own. In the
+Actions panel's <strong>Frame</strong> tab, set <strong>Type</strong> to <strong>Script</strong>. The script view has line numbers, a
+<strong>Language</strong> menu and edits live; a burst of typing undoes in one step.</p>
+<pre><code class="language-actionscript">stop();
+var score:int = 0;
+
+play_btn.addEventListener(MouseEvent.CLICK, onPlay);
+
+function onPlay(e:MouseEvent):void {
+    score += 1;
+    score_txt.text = "Score: " + score;
+    gotoAndPlay("intro");
+}
+</code></pre>
+<p>Above the code, the panel says either <strong>Runs in Test Movie and the HTML canvas export</strong>, or
+<strong>Doesn't run</strong> with each problem, its line and its column. Click a problem to put the cursor
+there; lines with problems are marked by their numbers.</p>
+<h3 id="what-runs">What runs</h3>
+<ul>
+<li><strong>Timeline control</strong>: <code>stop()</code>, <code>play()</code>, <code>gotoAndPlay</code> and <code>gotoAndStop</code> by frame or label
+(and scene), <code>nextFrame()</code>, <code>prevFrame()</code>, <code>nextScene()</code>, <code>prevScene()</code>, on this timeline or on
+named instances (<code>hero_mc.gotoAndStop("run")</code>, <code>MovieClip(parent).play()</code>).</li>
+<li><strong>Variables</strong> typed <code>Number</code>, <code>int</code>, <code>uint</code>, <code>Boolean</code> or <code>String</code>, or untyped. A variable
+belongs to its timeline, so every frame script of that timeline shares it, as in Animate.</li>
+<li><strong>Expressions</strong>: arithmetic, comparisons, logic, joining text, <code>Math.min</code>, <code>max</code>, <code>abs</code>,
+<code>floor</code>, <code>ceil</code>, <code>round</code> and <code>random</code>, <code>Math.PI</code>, and casts such as <code>int(…)</code> and <code>String(…)</code>.</li>
+<li><strong>Decisions and loops</strong>: <code>if</code>/<code>else</code>, <code>for</code>, <code>while</code>, <code>do … while</code>, <code>break</code> and <code>continue</code>.</li>
+<li><strong>Functions</strong> with parameters and results, callable from any frame of the same timeline.</li>
+<li><strong>Properties</strong>: set and read <code>x</code>, <code>y</code>, <code>alpha</code>, <code>visible</code>, <code>rotation</code>, <code>scaleX</code> and <code>scaleY</code>;
+read <code>name</code>, <code>mouseX</code>, <code>mouseY</code>, <code>currentFrame</code>, <code>totalFrames</code> and <code>currentLabel</code>.</li>
+<li><strong>Listeners</strong>: mouse events on buttons and movie clips (<code>CLICK</code>, <code>MOUSE_DOWN</code>, <code>MOUSE_UP</code>,
+<code>ROLL_OVER</code>, <code>ROLL_OUT</code>), <code>Event.ENTER_FRAME</code>, and <code>KeyboardEvent.KEY_DOWN</code> and <code>KEY_UP</code> on
+the stage with <code>e.keyCode</code> and the <code>Keyboard</code> constants; <code>removeEventListener</code>;
+<code>e.target</code> and <code>e.currentTarget</code>.</li>
+<li><strong>Text fields</strong>: set and read <code>.text</code> and <code>.htmlText</code> (formatted text), use <code>appendText(…)</code>,
+read <code>.length</code>, set <code>.maxChars</code> and <code>.restrict</code>, and listen for <code>Event.CHANGE</code> on input text
+fields. See <a href="text.html#formatted-text-from-a-script">Text</a>.</li>
+<li><code>trace(…)</code>, which writes to Output.</li>
+</ul>
+<p>Keys and frames, for a small game:</p>
+<pre><code class="language-actionscript">stage.addEventListener(KeyboardEvent.KEY_DOWN, onKey);
+addEventListener(Event.ENTER_FRAME, onTick);
+
+function onKey(e:KeyboardEvent):void {
+    if (e.keyCode == Keyboard.RIGHT) {
+        hero_mc.x += 10;
+    }
+}
+
+function onTick(e:Event):void {
+    wheel_mc.rotation += 5;
+}
+</code></pre>
+<p><code>Math.random()</code> gives new numbers each time you start Test Movie.</p>
+<h3 id="what-doesnt-run-yet">What doesn't run yet</h3>
+<ul>
+<li><code>switch</code>, <code>for in</code> and <code>for each</code>, arrays, objects and <code>new</code>, string methods, bitwise
+operators, <code>try</code>/<code>throw</code>, closures and functions inside functions.</li>
+<li>Event bubbling, mouse listeners on the stage, and event fields such as <code>stageX</code> and
+<code>charCode</code>.</li>
+<li><code>getChildByName</code>, stage properties, sound and timers from scripts.</li>
+<li><code>Event.CHANGE</code> and other text field events, <code>htmlText</code> and text formatting from scripts.</li>
+<li>ActionScript 1.0 and 2.0, and scripts attached to instances in older documents.</li>
+<li><code>navigateToURL</code> and other calls that reach outside the movie are ignored and noted in Output.</li>
+</ul>
+<h3 id="how-scripts-fail-safely">How scripts fail safely</h3>
+<p>A script runs whole or not at all: if any part of it is outside the subset, none of it runs,
+and the Actions panel and Test Movie's Output say why. Scripts that don't run are still kept
+exactly as written, so nothing is lost and they go back out with your document.</p>
+<p>While the movie plays, an endless loop or an error (such as an instance that isn't there) stops
+only that script, with a line in Output; what it did before stays done and the movie plays on.</p>
+<h2 id="in-the-html-canvas-export">In the HTML canvas export</h2>
+<p><strong>File › Export › Export HTML Canvas…</strong> writes a web page that runs the same actions, events and
+scripts as Test Movie, keyboard included, and plays button sounds. Input text fields become real
+text boxes in the browser. See <a href="exporting-and-publish.html">Exporting and Publish</a>.</p>
+<h2 id="frame-script-plug-ins">Frame-script plug-ins</h2>
+<p>A keyframe's <strong>Type</strong> can also be <strong>Plug-in</strong>: a sandboxed plug-in runs each time the playhead
+enters the keyframe, reads where the movie is and sends actions back. It can't change your
+document. See <a href="plugins.html">Plug-ins</a>.</p>
+<h2 id="not-yet">Not yet</h2>
+<ul>
+<li>Full-screen Test Movie, zooming in its window, and remembering its size.</li>
+<li>Masks taken into account when testing what the pointer is over.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="images-and-sound.html">Previous: Images and sound</a><a rel="next" href="data-driven-animation.html">Next: Data-driven animation</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

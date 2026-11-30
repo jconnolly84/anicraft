@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · AniCraft User Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chapter">
+<a class="skip" href="#content">Skip to the chapter</a>
+<header class="top"><a href="index.html">AniCraft User Guide</a> <span class="version">0.3.0</span><form class="search" role="search" action="search.html" method="get"><label for="q">Search</label> <input id="q" name="q" type="search" placeholder="Search the guide ( / )" autocomplete="off" spellcheck="false"></form></header>
+<div class="layout">
+<nav class="toc" aria-label="Chapters">
+<ol>
+<li><a href="index.html">AniCraft User Guide</a></li>
+<li><a href="getting-started.html" aria-current="page">Getting started</a></li>
+<li><a href="workspace.html">The workspace</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a></li>
+<li><a href="timeline.html">The timeline</a></li>
+<li><a href="tweens.html">Tweens</a></li>
+<li><a href="masks-guides-camera-bones.html">Masks, guides, camera and bones</a></li>
+<li><a href="text.html">Text</a></li>
+<li><a href="images-and-sound.html">Images and sound</a></li>
+<li><a href="interactivity.html">Interactivity</a></li>
+<li><a href="data-driven-animation.html">Data-driven animation</a></li>
+<li><a href="exporting-and-publish.html">Exporting and Publish</a></li>
+<li><a href="opening-animate-files.html">Opening Animate files</a></li>
+<li><a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts, accessibility and languages</a></li>
+<li><a href="plugins.html">Plug-ins</a></li>
+<li><a href="saved-commands.html">Saved commands</a></li>
+<li><a href="working-headless.html">Working headless</a></li>
+<li><a href="using-this-guide.html">Using this guide</a></li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a></li>
+<li><a href="coming-from-animate.html">Coming from Animate</a></li>
+<li><a href="reference/commands.html">Command reference</a></li>
+<li><a href="reference/shortcuts.html">Shortcut reference</a></li>
+</ol>
+</nav>
+<main id="content">
+<h1 id="getting-started">Getting started</h1>
+<p>This chapter takes you from installing AniCraft to a finished, exported animation in about
+ten minutes. You'll draw a shape, make it move, save your work and export a GIF or a video.</p>
+<p>AniCraft is in early alpha. Most of what an animator needs every day is in place, and this
+guide says plainly where something isn't there yet.</p>
+<h2 id="install-anicraft">Install AniCraft</h2>
+<p>Download AniCraft from the
+<a href="https://github.com/storytold/AniCraft/releases">releases page on GitHub</a>. Each release
+lists every build, with a <code>SHA256SUMS.txt</code> file so you can check what you downloaded.</p>
+<table><thead><tr><th>System</th><th>What to download</th><th>How to install</th></tr></thead><tbody>
+<tr><td>Windows (x64 or ARM64)</td><td>the <code>.msi</code> installer</td><td>Double-click it. By default it installs for your account only and doesn't need an administrator. You can choose to install it for everyone on the computer instead. A portable <code>.zip</code> is there too if you'd rather not install.</td></tr>
+<tr><td>macOS (Apple silicon and Intel)</td><td>the <code>.dmg</code></td><td>Open it and drag AniCraft to Applications. The app is signed and notarized.</td></tr>
+<tr><td>Linux (x86_64 or ARM64)</td><td><code>.AppImage</code>, <code>.flatpak</code>, <code>.deb</code>, <code>.rpm</code>, <code>.pkg.tar.zst</code> or <code>.tar.gz</code></td><td>The AppImage runs anywhere. Install the Flatpak with <code>flatpak install --user</code> and the file name. Use the <code>.deb</code> on Debian and Ubuntu, the <code>.rpm</code> on Fedora and openSUSE, and the <code>.pkg.tar.zst</code> on Arch Linux (<code>pacman -U</code> and the file name).</td></tr>
+<tr><td>FreeBSD</td><td>the <code>.tar.gz</code></td><td>Unpack it anywhere.</td></tr>
+</tbody></table>
+<p>Every installer sets AniCraft up to open <code>.anicraft</code> documents. Animate's <code>.fla</code> and <code>.xfl</code>
+files show AniCraft under "Open with", but your default app for them doesn't change. The
+command-line tool, <code>anicraft-cli</code>, is installed alongside the app (see
+<a href="working-headless.html">Working headless</a>).</p>
+<h3 id="running-the-appimage">Running the AppImage</h3>
+<p>The first time you start AniCraft from an <code>.AppImage</code>, a small card at the bottom right offers to
+<strong>Add to Menu</strong>. Say yes and AniCraft appears in your applications menu with its icon, and
+double-clicking a <code>.anicraft</code>, <code>.fla</code> or <code>.xfl</code> file opens it. Only your own data folder
+(<code>~/.local/share</code>) changes; nothing is installed for other users. <strong>Not Now</strong> puts the card away
+for good. Either way, <strong>Preferences › About</strong> has the button to add AniCraft to the menu or
+remove it again. If you move the AppImage or an update replaces it, the menu follows the copy
+you start next.</p>
+<h3 id="portable-copies">Portable copies</h3>
+<p>The Windows <code>.zip</code> and the Linux <code>.tar.gz</code> are <strong>portable</strong>: they keep your preferences,
+autosaved work, logs, plug-ins, templates, brushes, filter presets, workspaces and recent files
+in a <code>data</code> folder beside AniCraft, not in your user folder. Unpack one onto a USB stick and
+your setup travels with it. A file named <code>anicraft-portable</code> next to the program is what makes a
+copy portable: delete it to use your user folder instead, or put one next to an <code>.AppImage</code> or
+next to <code>AniCraft.app</code> on a Mac to make those portable too. If the <code>data</code> folder can't be
+written (a read-only disc, say), AniCraft uses your user folder and says so. To bring your
+existing settings along, copy the contents of your user settings folder (Preferences › About
+shows it in an installed copy) into the portable copy's <code>data</code> folder.</p>
+<p><strong>Preferences › About</strong> shows which kind of copy you are running and every folder it uses, each
+with an <strong>Open</strong> button.</p>
+<p>There is also a web version that runs in a modern browser. Sound starts on your first play
+through Web Audio. It can't export video or install plug-ins yet, and menu items that can't
+work there are dimmed and say why.</p>
+<p>To get newer versions later, choose <strong>Help › Check for Updates…</strong>.</p>
+<h2 id="a-note-on-keys">A note on keys</h2>
+<p>This guide writes shortcuts the Windows and Linux way. On macOS, AniCraft uses ⌘ (Command)
+wherever the guide says Ctrl, and ⌥ (Option) wherever it says Alt. So <strong>Ctrl+S</strong> is <strong>⌘S</strong>
+on a Mac, and <strong>Ctrl+Shift+S</strong> is <strong>⇧⌘S</strong>. The menus always show the keys for your computer, and you can change any shortcut
+(see <a href="preferences-shortcuts-accessibility.html">Preferences, shortcuts and accessibility</a>).</p>
+<h2 id="the-start-screen">The start screen</h2>
+<p>When you open AniCraft without a document, the start screen appears.</p>
+<p><img src="images/start-screen.png" alt="The start screen, with new document sizes, templates, Open, the sample animation and recent files" /></p>
+<p>From here you can:</p>
+<ul>
+<li><strong>Create new</strong>: pick a size. HD video is 1280 × 720, Full HD video is 1920 × 1080, Square
+post is 1080 × 1080 and Vertical story is 1080 × 1920. Under <strong>Custom size</strong>, type a width
+and height, choose a frame rate and press <strong>Create</strong>.</li>
+<li><strong>Templates</strong>: start from a ready-made document: Leaderboard banner (728 × 90), Rectangle
+banner (300 × 250), Social square (1080 × 1080 at 30 fps), Storyboard 16:9 (six labelled
+panels), Character turnaround and a Lip-sync mouth chart. Templates come with named layers,
+and with guides on a locked guide layer that show while you draw but never export.
+Templates you save yourself appear under <strong>My templates</strong>.</li>
+<li><strong>Open…</strong>: open an AniCraft document, or an Animate <code>.fla</code> or <code>.xfl</code> file.</li>
+<li><strong>Sample animation</strong>: open a short animation (a bouncing ball, a spinning star and a sun
+over hills, 48 frames at 24 fps) to look at and take apart.</li>
+<li><strong>Recent</strong>: your last documents, each with a picture of its first frame. You can pin
+favourites to the top, and remove files from the list.</li>
+</ul>
+<p>You can also drop a document anywhere on the window to open it.</p>
+<p>Press <strong>Esc</strong> to close the start screen and go back to the document behind it. To get the
+screen back later, choose <strong>File › Start Screen</strong>. If you'd rather not see it at every start,
+clear <strong>Show this screen when AniCraft starts</strong> at the bottom.</p>
+<p>The same choices are in the File menu: <strong>File › New</strong> (<strong>Ctrl+N</strong>, <strong>⌘N</strong> on macOS),
+<strong>File › New from Template…</strong>, <strong>File › New from Sample</strong>, <strong>File › Open…</strong> (<strong>Ctrl+O</strong>)
+and <strong>File › Open Recent</strong>.</p>
+<h2 id="the-window-at-a-glance">The window at a glance</h2>
+<p><img src="images/workspace.png" alt="The AniCraft window with the sample animation: tools on the left, the stage in the middle, the timeline below and Properties and the Library on the right" /></p>
+<ul>
+<li>The <strong>Tools</strong> panel is the column on the left.</li>
+<li>The <strong>stage</strong> in the middle is your canvas. What's inside the stage rectangle is what your
+movie shows.</li>
+<li>The <strong>Timeline</strong> below holds the layers and frames.</li>
+<li><strong>Properties</strong>, <strong>Align</strong>, the <strong>Library</strong> and <strong>History</strong> are on the right.</li>
+<li>The <strong>status bar</strong> at the bottom tells you what the current tool does and what just
+happened.</li>
+</ul>
+<p>The <a href="workspace.html">Workspace</a> chapter explains each part.</p>
+<h2 id="draw-your-first-shape">Draw your first shape</h2>
+<ol>
+<li>Make a new document: on the start screen, click <strong>HD video</strong>.</li>
+<li>Pick the <strong>Rectangle</strong> tool in the Tools panel, or press <strong>R</strong>.</li>
+<li>In <strong>Properties</strong>, under <strong>Rectangle tool</strong>, click the <strong>Fill</strong> swatch and choose a colour.
+The <strong>Stroke</strong> row sets the outline's colour and width. Its checkbox turns the outline off.</li>
+<li>Drag on the stage. Hold <strong>Shift</strong> to draw a square.</li>
+<li>Press <strong>V</strong> for the <strong>Selection</strong> tool, then click the shape to select it. Drag it to
+move it.</li>
+</ol>
+<p>Try the <strong>Oval</strong> tool (<strong>O</strong>) as well, and the <strong>Brush</strong> (<strong>B</strong>) for painting by hand. The
+<a href="drawing.html">Drawing</a> chapter covers every tool.</p>
+<h2 id="make-it-move-your-first-tween">Make it move: your first tween</h2>
+<p>A tween fills in the frames between two poses for you. Here is the classic way, which works
+as it does in Animate.</p>
+<ol>
+<li>Select your shape with the Selection tool (<strong>V</strong>).</li>
+<li>Choose <strong>Modify › Convert to Symbol…</strong> (<strong>F8</strong>). Give it a name, choose <strong>Graphic</strong> as
+the type, and press <strong>OK</strong>. The shape is now an instance of a symbol in the Library.</li>
+<li>In the timeline, click frame 24 of the layer and press <strong>F6</strong> (<strong>Insert › Timeline ›
+Keyframe</strong>). The layer now runs from frame 1 to frame 24, with a keyframe at each end.</li>
+<li>With the playhead on frame 24, drag the instance to a new place on the stage. You can
+also scale or rotate it with the <strong>Free Transform</strong> tool (<strong>Q</strong>).</li>
+<li>Click any frame between 1 and 23, then choose <strong>Insert › Create Classic Tween</strong>. You can
+also use the <strong>Create tween</strong> menu in the timeline's header.</li>
+<li>Press <strong>Enter</strong> to play it, and <strong>Enter</strong> again to stop.</li>
+</ol>
+<p>To ease the motion in or out, click a frame inside the tween and pick an easing preset from
+the timeline header. Motion tweens, shape tweens and easing curves are in
+<a href="tweens.html">Tweens</a>.</p>
+<h2 id="save-your-work">Save your work</h2>
+<p>Choose <strong>File › Save</strong> (<strong>Ctrl+S</strong>). The first time, AniCraft asks for a name and a place.
+Documents are saved as <code>.anicraft</code> files. Each one is a single file that holds everything,
+including the images and sounds you imported. To save a copy under a new name, choose
+<strong>File › Save As…</strong> (<strong>Ctrl+Shift+S</strong>).</p>
+<p>You can have several documents open, each in its own tab (see
+<a href="workspace.html#document-tabs">Document tabs</a>). Opening or creating another document never
+closes yours. If you close a tab or quit while a document has unsaved changes, AniCraft asks
+you first.</p>
+<p>To start new documents from this one later, choose <strong>File › Save as Template…</strong>. Give the
+template a name and a category. It then appears under <strong>My templates</strong> on the start screen.</p>
+<h2 id="autosave-and-crash-recovery">Autosave and crash recovery</h2>
+<p>While you work, AniCraft quietly keeps a recovery copy of your unsaved changes. By default it
+does this every minute, or after 25 changes, whichever comes first. The status bar shows when
+it last did ("autosaved just now"). The copy never replaces your own file. It is kept in
+AniCraft's settings folder and removed when you save or quit normally. Drawing never waits
+for it. Every open document has its own recovery copy.</p>
+<p>If AniCraft closes unexpectedly, the next start shows a <strong>Recover unsaved work</strong> window. It
+lists every document that had unsaved changes:</p>
+<ul>
+<li><strong>Restore</strong> opens the work as an unsaved document, in a tab of its own. Save then puts it back where it was.
+If the file was saved after the copy was made, Save asks for a new name instead, so
+nothing is overwritten.</li>
+<li><strong>Discard…</strong> deletes the copy. You have to confirm it, because this can't be undone.</li>
+<li><strong>Later</strong> keeps the copy. <strong>File › Recover Autosaved Documents…</strong> brings it back.</li>
+</ul>
+<p>To change how often autosave runs, or to turn it off, go to <strong>Preferences › Files ›
+Autosave</strong>.</p>
+<h2 id="undo-anything">Undo anything</h2>
+<p>Every change you make can be undone:</p>
+<ul>
+<li><strong>Edit › Undo</strong> (<strong>Ctrl+Z</strong>) takes back the last step, and the menu item names it.</li>
+<li><strong>Edit › Redo</strong> (<strong>Ctrl+Y</strong>) brings it back.</li>
+<li>The <strong>History</strong> panel, at the bottom of the right-hand dock, lists every step. Click one to
+go straight back to that point.</li>
+</ul>
+<p>A whole drag counts as one step, however long it takes. Because undo is always there,
+AniCraft doesn't stop you with "are you sure?" questions for everyday edits. When something
+big disappears, the status bar says how to undo it. AniCraft only asks first when the loss
+would be hard to recover, such as deleting a scene full of artwork or discarding autosaved
+work.</p>
+<h2 id="export-a-gif-or-a-video">Export a GIF or a video</h2>
+<p>To export an <strong>animated GIF</strong>:</p>
+<ol>
+<li>Choose <strong>File › Export › Export Animated GIF…</strong>.</li>
+<li>Pick a name and a folder. AniCraft writes the GIF straight away, with the whole movie,
+looping.</li>
+</ol>
+<p>To export a <strong>video</strong>:</p>
+<ol>
+<li>Install ffmpeg, the free video tool, if you haven't already. AniCraft uses your own copy
+of ffmpeg and doesn't include a video encoder. If it can't find ffmpeg, it tells you how
+to get it.</li>
+<li>Choose <strong>File › Export › Export Video…</strong>.</li>
+<li>Pick a name ending in <code>.webm</code> (the default, royalty-free) or <code>.mp4</code>. The video includes
+your movie's sound.</li>
+</ol>
+<p>For full-colour animation with real transparency, which GIF can't do, use <strong>Export Animated
+PNG…</strong> or <strong>Export Animated WebP…</strong> in the same menu. To set up several formats at once and
+write them all with one key, use <strong>File › Publish Settings…</strong> and <strong>File › Publish</strong>
+(<strong>Shift+F12</strong>). See <a href="exporting-and-publish.html">Exporting and publishing</a>.</p>
+<p>To watch your movie play with its buttons and scripts working, choose <strong>Control › Test Movie</strong>
+(<strong>Ctrl+Enter</strong>).</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="workspace.html">Workspace</a>: panels, the command palette, zooming and panning, scenes.</li>
+<li><a href="drawing.html">Drawing</a>: every tool, and how shapes merge.</li>
+<li><a href="symbols-and-library.html">Symbols and the Library</a>: reusable artwork, movie clips and
+buttons.</li>
+<li><a href="timeline.html">Timeline</a> and <a href="tweens.html">Tweens</a>: layers, keyframes and animation.</li>
+<li><a href="coming-from-animate.html">Coming from Animate</a>: what's the same, what's different and
+what isn't there yet.</li>
+<li><a href="opening-animate-files.html">Opening Animate files</a>: bring your <code>.fla</code> and <code>.xfl</code> work
+across.</li>
+<li><a href="troubleshooting-and-faq.html">Troubleshooting and FAQ</a>: when something doesn't go as
+expected.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="index.html">Previous: AniCraft User Guide</a><a rel="next" href="workspace.html">Next: The workspace</a></nav>
+</main>
+</div>
+<footer>AniCraft 0.3.0 · MIT OR Apache-2.0 · AniCraft is not affiliated with or endorsed by Adobe.</footer>
+<script src="search.js"></script>
+</body>
+</html>

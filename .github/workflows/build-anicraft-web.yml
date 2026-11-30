@@ -66,6 +66,9 @@ jobs:
           PATCHED: ${{ inputs.patch }}
         run: |
           cp dist/release/anicraft-web-*.zip anicraft-web.zip
+          mkdir -p out-licenses
+          cp LICENSE-APACHE LICENSE-MIT NOTICE ATTRIBUTION.md out-licenses/
+          cp -r licenses out-licenses/third-party
           python3 - <<'PY'
           import json, os, datetime
           json.dump({
@@ -85,5 +88,6 @@ jobs:
             anicraft-web.zip
             anicraft-source.patch
             BUILD.json
+            out-licenses/
           if-no-files-found: error
           retention-days: 30
