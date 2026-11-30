@@ -89,7 +89,20 @@
     setTimeout(() => el.remove(), kind === 'warn' ? 12000 : 6000);
   };
 
-  H.hasRecovery = () => !!store(() => Object.keys(localStorage).some((k) => k.startsWith('anicraft.recovery.') && k.endsWith('.meta')));
+  // A project saved under a typed name without ".anicraft" would download with no extension
+  // (and the Open picker would not show it): add it.
+  frame.addEventListener('load', () => {
+    store(() => {
+      const proto = frame.contentWindow.HTMLAnchorElement.prototype;
+      const click = proto.click;
+      proto.click = function () {
+        if (this.download && !/\.[A-Za-z0-9]{2,8}$/.test(this.download)) this.download += '.anicraft';
+        return click.call(this);
+      };
+    });
+  });
+
+  H.hasRecovery =() => !!store(() => Object.keys(localStorage).some((k) => k.startsWith('anicraft.recovery.') && k.endsWith('.meta')));
 
   presetPrefs();
   frame.src = './app/index.html';

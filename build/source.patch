@@ -100,7 +100,7 @@ index 84444cd..74be6a4 100644
 +    d
 +}
 diff --git a/src/app.rs b/src/app.rs
-index 33bd421..b8b1b0e 100644
+index 33bd421..51c062c 100644
 --- a/src/app.rs
 +++ b/src/app.rs
 @@ -1088,6 +1088,12 @@ pub fn draw(&mut self, id: &str, params: Value) -> Option<Value> {
@@ -142,7 +142,20 @@ index 33bd421..b8b1b0e 100644
          if crate::tabs::opens_document(id) {
              return crate::tabs::open(self, id, params);
          }
-@@ -4917,6 +4935,9 @@ pub fn frame(&mut self, ui: &mut egui::Ui) {
+@@ -3822,6 +3840,12 @@ pub fn invoke(&mut self, id: &'static str) {
+             "edit.paste" if self.timeline_focus && !self.s.frame_clipboard.is_empty() => "timeline.paste_frames",
+             other => other,
+         };
++        // School build: commands that don't work in a browser are switched off (host page).
++        #[cfg(target_arch = "wasm32")]
++        if crate::web::school_hidden(id) {
++            self.status_err("That isn't available in the browser version.");
++            return;
++        }
+         if let Some(why) = platform::unavailable(id) {
+             self.status_err(crate::i18n::t(why));
+             return;
+@@ -4917,6 +4941,9 @@ pub fn frame(&mut self, ui: &mut egui::Ui) {
          if let Some(p) = platform::picked_file() {
              self.open_picked(p);
          }
@@ -152,8 +165,22 @@ index 33bd421..b8b1b0e 100644
          // Documents the system handed over while running (macOS: Finder, the Dock; ADR 0062).
          for r in platform::take_requests() {
              // Not while a file dialog is up (a sheet on macOS, the plug-in Browse… one too): its
+diff --git a/src/dialogs.rs b/src/dialogs.rs
+index 0d989db..78ce8c3 100644
+--- a/src/dialogs.rs
++++ b/src/dialogs.rs
+@@ -220,6 +220,9 @@ fn runnable(c: &CommandSpec) -> bool {
+ 
+ fn entries() -> Vec<Entry> {
+     let mut v: Vec<Entry> = commands().into_iter().filter(runnable).map(Entry::Command).collect();
++    // School build: the command palette leaves out what the host page hid.
++    #[cfg(target_arch = "wasm32")]
++    v.retain(|e| !matches!(e, Entry::Command(c) if crate::web::school_hidden(c.id)));
+     v.extend(Tool::ALL.iter().map(|t| Entry::Tool(*t)));
+     // English keys, translated where they are drawn (`Entry::title`).
+     v.push(Entry::View(tr_noop!("Play / Stop"), "Enter", App::toggle_play));
 diff --git a/src/menus.rs b/src/menus.rs
-index 365137d..43a4987 100644
+index 365137d..2c47a06 100644
 --- a/src/menus.rs
 +++ b/src/menus.rs
 @@ -11,6 +11,9 @@
@@ -166,8 +193,20 @@ index 365137d..43a4987 100644
      let ctx = ui.ctx().clone();
      let labels = top_labels();
      let keys = access_keys(&labels.iter().map(String::as_str).collect::<Vec<_>>());
+@@ -42,6 +45,11 @@ pub fn bar(app: &mut App, ui: &mut egui::Ui) {
+         }
+         // Windows and Linux: no name before the menus; the window title already shows it.
+         for ((top, label), key) in TOP_MENUS.into_iter().zip(&labels).zip(&keys) {
++            // School build: a whole menu the host page hid ("menu:Commands").
++            #[cfg(target_arch = "wasm32")]
++            if crate::web::school_hidden(&format!("menu:{top}")) {
++                continue;
++            }
+             let title = if underline { egui::WidgetText::from(crate::theme::access_key_label(label, key.map(|(i, _)| i))) } else { egui::WidgetText::from(label.as_str()) };
+             let r = ui.menu_button(title, |ui| {
+                 ui.set_min_width(230.0);
 diff --git a/src/web.rs b/src/web.rs
-index 73d41d3..f9a915e 100644
+index 73d41d3..1a7a41c 100644
 --- a/src/web.rs
 +++ b/src/web.rs
 @@ -92,6 +92,8 @@ async fn run() -> Result<(), String> {
@@ -179,7 +218,7 @@ index 73d41d3..f9a915e 100644
                  // The start screen, unless it was switched off (ADR 0059).
                  if app.prefs.start_screen {
                      crate::start::open(&mut app);
-@@ -483,3 +485,137 @@ pub fn open_page(url: &str) -> Result<(), String> {
+@@ -483,3 +485,147 @@ pub fn open_page(url: &str) -> Result<(), String> {
      let window = web_sys::window().ok_or_else(|| tr!("this page has no window").to_string())?;
      window.open_with_url_and_target(url, "_blank").map(|_| ()).map_err(|_| tr!("the browser didn't open {url}", url = url).to_string())
  }
@@ -275,6 +314,16 @@ index 73d41d3..f9a915e 100644
 +            app.switch_workspace(&key);
 +            app.dock_changed();
 +            serde_json::json!({"ok": true, "result": {"current": app.prefs.workspaces.current}})
++        } else if id == "school.invoke" {
++            // As a menu click or shortcut: asks for a name or file first when the command needs one.
++            let target = params.get("id").and_then(|k| k.as_str()).unwrap_or("").to_string();
++            match anicraft_engine::commands().into_iter().find(|c| c.id == target) {
++                Some(spec) => {
++                    app.invoke(spec.id);
++                    serde_json::json!({"ok": true})
++                }
++                None => serde_json::json!({"ok": false, "error": "unknown command"}),
++            }
 +        } else if id == "school.workspace_reset" {
 +            app.reset_workspace();
 +            app.dock_changed();
