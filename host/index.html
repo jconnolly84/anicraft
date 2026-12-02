@@ -12,6 +12,7 @@
   <script src="./mp4-muxer.js" defer></script>
   <script src="./export.js" defer></script>
   <script src="./welcome.js" defer></script>
+  <script src="./tutorials-menu.js" defer></script>
 </head>
 <body>
   <button id="show-toolbar" type="button" aria-controls="host-toolbar" aria-expanded="false" hidden>Show tools</button>
@@ -45,6 +46,14 @@
         <p>These copies are not online. Private browsing or school profile clean-up can erase them, and the browser only keeps a few MB, so very large pictures or sounds may not fit (the status line at the bottom says so).</p>
         <h2>Keep your own copy</h2>
         <p><strong>Save project</strong> downloads a <code>.anicraft</code> file (pictures and sounds are kept inside it). Next lesson: <em>New / open ▸ Open my project</em>.</p>
+      </div>
+    </details>
+    <details id="tutorial-videos">
+      <summary title="Video guides for each step">Tutorials &#9662;</summary>
+      <div class="tut-panel">
+        <p>Video guides open in a new tab, so you can watch, pause and do each step here.</p>
+        <p role="status" aria-live="polite">Loading tutorials…</p>
+        <ul></ul>
       </div>
     </details>
     <details id="help-tools">
